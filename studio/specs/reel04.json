@@ -1,0 +1,1307 @@
+{
+ "id": "reel04",
+ "type": "reel",
+ "storyOrder": true,
+ "source": "/home/user/zoom/raw/dec04.mp4",
+ "wav": "/home/user/zoom/raw/dec04.wav",
+ "sourceLayout": {
+  "content": [
+   0,
+   222,
+   1470,
+   678
+  ]
+ },
+ "notes": "Reel 04 (edit-list reel04-ad-ko-1-din-mein-judge-mat-karo). Cold open 4450.62 'ek din mein wo decision nahi lega, teen din wait karega'. CPL target number (225/230, unclear) cut out of the audio entirely (4441.4-4445.95 and 4446.28-4447.38). His ads report screen (Gmail, spend figures) never shown: face/graphic only. Garbled 4344.5-4348.9 dropped. Caption times 4455.9-4459 shifted -0.45 s to match audio energy.",
+ "keep": [
+  [
+   4450.62,
+   4452.48
+  ],
+  [
+   4330.7,
+   4333.1
+  ],
+  [
+   4333.45,
+   4334.65
+  ],
+  [
+   4335.55,
+   4339.85
+  ],
+  [
+   4339.95,
+   4344.45
+  ],
+  [
+   4348.88,
+   4359.75
+  ],
+  [
+   4359.95,
+   4363.3
+  ],
+  [
+   4428.4,
+   4431.7
+  ],
+  [
+   4432.6,
+   4434.42
+  ],
+  [
+   4438.08,
+   4441.35
+  ],
+  [
+   4445.95,
+   4446.28
+  ],
+  [
+   4447.38,
+   4450.2
+  ],
+  [
+   4452.8,
+   4454.2
+  ],
+  [
+   4455.72,
+   4458.9
+  ],
+  [
+   4459.85,
+   4460.8
+  ]
+ ],
+ "style": {
+  "faceCenter": [
+   0.5,
+   0.45
+  ]
+ },
+ "hook": {
+  "text": "Ad ko 1 din mein band mat karo",
+  "highlight": [
+   "1 din"
+  ],
+  "highlightColor": "bad",
+  "sub": "Meta ads ka 3 din rule",
+  "duration": 3.0
+ },
+ "cta": {
+  "text": "Comment '3DIN' karo",
+  "keyword": "3DIN",
+  "sub": "Free webinar ka link DM mein",
+  "icon": "MessageCircle",
+  "duration": 3.2,
+  "mode": "append"
+ },
+ "thumbnail": {
+  "t": 4336.0,
+  "title": "3 din ka rule",
+  "highlight": [
+   "3 din"
+  ],
+  "subtitle": "Ad ko 1 din mein judge mat karo",
+  "icon": "CalendarClock"
+ },
+ "cover": {
+  "title": "3 din ka rule",
+  "highlight": [
+   "3 din"
+  ],
+  "subtitle": "Ad ko 1 din mein judge mat karo",
+  "icon": "CalendarClock"
+ },
+ "layouts": [
+  {
+   "t": 4450.62,
+   "layout": "face"
+  }
+ ],
+ "beats": [
+  {
+   "t": 4450.62,
+   "end": 4451.6,
+   "type": "face",
+   "zoom": 1.25
+  },
+  {
+   "t": 4331.38,
+   "end": 4333.1,
+   "type": "icon",
+   "icon": "Clapperboard",
+   "label": "4-5 video bana diye",
+   "color": "accent"
+  },
+  {
+   "t": 4333.45,
+   "end": 4338.3,
+   "type": "chips",
+   "layout": "graphic",
+   "title": "Video ki life",
+   "items": [
+    {
+     "text": "1 week",
+     "icon": "Calendar",
+     "t": 4334.14
+    },
+    {
+     "text": "ya 10 din",
+     "icon": "CalendarClock",
+     "t": 4335.84
+    },
+    {
+     "text": "Khatam",
+     "icon": "CalendarX",
+     "color": "bad",
+     "t": 4337.6
+    }
+   ]
+  },
+  {
+   "t": 4338.34,
+   "end": 4339.85,
+   "type": "icon",
+   "icon": "Users",
+   "label": "Sabko dikh gaya",
+   "color": "accent"
+  },
+  {
+   "t": 4338.9,
+   "end": 4339.7,
+   "type": "face",
+   "zoom": 1.25
+  },
+  {
+   "t": 4339.95,
+   "end": 4344.45,
+   "type": "flow",
+   "layout": "graphic",
+   "title": "Video thak gaya",
+   "items": [
+    {
+     "text": "Views band",
+     "icon": "EyeOff",
+     "color": "bad",
+     "t": 4341.42
+    },
+    {
+     "text": "View aaye, conversion nahi",
+     "icon": "TrendingDown",
+     "color": "bad",
+     "t": 4342.46
+    }
+   ]
+  },
+  {
+   "t": 4348.88,
+   "end": 4351.2,
+   "type": "stat",
+   "layout": "graphic",
+   "value": "3",
+   "label": "video har ad set mein",
+   "sub": "hamesha 3",
+   "icon": "Layers"
+  },
+  {
+   "t": 4351.3,
+   "end": 4353.5,
+   "type": "chips",
+   "title": "Ek ad set",
+   "items": [
+    {
+     "text": "Video 1",
+     "icon": "Video",
+     "t": 4352.52
+    },
+    {
+     "text": "Video 2",
+     "icon": "Video",
+     "t": 4352.78
+    },
+    {
+     "text": "Video 3",
+     "icon": "Video",
+     "t": 4353.08
+    }
+   ]
+  },
+  {
+   "t": 4353.54,
+   "end": 4355.5,
+   "type": "icon",
+   "icon": "ThumbsDown",
+   "label": "Kaam nahi kar raha?",
+   "color": "bad"
+  },
+  {
+   "t": 4354.3,
+   "end": 4355.2,
+   "type": "face",
+   "zoom": 1.25
+  },
+  {
+   "t": 4355.54,
+   "end": 4356.7,
+   "type": "warning",
+   "layout": "graphic",
+   "text": "BAND",
+   "icon": "PowerOff"
+  },
+  {
+   "t": 4356.78,
+   "end": 4359.75,
+   "type": "icon",
+   "icon": "Clapperboard",
+   "label": "Naya video IN",
+   "sub": "uski jagah",
+   "color": "good"
+  },
+  {
+   "t": 4357.6,
+   "end": 4358.6,
+   "type": "face",
+   "zoom": 1.25
+  },
+  {
+   "t": 4359.95,
+   "end": 4361.4,
+   "type": "icon",
+   "icon": "RefreshCw",
+   "label": "Queue hamesha full",
+   "color": "accent"
+  },
+  {
+   "t": 4361.44,
+   "end": 4363.3,
+   "type": "keyword",
+   "layout": "graphic",
+   "text": "Ye poora ek SYSTEM hai",
+   "icon": "Workflow",
+   "color": "accent"
+  },
+  {
+   "t": 4428.4,
+   "end": 4431.7,
+   "type": "icon",
+   "icon": "IndianRupee",
+   "label": "Lifetime spend",
+   "sub": "har video ka",
+   "color": "accent"
+  },
+  {
+   "t": 4429.8,
+   "end": 4430.8,
+   "type": "face",
+   "zoom": 1.25
+  },
+  {
+   "t": 4432.6,
+   "end": 4434.42,
+   "type": "icon",
+   "icon": "Trophy",
+   "label": "Winner kaun?",
+   "color": "good"
+  },
+  {
+   "t": 4438.08,
+   "end": 4439.45,
+   "type": "icon",
+   "icon": "Target",
+   "label": "Target rakha hai",
+   "color": "accent"
+  },
+  {
+   "t": 4439.5,
+   "end": 4441.35,
+   "type": "keyword",
+   "layout": "graphic",
+   "text": "Target lead cost",
+   "sub": "pehle se fix",
+   "icon": "Target",
+   "color": "accent"
+  },
+  {
+   "t": 4445.95,
+   "end": 4448.3,
+   "type": "warning",
+   "layout": "graphic",
+   "text": "Cost target se ZYADA?",
+   "icon": "TrendingUp"
+  },
+  {
+   "t": 4448.35,
+   "end": 4450.2,
+   "type": "stat",
+   "layout": "graphic",
+   "value": "3 din",
+   "label": "wait karo",
+   "icon": "Hourglass"
+  },
+  {
+   "t": 4452.8,
+   "end": 4454.2,
+   "type": "chips",
+   "layout": "graphic",
+   "title": "Data lo",
+   "items": [
+    {
+     "text": "Day 1",
+     "icon": "Calendar",
+     "t": 4452.85
+    },
+    {
+     "text": "Day 2",
+     "icon": "Calendar",
+     "t": 4453.3
+    },
+    {
+     "text": "Day 3",
+     "icon": "CalendarCheck",
+     "t": 4453.7
+    }
+   ]
+  },
+  {
+   "t": 4455.72,
+   "end": 4457.4,
+   "type": "icon",
+   "icon": "TrendingDown",
+   "label": "Cost kam nahi hui?",
+   "color": "bad"
+  },
+  {
+   "t": 4457.45,
+   "end": 4458.9,
+   "type": "warning",
+   "text": "Tab band",
+   "icon": "PowerOff"
+  },
+  {
+   "t": 4459.85,
+   "end": 4460.8,
+   "type": "keyword",
+   "layout": "graphic",
+   "text": "Ye saara logic hai",
+   "icon": "Brain",
+   "color": "accent"
+  }
+ ],
+ "words": [
+  [
+   4330.76,
+   4331.08,
+   "Agar"
+  ],
+  [
+   4331.08,
+   4331.38,
+   "samjho"
+  ],
+  [
+   4331.38,
+   4331.86,
+   "chaar",
+   "accent"
+  ],
+  [
+   4331.86,
+   4332.06,
+   "paanch",
+   "accent"
+  ],
+  [
+   4332.06,
+   4332.26,
+   "video"
+  ],
+  [
+   4332.26,
+   4332.44,
+   "aapne"
+  ],
+  [
+   4332.44,
+   4332.66,
+   "bana"
+  ],
+  [
+   4332.66,
+   4332.78,
+   "ke"
+  ],
+  [
+   4332.78,
+   4333.02,
+   "diya"
+  ],
+  [
+   4333.02,
+   4333.14,
+   "hai,"
+  ],
+  [
+   4333.5,
+   4333.64,
+   "but"
+  ],
+  [
+   4333.64,
+   4333.8,
+   "kya"
+  ],
+  [
+   4333.8,
+   4334.02,
+   "hoga,"
+  ],
+  [
+   4334.14,
+   4334.34,
+   "ek",
+   "accent"
+  ],
+  [
+   4334.34,
+   4334.6,
+   "week",
+   "accent"
+  ],
+  [
+   4334.6,
+   4335.2,
+   "mein"
+  ],
+  [
+   4335.6,
+   4335.84,
+   "ya"
+  ],
+  [
+   4335.84,
+   4336.36,
+   "das",
+   "accent"
+  ],
+  [
+   4336.36,
+   4336.56,
+   "din",
+   "accent"
+  ],
+  [
+   4336.56,
+   4336.74,
+   "mein"
+  ],
+  [
+   4336.74,
+   4337.24,
+   "aapka"
+  ],
+  [
+   4337.24,
+   4337.36,
+   "wo"
+  ],
+  [
+   4337.36,
+   4337.6,
+   "video"
+  ],
+  [
+   4337.6,
+   4337.94,
+   "khatam",
+   "bad"
+  ],
+  [
+   4337.94,
+   4338.06,
+   "ho"
+  ],
+  [
+   4338.06,
+   4338.26,
+   "jaayega,"
+  ],
+  [
+   4338.34,
+   4338.6,
+   "zyada"
+  ],
+  [
+   4338.6,
+   4338.84,
+   "zyada"
+  ],
+  [
+   4338.84,
+   4339.06,
+   "logon"
+  ],
+  [
+   4339.06,
+   4339.16,
+   "ko"
+  ],
+  [
+   4339.16,
+   4339.4,
+   "dikhna"
+  ],
+  [
+   4339.4,
+   4339.68,
+   "start"
+  ],
+  [
+   4339.68,
+   4339.76,
+   "ho"
+  ],
+  [
+   4339.76,
+   4340.02,
+   "jaayega,"
+  ],
+  [
+   4340.02,
+   4340.4,
+   "phir"
+  ],
+  [
+   4340.4,
+   4340.54,
+   "us"
+  ],
+  [
+   4340.54,
+   4341.14,
+   "video"
+  ],
+  [
+   4341.14,
+   4341.28,
+   "ke"
+  ],
+  [
+   4341.28,
+   4341.42,
+   "upar"
+  ],
+  [
+   4341.42,
+   4341.64,
+   "view"
+  ],
+  [
+   4341.64,
+   4341.82,
+   "aana"
+  ],
+  [
+   4341.82,
+   4342.04,
+   "band",
+   "bad"
+  ],
+  [
+   4342.04,
+   4342.12,
+   "ho"
+  ],
+  [
+   4342.12,
+   4342.46,
+   "jaayega,"
+  ],
+  [
+   4342.46,
+   4342.9,
+   "view"
+  ],
+  [
+   4342.9,
+   4343.24,
+   "aayega"
+  ],
+  [
+   4343.24,
+   4343.62,
+   "but"
+  ],
+  [
+   4343.62,
+   4344.06,
+   "conversion",
+   "bad"
+  ],
+  [
+   4344.06,
+   4344.2,
+   "nahi",
+   "bad"
+  ],
+  [
+   4344.2,
+   4344.52,
+   "aayega,"
+  ],
+  [
+   4348.92,
+   4349.34,
+   "jaise"
+  ],
+  [
+   4349.34,
+   4349.58,
+   "teen",
+   "accent"
+  ],
+  [
+   4349.58,
+   4349.84,
+   "video",
+   "accent"
+  ],
+  [
+   4349.84,
+   4350.14,
+   "chahiye"
+  ],
+  [
+   4350.14,
+   4350.42,
+   "koi"
+  ],
+  [
+   4350.42,
+   4350.54,
+   "bhi"
+  ],
+  [
+   4350.54,
+   4350.7,
+   "ek"
+  ],
+  [
+   4350.7,
+   4351.3,
+   "ad",
+   "accent"
+  ],
+  [
+   4351.3,
+   4351.54,
+   "set",
+   "accent"
+  ],
+  [
+   4351.54,
+   4351.68,
+   "ke"
+  ],
+  [
+   4351.68,
+   4351.92,
+   "andar,"
+  ],
+  [
+   4351.92,
+   4352.4,
+   "toh"
+  ],
+  [
+   4352.4,
+   4352.52,
+   "wo"
+  ],
+  [
+   4352.52,
+   4352.78,
+   "teen"
+  ],
+  [
+   4352.78,
+   4353.08,
+   "video"
+  ],
+  [
+   4353.08,
+   4353.26,
+   "se"
+  ],
+  [
+   4353.26,
+   4353.34,
+   "hi"
+  ],
+  [
+   4353.34,
+   4353.54,
+   "rahe,"
+  ],
+  [
+   4353.54,
+   4354.02,
+   "agar"
+  ],
+  [
+   4354.02,
+   4354.24,
+   "koi"
+  ],
+  [
+   4354.24,
+   4354.38,
+   "ek"
+  ],
+  [
+   4354.38,
+   4354.6,
+   "video"
+  ],
+  [
+   4354.6,
+   4354.8,
+   "achha"
+  ],
+  [
+   4354.8,
+   4355.02,
+   "kaam"
+  ],
+  [
+   4355.02,
+   4355.24,
+   "nahi",
+   "bad"
+  ],
+  [
+   4355.24,
+   4355.4,
+   "kar"
+  ],
+  [
+   4355.4,
+   4355.54,
+   "raha"
+  ],
+  [
+   4355.54,
+   4355.86,
+   "toh"
+  ],
+  [
+   4355.86,
+   4356.08,
+   "usko"
+  ],
+  [
+   4356.08,
+   4356.32,
+   "band",
+   "bad"
+  ],
+  [
+   4356.32,
+   4356.48,
+   "kar"
+  ],
+  [
+   4356.48,
+   4356.78,
+   "dega"
+  ],
+  [
+   4356.78,
+   4357.14,
+   "aur"
+  ],
+  [
+   4357.14,
+   4357.38,
+   "uski"
+  ],
+  [
+   4357.38,
+   4357.58,
+   "jagah"
+  ],
+  [
+   4357.58,
+   4357.7,
+   "pe"
+  ],
+  [
+   4357.7,
+   4357.88,
+   "koi"
+  ],
+  [
+   4357.88,
+   4358.18,
+   "naya",
+   "good"
+  ],
+  [
+   4358.18,
+   4358.44,
+   "video",
+   "good"
+  ],
+  [
+   4358.44,
+   4358.72,
+   "create"
+  ],
+  [
+   4358.72,
+   4358.98,
+   "karke"
+  ],
+  [
+   4358.98,
+   4359.22,
+   "usme"
+  ],
+  [
+   4359.22,
+   4359.38,
+   "add"
+  ],
+  [
+   4359.38,
+   4359.54,
+   "kar"
+  ],
+  [
+   4359.54,
+   4359.82,
+   "dega,"
+  ],
+  [
+   4360.0,
+   4360.1,
+   "toh"
+  ],
+  [
+   4360.1,
+   4360.38,
+   "uske"
+  ],
+  [
+   4360.38,
+   4360.54,
+   "queue",
+   "accent"
+  ],
+  [
+   4360.54,
+   4360.7,
+   "mein"
+  ],
+  [
+   4360.7,
+   4360.94,
+   "poora"
+  ],
+  [
+   4360.94,
+   4361.32,
+   "rahega,"
+  ],
+  [
+   4361.44,
+   4361.66,
+   "toh"
+  ],
+  [
+   4361.66,
+   4361.72,
+   "ye"
+  ],
+  [
+   4361.72,
+   4361.98,
+   "poora"
+  ],
+  [
+   4361.98,
+   4362.16,
+   "ek"
+  ],
+  [
+   4362.16,
+   4363.0,
+   "system",
+   "accent"
+  ],
+  [
+   4363.0,
+   4363.24,
+   "hai."
+  ],
+  [
+   4428.46,
+   4428.76,
+   "Lifetime"
+  ],
+  [
+   4428.76,
+   4429.36,
+   "kaun"
+  ],
+  [
+   4429.68,
+   4429.82,
+   "si"
+  ],
+  [
+   4429.82,
+   4430.06,
+   "video"
+  ],
+  [
+   4430.06,
+   4430.24,
+   "ke"
+  ],
+  [
+   4430.24,
+   4430.4,
+   "upar"
+  ],
+  [
+   4430.4,
+   4430.88,
+   "kitna"
+  ],
+  [
+   4430.88,
+   4431.46,
+   "spend",
+   "accent"
+  ],
+  [
+   4431.46,
+   4431.74,
+   "hua,"
+  ],
+  [
+   4432.64,
+   4433.24,
+   "ye"
+  ],
+  [
+   4433.7,
+   4433.98,
+   "winners",
+   "good"
+  ],
+  [
+   4433.98,
+   4434.36,
+   "kaun"
+  ],
+  [
+   4434.36,
+   4434.46,
+   "hai,"
+  ],
+  [
+   4438.14,
+   4438.48,
+   "maine"
+  ],
+  [
+   4438.48,
+   4438.78,
+   "target",
+   "accent"
+  ],
+  [
+   4438.78,
+   4439.12,
+   "rakha"
+  ],
+  [
+   4439.12,
+   4439.32,
+   "hua"
+  ],
+  [
+   4439.32,
+   4439.52,
+   "hai"
+  ],
+  [
+   4439.52,
+   4440.08,
+   "ki"
+  ],
+  [
+   4440.08,
+   4440.46,
+   "mujhe"
+  ],
+  [
+   4440.46,
+   4440.68,
+   "jo"
+  ],
+  [
+   4440.68,
+   4440.94,
+   "lead",
+   "accent"
+  ],
+  [
+   4440.94,
+   4441.1,
+   "cost",
+   "accent"
+  ],
+  [
+   4441.1,
+   4441.48,
+   "chahiye"
+  ],
+  [
+   4446.0,
+   4446.56,
+   "agar"
+  ],
+  [
+   4447.32,
+   4447.86,
+   "zyada",
+   "bad"
+  ],
+  [
+   4447.86,
+   4448.02,
+   "aa"
+  ],
+  [
+   4448.02,
+   4448.2,
+   "rahi"
+  ],
+  [
+   4448.2,
+   4448.38,
+   "hai,"
+  ],
+  [
+   4448.38,
+   4449.0,
+   "us"
+  ],
+  [
+   4449.0,
+   4449.2,
+   "case"
+  ],
+  [
+   4449.2,
+   4449.52,
+   "mein"
+  ],
+  [
+   4449.52,
+   4449.76,
+   "teen",
+   "accent"
+  ],
+  [
+   4449.76,
+   4449.92,
+   "din",
+   "accent"
+  ],
+  [
+   4449.92,
+   4450.12,
+   "wait",
+   "accent"
+  ],
+  [
+   4450.12,
+   4450.42,
+   "karega,"
+  ],
+  [
+   4450.42,
+   4450.58,
+   "phir"
+  ],
+  [
+   4450.58,
+   4450.68,
+   "bhi"
+  ],
+  [
+   4450.68,
+   4450.86,
+   "ek",
+   "bad"
+  ],
+  [
+   4450.86,
+   4451.0,
+   "din",
+   "bad"
+  ],
+  [
+   4451.0,
+   4451.12,
+   "mein"
+  ],
+  [
+   4451.12,
+   4451.2,
+   "wo"
+  ],
+  [
+   4451.2,
+   4451.34,
+   "decision",
+   "bad"
+  ],
+  [
+   4451.34,
+   4451.56,
+   "nahi",
+   "bad"
+  ],
+  [
+   4451.56,
+   4451.76,
+   "lega,"
+  ],
+  [
+   4451.76,
+   4452.04,
+   "teen",
+   "good"
+  ],
+  [
+   4452.04,
+   4452.22,
+   "din",
+   "good"
+  ],
+  [
+   4452.22,
+   4452.4,
+   "wait",
+   "good"
+  ],
+  [
+   4452.4,
+   4452.86,
+   "karega."
+  ],
+  [
+   4452.86,
+   4453.46,
+   "agar"
+  ],
+  [
+   4453.46,
+   4453.66,
+   "teen",
+   "accent"
+  ],
+  [
+   4453.66,
+   4453.86,
+   "din",
+   "accent"
+  ],
+  [
+   4453.86,
+   4454.3,
+   "mein"
+  ],
+  [
+   4455.65,
+   4456.51,
+   "kam",
+   "bad"
+  ],
+  [
+   4456.51,
+   4456.77,
+   "nahi",
+   "bad"
+  ],
+  [
+   4456.77,
+   4456.97,
+   "hoti"
+  ],
+  [
+   4456.97,
+   4457.05,
+   "hai"
+  ],
+  [
+   4457.05,
+   4457.21,
+   "lead"
+  ],
+  [
+   4457.21,
+   4457.47,
+   "cost,"
+  ],
+  [
+   4457.47,
+   4457.97,
+   "toh"
+  ],
+  [
+   4457.97,
+   4458.21,
+   "band",
+   "bad"
+  ],
+  [
+   4458.21,
+   4458.33,
+   "kar"
+  ],
+  [
+   4458.33,
+   4458.97,
+   "dega."
+  ],
+  [
+   4459.9,
+   4460.02,
+   "wo"
+  ],
+  [
+   4460.02,
+   4460.3,
+   "saara"
+  ],
+  [
+   4460.3,
+   4460.54,
+   "logic",
+   "accent"
+  ],
+  [
+   4460.54,
+   4461.08,
+   "hai."
+  ]
+ ]
+}

@@ -1,0 +1,787 @@
+{
+ "id": "reel10-type-nahi-bol-ke-instruction-do",
+ "type": "reel",
+ "notes": "Face/graphic only (screen shows a Claude chat with third-party text). Member speaks before 6832 and after 6877. Whisper gaps 6851.9-6856.2 and 6858.6-6869.9 re-transcribed.",
+ "keep": [
+  [
+   6837.9,
+   6839.6
+  ],
+  [
+   6845.25,
+   6857.3
+  ],
+  [
+   6857.4,
+   6862.05
+  ],
+  [
+   6864.0,
+   6869.6
+  ],
+  [
+   6869.9,
+   6870.99
+  ],
+  [
+   6871.47,
+   6874.55
+  ]
+ ],
+ "style": {
+  "faceCenter": [
+   0.5,
+   0.45
+  ]
+ },
+ "hook": {
+  "text": "Main Claude ko TYPE nahi karta",
+  "highlight": [
+   "TYPE nahi"
+  ],
+  "highlightColor": "bad",
+  "sub": "Bol ke instruction deta hoon",
+  "duration": 3.0
+ },
+ "cta": {
+  "text": "Comment 'CLAUDE' karo",
+  "keyword": "CLAUDE",
+  "sub": "Free webinar ka link DM mein",
+  "icon": "MessageCircle",
+  "duration": 3.4,
+  "mode": "append"
+ },
+ "thumbnail": {
+  "t": 6868.9,
+  "title": "Type Nahi, Bolo",
+  "highlight": [
+   "Bolo"
+  ],
+  "subtitle": "Claude se better kaam",
+  "icon": "Mic"
+ },
+ "cover": {
+  "title": "Type Nahi, Bolo",
+  "highlight": [
+   "Bolo"
+  ],
+  "subtitle": "Claude se better kaam",
+  "icon": "Mic"
+ },
+ "layouts": [
+  {
+   "t": 6837.9,
+   "layout": "face"
+  }
+ ],
+ "beats": [
+  {
+   "t": 6838.68,
+   "end": 6839.6,
+   "type": "face",
+   "zoom": 1.22
+  },
+  {
+   "t": 6845.3,
+   "end": 6846.4,
+   "type": "icon",
+   "icon": "Bot",
+   "label": "Claude mein bhi",
+   "color": "accent"
+  },
+  {
+   "t": 6846.44,
+   "end": 6848.9,
+   "type": "keyword",
+   "layout": "graphic",
+   "text": "Bol ke instruction do",
+   "icon": "Mic",
+   "color": "good"
+  },
+  {
+   "t": 6849.0,
+   "end": 6849.8,
+   "type": "face",
+   "zoom": 1.25
+  },
+  {
+   "t": 6849.86,
+   "end": 6851.9,
+   "type": "icon",
+   "icon": "Keyboard",
+   "label": "Likh ke",
+   "color": "bad"
+  },
+  {
+   "t": 6851.94,
+   "end": 6853.0,
+   "type": "icon",
+   "icon": "Mic",
+   "label": "Bol ke",
+   "color": "good"
+  },
+  {
+   "t": 6853.08,
+   "end": 6854.7,
+   "type": "keyword",
+   "layout": "graphic",
+   "text": "Bahut bada difference",
+   "icon": "Scale",
+   "color": "accent"
+  },
+  {
+   "t": 6854.78,
+   "end": 6859.6,
+   "type": "compare",
+   "layout": "graphic",
+   "left": {
+    "title": "Likh ke",
+    "icon": "X",
+    "items": [
+     {
+      "text": "Kam detail",
+      "t": 6855.92
+     }
+    ]
+   },
+   "right": {
+    "title": "Bol ke",
+    "icon": "Check",
+    "items": [
+     {
+      "text": "Poori detail",
+      "t": 6857.76
+     },
+     {
+      "text": "Saara context",
+      "t": 6858.84
+     }
+    ]
+   }
+  },
+  {
+   "t": 6859.62,
+   "end": 6860.6,
+   "type": "face",
+   "zoom": 1.25
+  },
+  {
+   "t": 6860.62,
+   "end": 6862.05,
+   "type": "icon",
+   "icon": "ListChecks",
+   "label": "Zyada detail",
+   "color": "good"
+  },
+  {
+   "t": 6864.1,
+   "end": 6864.9,
+   "type": "face",
+   "zoom": 1.28
+  },
+  {
+   "t": 6865.0,
+   "end": 6866.3,
+   "type": "icon",
+   "icon": "TrendingUp",
+   "label": "Better kaam",
+   "color": "good"
+  },
+  {
+   "t": 6866.36,
+   "end": 6868.6,
+   "type": "keyword",
+   "layout": "graphic",
+   "text": "Claude ko ek hi cheez chahiye",
+   "icon": "Bot",
+   "color": "accent"
+  },
+  {
+   "t": 6868.68,
+   "end": 6870.99,
+   "type": "keyword",
+   "layout": "graphic",
+   "text": "CONTEXT",
+   "icon": "Brain",
+   "color": "accent",
+   "sub": "aap kya chahte ho"
+  },
+  {
+   "t": 6872.08,
+   "end": 6874.55,
+   "type": "flow",
+   "layout": "graphic",
+   "title": "Formula",
+   "items": [
+    {
+     "text": "Zyada context",
+     "icon": "Brain",
+     "t": 6872.32
+    },
+    {
+     "text": "Better kaam",
+     "icon": "TrendingUp",
+     "color": "good",
+     "t": 6873.88
+    }
+   ]
+  }
+ ],
+ "words": [
+  [
+   6837.94,
+   6838.06,
+   "Main"
+  ],
+  [
+   6838.06,
+   6838.26,
+   "likh",
+   "bad"
+  ],
+  [
+   6838.26,
+   6838.4,
+   "nahi"
+  ],
+  [
+   6838.4,
+   6838.56,
+   "raha"
+  ],
+  [
+   6838.56,
+   6838.64,
+   "hoon,"
+  ],
+  [
+   6838.68,
+   6838.78,
+   "main"
+  ],
+  [
+   6838.78,
+   6839.04,
+   "bol",
+   "accent"
+  ],
+  [
+   6839.04,
+   6839.16,
+   "ke"
+  ],
+  [
+   6839.16,
+   6839.32,
+   "kar"
+  ],
+  [
+   6839.32,
+   6839.46,
+   "raha"
+  ],
+  [
+   6839.46,
+   6839.58,
+   "hoon."
+  ],
+  [
+   6845.3,
+   6845.64,
+   "Claude",
+   "accent"
+  ],
+  [
+   6845.64,
+   6845.8,
+   "ke"
+  ],
+  [
+   6845.8,
+   6845.9,
+   "andar"
+  ],
+  [
+   6845.9,
+   6846.08,
+   "bhi"
+  ],
+  [
+   6846.08,
+   6846.3,
+   "yahan"
+  ],
+  [
+   6846.3,
+   6846.44,
+   "par"
+  ],
+  [
+   6846.44,
+   6847.12,
+   "instruction"
+  ],
+  [
+   6847.12,
+   6847.28,
+   "aata"
+  ],
+  [
+   6847.28,
+   6847.36,
+   "hai"
+  ],
+  [
+   6847.42,
+   6847.5,
+   "ki"
+  ],
+  [
+   6847.5,
+   6847.58,
+   "aap"
+  ],
+  [
+   6847.58,
+   6847.82,
+   "bol",
+   "accent"
+  ],
+  [
+   6847.82,
+   6847.98,
+   "ke"
+  ],
+  [
+   6847.98,
+   6848.2,
+   "cheez"
+  ],
+  [
+   6848.2,
+   6848.34,
+   "ko"
+  ],
+  [
+   6848.34,
+   6848.5,
+   "kar"
+  ],
+  [
+   6848.5,
+   6848.78,
+   "sakte"
+  ],
+  [
+   6848.78,
+   6848.86,
+   "ho."
+  ],
+  [
+   6849.0,
+   6849.42,
+   "Abhi"
+  ],
+  [
+   6849.42,
+   6849.58,
+   "do"
+  ],
+  [
+   6849.58,
+   6849.86,
+   "cheez:"
+  ],
+  [
+   6849.86,
+   6850.04,
+   "aap"
+  ],
+  [
+   6850.04,
+   6850.44,
+   "likh ke",
+   "bad"
+  ],
+  [
+   6850.44,
+   6850.58,
+   "jo"
+  ],
+  [
+   6850.58,
+   6850.88,
+   "cheez"
+  ],
+  [
+   6850.88,
+   6851.14,
+   "doge,"
+  ],
+  [
+   6851.16,
+   6851.38,
+   "instruction"
+  ],
+  [
+   6851.38,
+   6851.82,
+   "doge,"
+  ],
+  [
+   6851.94,
+   6852.18,
+   "aur"
+  ],
+  [
+   6852.18,
+   6852.42,
+   "bol",
+   "good"
+  ],
+  [
+   6852.42,
+   6852.58,
+   "ke"
+  ],
+  [
+   6852.58,
+   6852.88,
+   "doge,"
+  ],
+  [
+   6853.08,
+   6853.48,
+   "dono"
+  ],
+  [
+   6853.48,
+   6853.56,
+   "mein"
+  ],
+  [
+   6853.54,
+   6853.8,
+   "bahut",
+   "accent"
+  ],
+  [
+   6853.8,
+   6854.0,
+   "difference",
+   "accent"
+  ],
+  [
+   6854.0,
+   6854.4,
+   "hota"
+  ],
+  [
+   6854.4,
+   6854.78,
+   "hai."
+  ],
+  [
+   6854.78,
+   6855.0,
+   "Aap"
+  ],
+  [
+   6855.0,
+   6855.32,
+   "likh ke",
+   "bad"
+  ],
+  [
+   6855.32,
+   6855.58,
+   "doge,"
+  ],
+  [
+   6855.58,
+   6855.92,
+   "usme"
+  ],
+  [
+   6855.92,
+   6856.24,
+   "zyada"
+  ],
+  [
+   6856.24,
+   6856.44,
+   "detail",
+   "bad"
+  ],
+  [
+   6856.44,
+   6856.66,
+   "nahi"
+  ],
+  [
+   6856.66,
+   6856.76,
+   "de"
+  ],
+  [
+   6856.76,
+   6857.1,
+   "sakte"
+  ],
+  [
+   6857.1,
+   6857.3,
+   "hain."
+  ],
+  [
+   6857.5,
+   6857.62,
+   "Jab"
+  ],
+  [
+   6857.62,
+   6857.76,
+   "aap"
+  ],
+  [
+   6857.76,
+   6858.16,
+   "bol ke",
+   "good"
+  ],
+  [
+   6858.16,
+   6858.48,
+   "doge,"
+  ],
+  [
+   6858.58,
+   6858.84,
+   "jo"
+  ],
+  [
+   6858.84,
+   6859.1,
+   "saara"
+  ],
+  [
+   6859.1,
+   6859.34,
+   "detail,",
+   "good"
+  ],
+  [
+   6859.62,
+   6860.0,
+   "toh"
+  ],
+  [
+   6860.0,
+   6860.62,
+   "zyada"
+  ],
+  [
+   6860.62,
+   6860.9,
+   "detail"
+  ],
+  [
+   6860.9,
+   6861.2,
+   "mein"
+  ],
+  [
+   6861.2,
+   6861.28,
+   "aap"
+  ],
+  [
+   6861.26,
+   6861.48,
+   "usko"
+  ],
+  [
+   6861.48,
+   6861.7,
+   "bata"
+  ],
+  [
+   6861.7,
+   6862.02,
+   "sakte"
+  ],
+  [
+   6862.02,
+   6862.1,
+   "ho,"
+  ],
+  [
+   6864.1,
+   6864.24,
+   "and"
+  ],
+  [
+   6864.24,
+   6864.68,
+   "Claude",
+   "accent"
+  ],
+  [
+   6864.68,
+   6865.0,
+   "usi"
+  ],
+  [
+   6865.0,
+   6865.12,
+   "ke"
+  ],
+  [
+   6865.12,
+   6865.26,
+   "upar"
+  ],
+  [
+   6865.26,
+   6865.5,
+   "zyada"
+  ],
+  [
+   6865.5,
+   6865.7,
+   "kaam"
+  ],
+  [
+   6865.7,
+   6865.96,
+   "karta"
+  ],
+  [
+   6865.96,
+   6866.06,
+   "hai."
+  ],
+  [
+   6866.36,
+   6866.7,
+   "Claude"
+  ],
+  [
+   6866.7,
+   6866.96,
+   "ko"
+  ],
+  [
+   6866.96,
+   6867.72,
+   "ek"
+  ],
+  [
+   6867.72,
+   6867.8,
+   "hi"
+  ],
+  [
+   6867.8,
+   6867.98,
+   "cheez"
+  ],
+  [
+   6867.98,
+   6868.28,
+   "chahiye:"
+  ],
+  [
+   6868.68,
+   6869.06,
+   "zyada"
+  ],
+  [
+   6869.06,
+   6869.44,
+   "context,",
+   "accent"
+  ],
+  [
+   6869.94,
+   6870.3,
+   "Kya"
+  ],
+  [
+   6870.3,
+   6870.66,
+   "chahte"
+  ],
+  [
+   6870.66,
+   6870.8,
+   "ho"
+  ],
+  [
+   6870.8,
+   6870.92,
+   "aap."
+  ],
+  [
+   6872.08,
+   6872.18,
+   "Aur"
+  ],
+  [
+   6872.18,
+   6872.32,
+   "wo"
+  ],
+  [
+   6872.32,
+   6872.9,
+   "context",
+   "accent"
+  ],
+  [
+   6872.9,
+   6873.02,
+   "ke"
+  ],
+  [
+   6873.02,
+   6873.32,
+   "base"
+  ],
+  [
+   6873.32,
+   6873.52,
+   "par"
+  ],
+  [
+   6873.52,
+   6873.6,
+   "hi"
+  ],
+  [
+   6873.56,
+   6873.72,
+   "wo"
+  ],
+  [
+   6873.72,
+   6873.88,
+   "cheez"
+  ],
+  [
+   6873.88,
+   6874.12,
+   "kaam"
+  ],
+  [
+   6874.12,
+   6874.4,
+   "karta"
+  ],
+  [
+   6874.4,
+   6874.5,
+   "hai."
+  ]
+ ]
+}

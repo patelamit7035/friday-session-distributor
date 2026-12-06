@@ -1,0 +1,24 @@
+# Friday Session Distributor
+
+Turns Amit Patel's weekly Friday Mastermind (Zoom) into:
+
+1. **Members version**: the full session as topic-wise parts, published in the FunnelOS course
+   "Weekly Mastermind Session".
+2. **Public content**: heavily edited Reels/Shorts and about 5 minute YouTube videos, with
+   covers, thumbnails, titles, descriptions and tags, scheduled on YouTube and Instagram.
+
+It runs every Saturday 01:30 IST as a scheduled cloud session. The step-by-step job is in
+**[RUNBOOK.md](RUNBOOK.md)**.
+
+```
+RUNBOOK.md               weekly job, step by step (read this first)
+docs/EDITING-RULES.md    editing brief: hooks, pacing, privacy, QA
+studio/                  Remotion editing engine (see studio/README.md)
+members/make_parts.py    members version: parts, silence trim, title cards, under 93 MB
+pub/schedule.py          slot picker for the posting rule + ledger recorder
+pub/ledger.json          everything already scheduled (prevents double posting)
+pub/vidiq_put.sh         resumable upload to vidIQ's signed URL
+sessions/<date>/         per-session parts list and video metadata
+```
+
+Free tools only: ffmpeg, faster-whisper, Remotion. No paid voice or video APIs.

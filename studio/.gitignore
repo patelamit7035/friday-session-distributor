@@ -1,0 +1,9 @@
+node_modules/
+build/
+__pycache__/
+*.mp4
+*.wav
+*.png
+!public/**/*.png
+specs/work/
+!public/sfx/*.wav

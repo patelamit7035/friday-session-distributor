@@ -1,0 +1,144 @@
+# Weekly run: Friday Mastermind to members course, YouTube and Instagram
+
+This is the job a scheduled cloud session runs every **Saturday 01:30 IST**, after Amit Patel's
+Friday Mastermind on Zoom. The session runs alone. Amit does not review drafts, and he has given
+a standing approval to publish and schedule everything this runbook produces, under the rules
+below. Do every step; when a step is blocked, finish the rest and report the blocker at the end.
+
+Work dir: `/home/user/zoom/<DATE>/` where DATE is the Friday's date (YYYY-MM-DD).
+Repo: this checkout (`friday-session-distributor`). Commit and push the ledger and the session
+folder at the end.
+
+## Hard rules (never break)
+
+1. **Free tools only.** No ElevenLabs or any paid generation API. Local faster-whisper, ffmpeg,
+   Remotion only.
+2. **Public content (YouTube, Instagram) is for people who are not yet customers.** It contains
+   only Amit's own voice and face. Never a member's face, voice, name, business, numbers, or a
+   chat panel with names. Shared screens that show a member's build: face or graphic layout only.
+   Cut members-only references ("next Friday", "group mein recording").
+3. **Members version (FunnelOS course)** is the full session, so members appear there. It goes
+   only into the course. Never share its vault links anywhere else.
+4. Never put a number or claim on screen that Amit did not clearly say. No income claims.
+5. Roman Hinglish on screen. No Devanagari. Never the em dash or en dash characters anywhere
+   (titles, descriptions, captions, code comments you write).
+6. Never schedule the same video twice: every item goes into `pub/ledger.json`, and you check
+   the ledger before publishing.
+
+## 0. Setup
+
+```bash
+cd studio && npm ci && cd ..          # Remotion engine
+pip install faster-whisper numpy      # if missing
+bash studio/tools/gen_sfx.sh          # only if studio/public/sfx is empty
+```
+Network hosts needed: ssrweb.zoom.us (recording download), huggingface.co and its CDN hosts
+(Whisper model), myappzbackend.com (FunnelOS vault upload), mcp.vidiq.com and
+storage.googleapis.com (vidIQ uploads). If one is refused, request it through the environment
+tools and continue with other steps meanwhile.
+
+## 1. Fetch the recording (Zoom_for_Claude connector)
+
+1. `recordings_list` for the last 2 days. Pick the Friday Mastermind meeting of DATE (longest
+   recording on that Friday, usually about 3 hours).
+2. `get_recording_resource` with `types=playUrl,transcript`. The playUrl is a signed URL valid
+   for about 4 hours; if it expires (AccessDenied), call it again.
+3. Download: `curl -L -o /home/user/zoom/raw/<DATE>.mp4 "<playUrl>"`.
+4. Audio: `ffmpeg -i raw/<DATE>.mp4 -ac 1 -ar 16000 raw/<DATE>.wav`.
+5. If there is no recording for that Friday, stop and report "no session this week".
+
+Set for every later command:
+```bash
+export SESSION_SRC=/home/user/zoom/raw/<DATE>.mp4
+export SESSION_WAV=/home/user/zoom/raw/<DATE>.wav
+export SESSION_OUT=/home/user/zoom/<DATE>/output
+```
+
+## 2. Transcript
+
+Zoom's transcript is good for finding topics but garbled for exact words. For word timings run
+(about 3x realtime, 20-minute chunks so memory stays safe):
+```bash
+cd studio && tools/transcribe_full.sh $SESSION_WAV /home/user/zoom/<DATE>/transcript
+```
+
+## 3. Members version to FunnelOS course (do this first, it is the members' promise)
+
+1. From the transcript, split the session into topic-wise parts (usually 8 to 12): skip the
+   waiting-room start, cut where the topic changes. Write
+   `sessions/<DATE>/parts.json` (see `sessions/2026-12-04/parts.json` for the format; `label` like
+   "11 DEC 2026"; Roman Hinglish titles such as "Live Case: ..." or "Q&A + ...").
+2. `python3 members/make_parts.py sessions/<DATE>/parts.json --src $SESSION_SRC --wav $SESSION_WAV --out /home/user/zoom/<DATE>/members`
+   (shortens long silences, adds a 4 s title card, keeps each part under 93 MB; re-run resumes).
+3. Look at the title card frame of each part (`ffmpeg -ss 1 -frames:v 1`).
+4. FunnelOS connector, for each part in order:
+   `get_vault_upload_url` then `curl -X PUT -H 'Content-Type: video/mp4' --data-binary @partNN.mp4 "<upload_url>"`
+   (wait for 200; run uploads in the foreground with `wait`, never `wait | ...`), then
+   `create_vault_file` (preview, then `confirm:true` with the `preview_token`).
+   If a call ends in "Bad Gateway", check with `query_vault_files` before repeating it.
+5. Course **"Weekly Mastermind Session"** (id `91ccf984-1c63-5611-bdbb-f49a2e956143`). Use the
+   section for the month (December = `9b3b3895-da60-4194-940e-be1e07f6ac86`). For a new month,
+   create a section named after the month with `community_add_course_section`.
+6. `community_add_lesson` one by one, in part order: type `upload_video`, `published: true`,
+   title `"<D Mon> | Part N: <title>"`, description `"Friday Mastermind, <D Mon YYYY>. <one line>"`.
+
+## 4. Public content: plan
+
+Read `docs/EDITING-RULES.md` (production brief) and `studio/README.md` (engine + spec format).
+From the transcript pick:
+- **Reels/Shorts: at least 8**, 30 to 60 s, each one idea with a strong hook in the first 1 to 3 s.
+- **YouTube long videos: at least 3**, about 5 min (3.5 to 6), each one clear topic.
+Audience: Indian coaches, consultants, course creators, small business owners who are not yet
+customers. Note every range where the shared screen or a voice belongs to a member, and avoid it.
+
+## 5. Edit and render
+
+- One JSON spec per video in `studio/specs/` (copy patterns from the 2026-12-04 specs).
+- Reels: new visual about every 1 s, word-by-word captions, CTA "Comment '<KEYWORD>' karo".
+- Long: visual every 2 to 4 s, no silent parts, chapter cards, coming-up montage, lower third,
+  end screen; CTA subscribe + "Free webinar ka link description mein".
+- Render one at a time: `flock /tmp/studio-render.lock python3 make.py specs/<id>.json --concurrency 3`.
+- QA: extract frames (`tools/qa_frames.py`) and look at them: captions in sync, nothing cut off,
+  no member on screen, cover/thumbnail readable small. Fix and re-render.
+- Outputs: `$SESSION_OUT/reels/`, `$SESSION_OUT/youtube/`, `$SESSION_OUT/thumbnails/` (long
+  videos also need a JPG under 2 MB), `$SESSION_OUT/meta/<id>.json` with title, description
+  (long: chapters from the final edit), tags, ig_caption (reels), duration_sec.
+- Webinar link everywhere: **https://workshop.onemanbusiness.in/**. In Instagram captions also
+  add the line `Ya seedha link: workshop.onemanbusiness.in (bio mein bhi hai)`.
+
+## 6. Schedule (vidIQ connector)
+
+Accounts: YouTube "Digital Amit" `UCzWIvT8Vzrs0uUVVL5Clbtw`, Instagram digital.amit1
+`28789774603967005` (check `vidiq_social_account_list`: both must have `canPublish: true`).
+
+1. Slots: `python3 pub/schedule.py --type short --count <reels>` and
+   `python3 pub/schedule.py --type long --count <longs>`. This applies the rule: daily including
+   Saturday, continue after the last scheduled day, 1 per day until 30 days ahead are covered,
+   then a 2nd slot per day from the nearest day. Shorts 10:00 / 18:00 IST, long 20:00 / 13:00 IST.
+   Instagram reels go at the same time as their Short.
+2. Video upload: `vidiq_video_upload(localFile)` gives a signed URL; run
+   `bash pub/vidiq_put.sh FILE SIZE URL TYPE ID` (resumable PUT), then call
+   `vidiq_video_upload(uploadId)` until it is ready. Thumbnails: `vidiq_upload_image` (get
+   uploadUrl + transferId, `curl -X PUT` the JPG, call again with transferId for the imageId).
+3. Drafts with `vidiq_social_post_draft_create`:
+   - YouTube: title, text = description, tags, categoryId 27, privacyStatus "private",
+     publishAt = slot, thumbnailImageId (long videos).
+   - Instagram reel: separate draft, media = same video uploadId, text = ig_caption, publishAt = slot.
+   - Changing a destination's text later resets its publishAt: set publishAt again after any edit.
+4. Publish each draft with `vidiq_social_post_publish(postId, revision)`. This is pre-approved
+   by Amit for content made by this runbook.
+   - If YouTube answers `verification_required`, you cannot finish it: keep the drafts, and put the
+     verification link at the top of your final report so Amit can open it.
+   - If Instagram has `canPublish: false`, call `vidiq_social_account_connect` and put that link in
+     the report.
+5. Check `vidiq_social_post_status` until each YouTube destination is completed (it uploads
+   private and goes public at publishAt). Instagram shows "scheduled".
+6. Record every item: write a JSON list and run `python3 pub/schedule.py record items.json`
+   (id `"<DATE>/<video id>"`, type short|long, publishAt, youtube {postId, videoId}, instagram {postId}).
+
+## 7. Finish
+
+- `git add pub/ledger.json sessions/<DATE> studio/specs` (never mp4/wav), commit, push to main.
+- Final report (Roman Hinglish, short): members parts added (count, course link), each
+  YouTube/Instagram item with date-time IST and link, anything blocked and the exact link or
+  step Amit must do. Do not claim anything you did not verify.

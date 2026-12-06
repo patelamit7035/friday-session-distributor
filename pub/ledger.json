@@ -1,0 +1,210 @@
+{
+ "channel": "UCzWIvT8Vzrs0uUVVL5Clbtw",
+ "rule": "daily 1 per type; reels 10:00 IST slot1 / 18:00 slot2; long 20:00 slot1 / 13:00 slot2; fill 30 days ahead, then 2nd slot from nearest day",
+ "status_note": "all 14 uploaded to YouTube 6 Dec 2026, private until publishAt",
+ "items": [
+  {
+   "id": "long01",
+   "type": "long",
+   "postId": "1881632d-eaba-41f5-9126-8b99c65ecf7d",
+   "revision": "9c0702b8",
+   "publishAt": "2026-12-06T20:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "gNCCT7l0fgs",
+   "url": "https://youtu.be/gNCCT7l0fgs"
+  },
+  {
+   "id": "reel01",
+   "type": "short",
+   "postId": "544b6511-b7a3-4a8a-ac88-175858e9210f",
+   "revision": "8b6e6224",
+   "publishAt": "2026-12-07T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "i8Ay1utcGcA",
+   "url": "https://youtu.be/i8Ay1utcGcA",
+   "instagram": {
+    "postId": "2d8d9a67-604c-4149-88c3-e0b43c71c2ad",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-07T10:00:00+05:30"
+   }
+  },
+  {
+   "id": "long03",
+   "type": "long",
+   "postId": "548df70f-1bd6-4629-9a61-323578adbb1c",
+   "revision": "9c838ccc",
+   "publishAt": "2026-12-07T20:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "A_4gr_GB1bw",
+   "url": "https://youtu.be/A_4gr_GB1bw"
+  },
+  {
+   "id": "reel03",
+   "type": "short",
+   "postId": "bb528cb8-e089-4af2-94ab-9235029f26de",
+   "revision": "dc34dada",
+   "publishAt": "2026-12-08T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "0So1N77Z-5Q",
+   "url": "https://youtu.be/0So1N77Z-5Q",
+   "instagram": {
+    "postId": "d1b243e9-e4e9-4643-9edf-06df89708b10",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-08T10:00:00+05:30"
+   }
+  },
+  {
+   "id": "long02",
+   "type": "long",
+   "postId": "20b877a6-9783-4454-8991-7eee8babcbc9",
+   "revision": "8917d0f4",
+   "publishAt": "2026-12-08T20:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "N5pmx6D6hT4",
+   "url": "https://youtu.be/N5pmx6D6hT4"
+  },
+  {
+   "id": "reel04",
+   "type": "short",
+   "postId": "18483dcb-33c9-4040-8371-4338ec279aaa",
+   "revision": "40be426f",
+   "publishAt": "2026-12-09T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "HC6f-RzrscY",
+   "url": "https://youtu.be/HC6f-RzrscY",
+   "instagram": {
+    "postId": "09e5ec9e-af6b-4ee8-999a-e889de23751e",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-09T10:00:00+05:30"
+   }
+  },
+  {
+   "id": "long04",
+   "type": "long",
+   "postId": "e0b21f63-3636-4eec-a5c3-019fd0b45c6d",
+   "revision": "72cd0f14",
+   "publishAt": "2026-12-09T20:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "OSn6y5bJD9o",
+   "url": "https://youtu.be/OSn6y5bJD9o"
+  },
+  {
+   "id": "reel02",
+   "type": "short",
+   "postId": "fde561ed-b994-4aea-a41d-a33a3a681e83",
+   "revision": "b54172ae",
+   "publishAt": "2026-12-10T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "jm_lssb9YW4",
+   "url": "https://youtu.be/jm_lssb9YW4",
+   "instagram": {
+    "postId": "fb491bd2-fa05-4f8f-83ba-5767b73974d0",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-10T10:00:00+05:30"
+   }
+  },
+  {
+   "id": "reel09",
+   "type": "short",
+   "postId": "30448dd9-06ee-40c7-ab04-4ce86326c363",
+   "revision": "0eb24b89",
+   "publishAt": "2026-12-11T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "DYyPj4jrBNY",
+   "url": "https://youtu.be/DYyPj4jrBNY",
+   "instagram": {
+    "postId": "c5259e31-5869-48ea-b314-1ef8d7f5927b",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-11T10:00:00+05:30"
+   }
+  },
+  {
+   "id": "reel06",
+   "type": "short",
+   "postId": "9a5d18ba-344a-43e6-bce0-e04e88a612a0",
+   "revision": "fc0e3aee",
+   "publishAt": "2026-12-12T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "QghnfbrVZpo",
+   "url": "https://youtu.be/QghnfbrVZpo",
+   "instagram": {
+    "postId": "c151b5d9-0fe0-4b4f-bf14-058d0e70c403",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-12T10:00:00+05:30"
+   }
+  },
+  {
+   "id": "reel07",
+   "type": "short",
+   "postId": "bd2d2b98-56d5-4ead-a0c0-bd29483f2fa8",
+   "revision": "71781846",
+   "publishAt": "2026-12-13T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "ParFgHaRb8w",
+   "url": "https://youtu.be/ParFgHaRb8w",
+   "instagram": {
+    "postId": "7171f63c-63b2-4e31-a032-45b4627ee2e0",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-13T10:00:00+05:30"
+   }
+  },
+  {
+   "id": "reel05",
+   "type": "short",
+   "postId": "73bf4c8b-fc5c-4d8e-a407-d00c53fbaf14",
+   "revision": "1eec7e08",
+   "publishAt": "2026-12-14T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "xYla_Ubaisk",
+   "url": "https://youtu.be/xYla_Ubaisk",
+   "instagram": {
+    "postId": "ca48c914-2f6a-4c03-966b-adde14969e40",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-14T10:00:00+05:30"
+   }
+  },
+  {
+   "id": "reel08",
+   "type": "short",
+   "postId": "0ccdfbab-7c10-4a63-b8cc-68b08efebcca",
+   "revision": "b39241a8",
+   "publishAt": "2026-12-15T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "4y_hRTfhd7k",
+   "url": "https://youtu.be/4y_hRTfhd7k",
+   "instagram": {
+    "postId": "84b85022-417f-44d3-a9be-ac8bdf4c2f54",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-15T10:00:00+05:30"
+   }
+  },
+  {
+   "id": "reel10",
+   "type": "short",
+   "postId": "be1cd71a-6f76-4e81-ad46-6895102bd2eb",
+   "revision": "697ab04a",
+   "publishAt": "2026-12-16T10:00:00+05:30",
+   "status": "scheduled_private_on_youtube",
+   "youtubeId": "-htBPu_zqYg",
+   "url": "https://youtu.be/-htBPu_zqYg",
+   "instagram": {
+    "postId": "51a23e4d-92c2-46ef-975f-0ccc6a198504",
+    "account": "28789774603967005",
+    "status": "scheduled",
+    "publishAt": "2026-12-16T10:00:00+05:30"
+   }
+  }
+ ],
+ "last_short_day": "2026-12-16",
+ "last_long_day": "2026-12-09",
+ "instagram_last_day": "2026-12-16"
+}
