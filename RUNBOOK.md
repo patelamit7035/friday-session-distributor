@@ -17,8 +17,8 @@ folder at the end.
    only Amit's own voice and face. Never a member's face, voice, name, business, numbers, or a
    chat panel with names. Shared screens that show a member's build: face or graphic layout only.
    Cut members-only references ("next Friday", "group mein recording").
-3. **Members version (FunnelOS course)** is the full session, so members appear there. It goes
-   only into the course. Never share its vault links anywhere else.
+3. **Members version (FunnelOS course)** is the full session as ONE video with chapter timestamps
+   (never several part videos), so members appear there. It goes only into the course. Never share its vault links anywhere else.
 4. Never put a number or claim on screen that Amit did not clearly say. No income claims.
 5. Roman Hinglish on screen. No Devanagari. Never the em dash or en dash characters anywhere
    (titles, descriptions, captions, code comments you write).
@@ -62,25 +62,40 @@ Zoom's transcript is good for finding topics but garbled for exact words. For wo
 cd studio && tools/transcribe_full.sh $SESSION_WAV /home/user/zoom/<DATE>/transcript
 ```
 
-## 3. Members version to FunnelOS course (do this first, it is the members' promise)
+## 3. Members version to FunnelOS course: ONE video (do this first, it is the members' promise)
 
-1. From the transcript, split the session into topic-wise parts (usually 8 to 12): skip the
-   waiting-room start, cut where the topic changes. Write
-   `sessions/<DATE>/parts.json` (see `sessions/2026-12-04/parts.json` for the format; `label` like
-   "11 DEC 2026"; Roman Hinglish titles such as "Live Case: ..." or "Q&A + ...").
-2. `python3 members/make_parts.py sessions/<DATE>/parts.json --src $SESSION_SRC --wav $SESSION_WAV --out /home/user/zoom/<DATE>/members`
-   (shortens long silences, adds a 4 s title card, keeps each part under 93 MB; re-run resumes).
-3. Look at the title card frame of each part (`ffmpeg -ss 1 -frames:v 1`).
-4. FunnelOS connector, for each part in order:
-   `get_vault_upload_url` then `curl -X PUT -H 'Content-Type: video/mp4' --data-binary @partNN.mp4 "<upload_url>"`
-   (wait for 200; run uploads in the foreground with `wait`, never `wait | ...`), then
+**Rule from Amit: the FunnelOS course gets exactly ONE video per Friday session. Never upload
+several parts (no "Part 1, Part 2" lessons).** Topics become chapters inside that one video and a
+timestamp list in the lesson description, like YouTube chapters. (Reels and long videos for
+YouTube/Instagram are still many separate videos; this rule is only for FunnelOS.)
+
+1. From the transcript, split the session into topics (usually 8 to 12): skip the waiting-room
+   start, cut where the topic changes. Write `sessions/<DATE>/parts.json` (see
+   `sessions/2026-12-04/parts.json` for the format; `label` like "11 DEC 2026"; Roman Hinglish
+   titles such as "Live Case: ..." or "Q&A + ..."). These are chapters, not separate uploads.
+2. `python3 members/make_full.py sessions/<DATE>/parts.json --src $SESSION_SRC --wav $SESSION_WAV --out /home/user/zoom/<DATE>/members_full`
+   It shortens long silences, puts a 4 s "TOPIC N" title card at the start of each chapter,
+   joins everything into `full.mp4` sized under 95 MB (vault limit is 100 MB per video; it
+   lowers the bitrate to fit, 1280 wide, 10 fps) and writes `chapters.txt` with the timestamps.
+   Re-running resumes. About 1 to 2 hours for a 3-hour session.
+3. QA: look at a few frames (`ffmpeg -ss <t> -frames:v 1`), including one title card and one
+   shared screen: text on screen must be readable. Check `full.mp4` is under 100 MB.
+4. FunnelOS connector: `get_vault_upload_url` then
+   `curl -X PUT -H 'Content-Type: video/mp4' --data-binary @full.mp4 "<upload_url>"`
+   (wait for 200; run it in the foreground, never `... | grep` after `wait`), then
    `create_vault_file` (preview, then `confirm:true` with the `preview_token`).
    If a call ends in "Bad Gateway", check with `query_vault_files` before repeating it.
 5. Course **"Weekly Mastermind Session"** (id `91ccf984-1c63-5611-bdbb-f49a2e956143`). Use the
    section for the month (December = `9b3b3895-da60-4194-940e-be1e07f6ac86`). For a new month,
    create a section named after the month with `community_add_course_section`.
-6. `community_add_lesson` one by one, in part order: type `upload_video`, `published: true`,
-   title `"<D Mon> | Part N: <title>"`, description `"Friday Mastermind, <D Mon YYYY>. <one line>"`.
+6. ONE `community_add_lesson`: type `upload_video`, `published: true`,
+   title `"Friday Mastermind | <D Mon YYYY>"`, description:
+   ```
+   Friday Mastermind, <D Mon YYYY>. Is session mein kya cover hua (time pe click/seek karein):
+
+   <contents of chapters.txt, one "MM:SS Title" line per topic>
+   ```
+   Before adding, check the section has no lesson for this date yet (never add it twice).
 
 ## 4. Public content: plan
 
@@ -139,6 +154,6 @@ Accounts: YouTube "Digital Amit" `UCzWIvT8Vzrs0uUVVL5Clbtw`, Instagram digital.a
 ## 7. Finish
 
 - `git add pub/ledger.json sessions/<DATE> studio/specs` (never mp4/wav), commit, push to main.
-- Final report (Roman Hinglish, short): members parts added (count, course link), each
+- Final report (Roman Hinglish, short): the one members video added (lesson title, length, course link), each
   YouTube/Instagram item with date-time IST and link, anything blocked and the exact link or
   step Amit must do. Do not claim anything you did not verify.

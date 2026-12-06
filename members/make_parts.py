@@ -76,7 +76,7 @@ def main():
             f"[0:v]select='{sel}',setpts=N/FRAME_RATE/TB,scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,fps=24[v];"
             f"[0:a]aselect='{sel}',asetpts=N/SR/TB[a];"
             f"color=c=0x111111:s=1280x720:d=4:r=24,"
-            f"drawtext=expansion=none:fontfile={FONT}:text='FRIDAY MASTERMIND  {esc(label)}  PART {int(pid)}':fontcolor=0xFFC400:fontsize=26:x=(w-tw)/2:y=210,"
+            f"drawtext=expansion=none:fontfile={FONT}:text='FRIDAY MASTERMIND  {esc(label)}  TOPIC {int(pid)}':fontcolor=0xFFC400:fontsize=26:x=(w-tw)/2:y=210,"
             f"drawtext=expansion=none:fontfile={FONT}:text='{esc(title)}':fontcolor=white:fontsize=46:x=(w-tw)/2:y=300,"
             f"drawtext=expansion=none:fontfile={FONT2}:text='{esc(sub)}':fontcolor=0xBBBBBB:fontsize=28:x=(w-tw)/2:y=390,format=yuv420p,setsar=1[tv];"
             f"anullsrc=r=48000:cl=mono,atrim=0:4[ta];[v]setsar=1,format=yuv420p[v2];"
