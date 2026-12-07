@@ -96,6 +96,9 @@ YouTube/Instagram are still many separate videos; this rule is only for FunnelOS
    <contents of chapters.txt, one "MM:SS Title" line per topic>
    ```
    Before adding, check the section has no lesson for this date yet (never add it twice).
+   Note: `community_archive_course_item` does NOT hide a lesson from the members' player
+   (community.funnelos.in). To take a lesson away from members, set it to draft
+   (`community_update_course_item` with `published: false`).
 
 ## 4. Public content: plan
 
