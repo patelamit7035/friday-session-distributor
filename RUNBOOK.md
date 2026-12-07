@@ -89,7 +89,11 @@ YouTube/Instagram are still many separate videos; this rule is only for FunnelOS
    section for the month (December = `9b3b3895-da60-4194-940e-be1e07f6ac86`). For a new month,
    create a section named after the month with `community_add_course_section`.
 6. ONE `community_add_lesson`: type `upload_video`, `published: true`,
-   title `"Friday Mastermind | <D Mon YYYY>"`, description:
+   title `"<D Mon> | <what this session was about>"`: never just "Friday Mastermind" (every
+   session is one). Name the main theme and the biggest things covered, from the chapters,
+   in Roman Hinglish, about 60 to 90 characters. Example for 4 Dec 2026:
+   `"4 Dec | FunnelOS + Claude AI Business Automation: 5 Live Cases + Automated Meta Ads"`.
+   Description:
    ```
    Friday Mastermind, <D Mon YYYY>. Is session mein kya cover hua (time pe click/seek karein):
 
