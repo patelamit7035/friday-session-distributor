@@ -24,6 +24,28 @@ folder at the end.
    (titles, descriptions, captions, code comments you write).
 6. Never schedule the same video twice: every item goes into `pub/ledger.json`, and you check
    the ledger before publishing.
+7. **Cover and thumbnail are mandatory. A post without one is not finished.**
+   - Every YouTube Short must have a designed cover, attached as the YouTube custom thumbnail
+     at upload or draft time.
+   - The matching Instagram Reel must use that same designed cover, set as the Reel cover at
+     upload or draft time. Never schedule a Reel and hope the first video frame will do.
+   - Every YouTube long video must have a custom thumbnail, attached at upload or draft time.
+   - Quality: designer quality, viral style, not a basic or text-only card. Curiosity gap, so
+     people feel they must watch. Visual first, text second. One person (Amit) with a clear
+     emotion, plus a visual of the result or dream the video delivers, so the thumbnail alone
+     shows what is inside. Short punchy text, max about 4 words, Roman Hinglish or English.
+   - Long thumbnail size: 1280x720 (16:9), JPG under 2 MB. Short and Reel cover size: 1080x1920
+     (9:16), with all key content (face, result visual, text) inside the center 1080x1350 safe
+     area so the Instagram grid crop still reads.
+   - The Remotion still (spec `thumbnail` / `cover`) can be a starting frame. It is not enough
+     on its own if it is a text card or a plain face frame. Build a designer still that meets
+     the rules above. If an image model is available in this environment, use it with a
+     reference photo of Amit. If not, compose the still locally (ffmpeg or Remotion) so it still
+     has Amit, a result visual, and short text. Do not break rule 1 to do this.
+   - If any Short, Reel, or long video is missing its cover or thumbnail, flag it in the final
+     report and in `pub/ledger.json` (`cover.status: "missing"`). Run
+     `python3 pub/schedule.py check` on the items you just recorded. A missing cover means the
+     run is not complete. Do not claim the week is done.
 
 ## 0. Setup
 
@@ -121,10 +143,13 @@ customers. Note every range where the shared screen or a voice belongs to a memb
   end screen; CTA subscribe + "Free webinar ka link description mein".
 - Render one at a time: `flock /tmp/studio-render.lock python3 make.py specs/<id>.json --concurrency 3`.
 - QA: extract frames (`tools/qa_frames.py`) and look at them: captions in sync, nothing cut off,
-  no member on screen, cover/thumbnail readable small. Fix and re-render.
-- Outputs: `$SESSION_OUT/reels/`, `$SESSION_OUT/youtube/`, `$SESSION_OUT/thumbnails/` (long
-  videos also need a JPG under 2 MB), `$SESSION_OUT/meta/<id>.json` with title, description
-  (long: chapters from the final edit), tags, ig_caption (reels), duration_sec.
+  no member on screen, cover/thumbnail readable small. Covers and thumbnails must be checked at
+  small size against rule 7 (face emotion, result visual, short text, safe area). Fix and re-render.
+- Outputs: `$SESSION_OUT/reels/`, `$SESSION_OUT/youtube/`, `$SESSION_OUT/thumbnails/` (a
+  designer cover or thumbnail for every item, not a basic text card; long videos also need a
+  JPG under 2 MB), `$SESSION_OUT/meta/<id>.json` with title, description (long: chapters from
+  the final edit), tags, ig_caption (reels), duration_sec, and `thumbnail` path. Follow hard
+  rule 7 for design, size, and the Instagram 1080x1350 safe area.
 - Webinar link everywhere: **https://workshop.onemanbusiness.in/**. In Instagram captions also
   add the line `Ya seedha link: workshop.onemanbusiness.in (bio mein bhi hai)`.
 
@@ -140,12 +165,16 @@ Accounts: YouTube "Digital Amit" `UCzWIvT8Vzrs0uUVVL5Clbtw`, Instagram digital.a
    Instagram reels go at the same time as their Short.
 2. Video upload: `vidiq_video_upload(localFile)` gives a signed URL; run
    `bash pub/vidiq_put.sh FILE SIZE URL TYPE ID` (resumable PUT), then call
-   `vidiq_video_upload(uploadId)` until it is ready. Thumbnails: `vidiq_upload_image` (get
-   uploadUrl + transferId, `curl -X PUT` the JPG, call again with transferId for the imageId).
+   `vidiq_video_upload(uploadId)` until it is ready. Covers and thumbnails for every item:
+   `vidiq_upload_image` (get uploadUrl + transferId, `curl -X PUT` the JPG or PNG, call again
+   with transferId for the imageId). Long videos and Shorts both need this YouTube image id.
 3. Drafts with `vidiq_social_post_draft_create`:
    - YouTube: title, text = description, tags, categoryId 27, privacyStatus "private",
-     publishAt = slot, thumbnailImageId (long videos).
-   - Instagram reel: separate draft, media = same video uploadId, text = ig_caption, publishAt = slot.
+     publishAt = slot, thumbnailImageId for every long video and every Short (not only longs).
+   - Instagram reel: separate draft, media = same video uploadId, text = ig_caption,
+     publishAt = slot, and the designed cover set as the Reel cover at draft or upload time
+     (use the cover or image field the vidIQ Instagram draft supports; look the field up if
+     needed). Do not publish or schedule a Reel without that cover.
    - Changing a destination's text later resets its publishAt: set publishAt again after any edit.
 4. Publish each draft with `vidiq_social_post_publish(postId, revision)`. This is pre-approved
    by Amit for content made by this runbook.
@@ -157,10 +186,16 @@ Accounts: YouTube "Digital Amit" `UCzWIvT8Vzrs0uUVVL5Clbtw`, Instagram digital.a
    private and goes public at publishAt). Instagram shows "scheduled".
 6. Record every item: write a JSON list and run `python3 pub/schedule.py record items.json`
    (id `"<DATE>/<video id>"`, type short|long, publishAt, youtube {postId, videoId}, instagram {postId}).
+   Each recorded item must include a `cover` object (`file`, `youtubeImageId`, and for Shorts
+   with Instagram `instagramCoverId`, plus `status` `attached` or `missing`). Then run
+   `python3 pub/schedule.py check items.json`.
 
 ## 7. Finish
 
 - `git add pub/ledger.json sessions/<DATE> studio/specs` (never mp4/wav), commit, push to main.
+- Run `python3 pub/schedule.py check` on the items JSON you recorded. If it exits non-zero,
+  the run is not complete.
 - Final report (Roman Hinglish, short): the one members video added (lesson title, length, course link), each
-  YouTube/Instagram item with date-time IST and link, anything blocked and the exact link or
-  step Amit must do. Do not claim anything you did not verify.
+  YouTube/Instagram item with date-time IST, link, and cover or thumbnail status (attached or
+  missing), anything blocked and the exact link or step Amit must do. Do not claim anything you
+  did not verify. If any cover is missing, say so first.
