@@ -16,7 +16,7 @@ docs/EDITING-RULES.md    editing brief: hooks, pacing, privacy, QA
 studio/                  Remotion editing engine (see studio/README.md)
 members/make_full.py     members version: ONE video, silence trim, topic cards, chapters, under 95 MB
 members/make_parts.py    helper used by make_full.py to cut each topic
-pub/schedule.py          slot picker for the posting rule + ledger recorder
+pub/schedule.py          slot picker, ledger recorder, and mandatory cover check
 pub/ledger.json          everything already scheduled (prevents double posting)
 pub/vidiq_put.sh         resumable upload to vidIQ's signed URL
 sessions/<date>/         per-session parts list and video metadata

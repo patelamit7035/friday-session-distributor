@@ -39,13 +39,22 @@ Indian business-reels edit. Nothing paid: no ElevenLabs or other paid APIs.
 - Use `--frames` partial renders for QA iterations instead of full re-renders.
 - QA every output: extract frames (tools/qa_frames.py or ffmpeg) and LOOK at them; check caption
   sync at a few points, safe zones, no screen in avoid ranges, no overlapping/cut-off text,
-  thumbnail/cover readable at small size. Fix and re-render as needed.
+  thumbnail/cover readable at small size. Each cover or thumbnail must be checked at small size
+  against those design rules (face emotion, result visual, short text, safe area). Fix and
+  re-render as needed.
 
 ## Outputs per item
 - output/reels/<id>.mp4 or output/youtube/<id>.mp4
 - output/thumbnails/<id>.png, plus for long videos a JPG copy under 2 MB at
-  output/thumbnails/<id>.jpg (YouTube thumbnail limit). Thumbnails: pick an expressive face
-  frame (try several timestamps, look at them), 3 to 4 word huge text, high contrast, curiosity.
+  output/thumbnails/<id>.jpg (YouTube thumbnail limit). Covers and thumbnails are mandatory
+  for every item (see also RUNBOOK.md hard rule 7). Designer quality, viral style, not a
+  basic or text-only card. Curiosity gap: the viewer should feel they must watch. Visual
+  first, text second. One person (Amit) with a clear emotion, plus a visual of the result or
+  dream the video delivers, so the thumbnail alone shows what is inside. Short punchy text,
+  max about 4 words, Roman Hinglish or English. Long: 1280x720 16:9. Short and Reel cover:
+  1080x1920 9:16, with face, result visual, and text inside the center 1080x1350 safe area
+  (Instagram grid crop). The Remotion still can be a starting frame; if it is only a face
+  plus huge text, build a stronger still before handoff.
 - output/meta/<id>.json: {"id","type":"reel"|"long","file","thumbnail","title" (YouTube title,
   <=95 chars; for reels a Shorts title ending with " #shorts"), "description" (YouTube
   description; long: include chapter timestamps computed from the FINAL edited video and

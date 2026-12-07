@@ -116,6 +116,13 @@ Hinglish. Keys not listed are ignored (use `"notes"` freely).
 cover (1080x1920); for long videos it is the YouTube thumbnail (1280x720). `badge` is
 thumbnail-only.
 
+Cover and thumbnail design (mandatory, see RUNBOOK.md hard rule 7 and docs/EDITING-RULES.md):
+the still must be designer quality, not a basic text card. Visual first, text second. Show
+Amit with a clear emotion and a visual of the result or dream the video delivers. Short
+punchy text, max about 4 words. For reels, keep face, visual, and text inside the center
+1080x1350 of the 1080x1920 cover. A missing cover or thumbnail means the weekly job is not
+complete (`pub/schedule.py check`).
+
 ### Layouts
 
 | layout    | reel (1080x1920)                                                  | long (1920x1080)                         |
