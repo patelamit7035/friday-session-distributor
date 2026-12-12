@@ -1,0 +1,220 @@
+[
+ {
+  "id": "2026-12-11/long01-meta-ads-claude-se-100-automate",
+  "type": "long",
+  "publishAt": "2026-12-12T20:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "e55c64c7-45ac-48b0-b2ce-10895d523bbe",
+   "videoId": "YwTjmiP1TTg"
+  },
+  "url": "https://youtu.be/YwTjmiP1TTg",
+  "cover": {
+   "file": "output/thumbnails/long01-meta-ads-claude-se-100-automate.jpg",
+   "youtubeImageId": "14706088-9c3e-41f6-81f8-4d27661244fd",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/long02-claude-se-ad-video-jo-convert-kare",
+  "type": "long",
+  "publishAt": "2026-12-13T20:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "8e935d53-22f9-47f7-b645-9404782ed5fd",
+   "videoId": "RbtukhzB1sU"
+  },
+  "url": "https://youtu.be/RbtukhzB1sU",
+  "cover": {
+   "file": "output/thumbnails/long02-claude-se-ad-video-jo-convert-kare.jpg",
+   "youtubeImageId": "afd79150-b31e-4c8d-90b8-957302b9de74",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/long03-kam-budget-meta-ads-beginner-plan",
+  "type": "long",
+  "publishAt": "2026-12-14T20:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "2f2c8c75-f6d3-4c3f-89a8-25ffdbe52399",
+   "videoId": "oE3AvbIP9WY"
+  },
+  "url": "https://youtu.be/oE3AvbIP9WY",
+  "cover": {
+   "file": "output/thumbnails/long03-kam-budget-meta-ads-beginner-plan.jpg",
+   "youtubeImageId": "30f73b83-230c-4a41-a7d4-0c7b969adccf",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel02-ad-kab-band-karna-hai-3-din-rule",
+  "type": "short",
+  "publishAt": "2026-12-17T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "16be1fca-b50e-4478-af6c-31d5a58c03dc",
+   "videoId": "LA1Ya77Qy_A"
+  },
+  "url": "https://youtu.be/LA1Ya77Qy_A",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel02-ad-kab-band-karna-hai-3-din-rule.jpg",
+   "youtubeImageId": "e70c0a62-cd06-4aea-a886-d0256523b812",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel04-1000-budget-pe-meta-ads-structure",
+  "type": "short",
+  "publishAt": "2026-12-18T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "0bff12e2-0f5d-4397-aaf4-6f6c4b271db8",
+   "videoId": "4f607evzPBk"
+  },
+  "url": "https://youtu.be/4f607evzPBk",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel04-1000-budget-pe-meta-ads-structure.jpg",
+   "youtubeImageId": "7e887041-1e77-424b-8dc6-0e039ee6fe51",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel05-mcp-kya-hai-simple",
+  "type": "short",
+  "publishAt": "2026-12-19T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "6cbdd666-6289-4552-9686-1272c9460b91",
+   "videoId": "YC-hGVM7fbA"
+  },
+  "url": "https://youtu.be/YC-hGVM7fbA",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel05-mcp-kya-hai-simple.jpg",
+   "youtubeImageId": "bf55ef47-ad6a-4e5b-add5-ef85e5a2ee7c",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel06-subah-7-baje-claude-ads-check",
+  "type": "short",
+  "publishAt": "2026-12-20T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "d1825069-3180-4e76-8c0e-f2b05cb3c7f1",
+   "videoId": "_4ql0gygUZk"
+  },
+  "url": "https://youtu.be/_4ql0gygUZk",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel06-subah-7-baje-claude-ads-check.jpg",
+   "youtubeImageId": "8439c389-1d09-4c59-bfce-d774c87e7d99",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel07-ad-video-thak-jaata-hai",
+  "type": "short",
+  "publishAt": "2026-12-21T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "b41eab6f-d955-4591-8dae-5946f6f2270b",
+   "videoId": "xSHMR1beNwg"
+  },
+  "url": "https://youtu.be/xSHMR1beNwg",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel07-ad-video-thak-jaata-hai.jpg",
+   "youtubeImageId": "91ba27af-3ed3-4a2c-9696-84402ae5119d",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel08-3-mahine-se-ads-khud-chal-rahe",
+  "type": "short",
+  "publishAt": "2026-12-22T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "18d9b5f7-b681-4f9d-a7ec-df892899b675",
+   "videoId": "HpNYGGrGJqQ"
+  },
+  "url": "https://youtu.be/HpNYGGrGJqQ",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel08-3-mahine-se-ads-khud-chal-rahe.jpg",
+   "youtubeImageId": "e0e26b24-3087-42e1-a51d-0ec646463941",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel09-2000-rupees-ka-ai-employee",
+  "type": "short",
+  "publishAt": "2026-12-23T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "df0ac995-2b7f-454c-867c-2e13e52e11dc",
+   "videoId": "VFxfI3VOrfY"
+  },
+  "url": "https://youtu.be/VFxfI3VOrfY",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel09-2000-rupees-ka-ai-employee.jpg",
+   "youtubeImageId": "6f9f0386-8a92-4fe9-8c1c-7bcb4c7737f2",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel10-pas-formula-ad-video-script",
+  "type": "short",
+  "publishAt": "2026-12-24T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "48673081-93a7-4157-82a7-ae46144b9593",
+   "videoId": "PHrUG_9ZkA0"
+  },
+  "url": "https://youtu.be/PHrUG_9ZkA0",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel10-pas-formula-ad-video-script.jpg",
+   "youtubeImageId": "22a62ef3-84cb-4910-afcb-f4c1537a303f",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel11-oto-aur-thank-you-page-ek-karo",
+  "type": "short",
+  "publishAt": "2026-12-25T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "7fc86270-1a58-41e7-a17a-e602457c536c",
+   "videoId": "-tZNGCSCUSo"
+  },
+  "url": "https://youtu.be/-tZNGCSCUSo",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel11-oto-aur-thank-you-page-ek-karo.jpg",
+   "youtubeImageId": "0fa1bf51-09cd-4778-9a42-e5db1ee3282d",
+   "status": "attached"
+  }
+ },
+ {
+  "id": "2026-12-11/reel03-image-ad-pe-junk-lead",
+  "type": "short",
+  "publishAt": "2026-12-26T10:00:00+05:30",
+  "status": "scheduled_private_on_youtube",
+  "youtube": {
+   "postId": "0c50d4ae-64d6-499b-9dca-0be950c5c42c",
+   "videoId": "-nKtGlk4S5U"
+  },
+  "url": "https://youtu.be/-nKtGlk4S5U",
+  "instagram_note": "not scheduled: vidIQ/FunnelOS cannot set a Reel cover (rule 7)",
+  "cover": {
+   "file": "output/thumbnails/reel03-image-ad-pe-junk-lead.jpg",
+   "youtubeImageId": "f13b4961-e7c7-44d4-bbee-ee0dc814b3ea",
+   "status": "attached"
+  }
+ }
+]

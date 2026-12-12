@@ -1,0 +1,27 @@
+{
+ "date": "2026-12-11",
+ "duration_sec": 8621,
+ "mb": 92.8,
+ "chapters": [
+  "00:00 Agency Ka Kharcha vs Automation",
+  "06:07 Claude Se Ad Script + Video, Benchmark Rule",
+  "16:13 Campaign Structure: Testing 3x3 + Scaling",
+  "22:56 Meta MCP Connect + Claude Ko Instructions",
+  "32:40 Live Setup: Claude Ne Meta Campaign Banaya",
+  "49:27 Google Sheet Tracking + Drive + AI Labels",
+  "1:03:58 MCP Kya Hai + Scheduled Tasks",
+  "1:15:07 Lead Quality + Automated Webinar Program",
+  "1:21:59 Q&A: Projects, Lip Sync, Paid Plan, API vs MCP",
+  "1:39:25 Live Demo: Mobile Video + B-roll Edit",
+  "1:50:05 Recap: PAS Script, Budget + Daily Email",
+  "2:04:31 Instagram Auto DM, Bump + OTO, Q&A"
+ ],
+ "funnelos": {
+  "vault_file_id": "fd743639-b643-47c6-bcbd-a5ba139bacd9",
+  "lesson_id": "a18355b1-f25b-4e4e-b862-34fdb2abe090",
+  "course": "Weekly Mastermind Session",
+  "section": "December",
+  "title": "11 Dec | Claude Se Meta Ads 100% Automate: Benchmark, Budget Structure + Daily Auto Review",
+  "published": true
+ }
+}

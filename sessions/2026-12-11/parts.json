@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-11",
+ "label": "11 DEC 2026",
+ "parts": [
+  {"id": "01", "title": "Agency Ka Kharcha vs Automation", "sub": "Meta ads automate karne ke liye kya kya chahiye", "start": "00:00:00", "end": "00:06:06"},
+  {"id": "02", "title": "Claude Se Ad Script + Video, Benchmark Rule", "sub": "Landing page se script, 200 rupees benchmark, 3 din ka rule", "start": "00:06:06", "end": "00:16:12"},
+  {"id": "03", "title": "Campaign Structure: Testing 3x3 + Scaling", "sub": "Budget ke hisaab se campaign, ad set aur creatives", "start": "00:16:12", "end": "00:22:54"},
+  {"id": "04", "title": "Meta MCP Connect + Claude Ko Instructions", "sub": "Landing page, pixel, creatives aur ek simple prompt", "start": "00:22:54", "end": "00:32:42"},
+  {"id": "05", "title": "Live Setup: Claude Ne Meta Campaign Banaya", "sub": "Benchmark, audience, ad copy aur live results", "start": "00:32:42", "end": "00:50:00"},
+  {"id": "06", "title": "Google Sheet Tracking + Drive + AI Labels", "sub": "Daily data, video folder aur access setting", "start": "00:50:00", "end": "01:04:52"},
+  {"id": "07", "title": "MCP Kya Hai + Scheduled Tasks", "sub": "Daily review, video factory, safety check, weekly report", "start": "01:04:52", "end": "01:16:23"},
+  {"id": "08", "title": "Lead Quality + Automated Webinar Program", "sub": "Problem aur solution, Monday aur Friday live sessions", "start": "01:16:23", "end": "01:23:13"},
+  {"id": "09", "title": "Q&A: Projects, Lip Sync, Paid Plan, API vs MCP", "sub": "Members ke sawal aur jawab", "start": "01:23:13", "end": "01:41:50"},
+  {"id": "10", "title": "Live Demo: Mobile Video + B-roll Edit", "sub": "Raw video se edited reel Claude se", "start": "01:41:50", "end": "01:54:00"},
+  {"id": "11", "title": "Recap: PAS Script, Budget + Daily Email", "sub": "Step by step summary aur daily report email", "start": "01:54:00", "end": "02:08:59"},
+  {"id": "12", "title": "Instagram Auto DM, Bump + OTO, Q&A", "sub": "Reel schedule, comment pe DM, thank you page plus OTO", "start": "02:08:59", "end": "02:30:45"}
+ ]
+}
