@@ -34,7 +34,6 @@ export type LayoutSeg = {
   layout: LayoutName;
   rect?: Rect;
   zoom?: number;
-  pip?: 'circle' | 'none';
   key: string;
 };
 
@@ -51,7 +50,6 @@ export const resolveLayouts = (p: VideoProps): LayoutSeg[] => {
     layout: l.layout,
     rect: l.rect,
     zoom: l.zoom,
-    pip: l.pip,
     key: `b${i}`,
   }));
   // fill holes left by explicit e on base layouts with the previous layout

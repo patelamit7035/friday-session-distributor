@@ -46,6 +46,13 @@ folder at the end.
      report and in `pub/ledger.json` (`cover.status: "missing"`). Run
      `python3 pub/schedule.py check` on the items you just recorded. A missing cover means the
      run is not complete. Do not claim the week is done.
+8. **No circular face bubble (Amit, 14 Dec 2026).** Long videos, Shorts and Reels must not show
+   Amit's face inside a circle. The webcam tile is small, and a circle crop often showed only his
+   teeth or only his eyes. The engine does not draw that bubble: not on the `graphic` layout
+   (reels and longs), not on the reel `screen` layout, not on the reel CTA card, and not on the
+   long end screen. Face layout, split layout, and the rounded-square face insets on long `screen`
+   and `split` stay, because those show the full face. QA: look at frames from a graphic part, a
+   reel screen part, the CTA card, and the end screen. Any circle with his face means re-render.
 
 ## 0. Setup
 
@@ -143,7 +150,8 @@ customers. Note every range where the shared screen or a voice belongs to a memb
   end screen; CTA subscribe + "Free webinar ka link description mein".
 - Render one at a time: `flock /tmp/studio-render.lock python3 make.py specs/<id>.json --concurrency 3`.
 - QA: extract frames (`tools/qa_frames.py`) and look at them: captions in sync, nothing cut off,
-  no member on screen, cover/thumbnail readable small. Covers and thumbnails must be checked at
+  no member on screen, no circular face bubble (hard rule 8: graphic, reel screen, CTA, end screen),
+  cover/thumbnail readable small. Covers and thumbnails must be checked at
   small size against rule 7 (face emotion, result visual, short text, safe area). Fix and re-render.
 - Outputs: `$SESSION_OUT/reels/`, `$SESSION_OUT/youtube/`, `$SESSION_OUT/thumbnails/` (a
   designer cover or thumbnail for every item, not a basic text card; long videos also need a

@@ -16,17 +16,14 @@ ensureFonts();
 const G = {
   face: {panel: {x: 0, y: 0, w: 1080, h: 1130}, captionY: 1200, compact: {x: 50, y: 1290, w: 980, h: 240}},
   split: {face: {x: 0, y: 0, w: 1080, h: 860}, screen: {x: 0, y: 860, w: 1080, h: 1060}, screenVisibleH: 680, captionY: 868, compact: {x: 50, y: 1330, w: 980, h: 200}},
-  graphic: {stage: {x: 40, y: 250, w: 1000, h: 900}, captionY: 1245, pip: {cx: 540, cy: 1435, r: 96}},
-  screen: {screen: {x: 0, y: 0, w: 1080, h: 1920}, focusTop: 240, focusH: 880, captionY: 1235, compact: {x: 50, y: 1330, w: 980, h: 200}, pip: {cx: 920, cy: 1415, r: 100}},
+  // No circular face bubble: the beat fills the stage, captions sit below it.
+  graphic: {stage: {x: 40, y: 250, w: 1000, h: 900}, captionY: 1245},
+  screen: {screen: {x: 0, y: 0, w: 1080, h: 1920}, focusTop: 240, focusH: 880, captionY: 1235, compact: {x: 50, y: 1330, w: 980, h: 200}},
 };
 const FULL_DESIGN: [number, number] = [1000, 900];
 const COMPACT_DESIGN: [number, number] = [960, 240];
-
-const Pip: React.FC<{p: VideoProps; cx: number; cy: number; r: number; zoom: number; enter: number}> = ({p, cx, cy, r, zoom, enter}) => (
-  <div style={{position: 'absolute', left: cx - r, top: cy - r, width: r * 2, height: r * 2, borderRadius: '50%', overflow: 'hidden', border: `6px solid ${p.style.accent}`, boxShadow: `0 0 40px ${p.style.accent}55, 0 20px 40px rgba(0,0,0,0.6)`, transform: `scale(${enter})`, background: '#222'}}>
-    <FaceVideo media={p.media} w={r * 2} h={r * 2} center={p.style.faceCenter} zoom={1.25 * zoom} />
-  </div>
-);
+// Append CTA fills the 9:16 safe zone (y 220-1540). The old face circle sat above the card.
+const CTA_BOX: Box = {x: 40, y: 220, w: 1000, h: 1320};
 
 const NameTag: React.FC<{p: VideoProps; x: number; y: number}> = ({p, x, y}) => (
   <div style={{position: 'absolute', left: x, top: y, display: 'flex', alignItems: 'center', gap: 12, background: 'rgba(13,13,13,0.78)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 999, padding: '10px 22px 10px 14px'}}>
@@ -78,16 +75,13 @@ const LayoutView: React.FC<{p: VideoProps; seg: LayoutSeg; t: number; lf: number
         <div style={{position: 'absolute', left: 0, top: g.focusTop - 60, width: 1080, height: g.focusH + 120, overflow: 'hidden', borderTop: `4px solid ${p.style.accent}`, borderBottom: `4px solid ${p.style.accent}`}}>
           <ScreenVideo media={p.media} w={1080} h={g.focusH + 120} rect={rect} extraZoom={rectZoom * screenPush} />
         </div>
-        <Pip p={p} cx={g.pip.cx} cy={g.pip.cy} r={g.pip.r} zoom={zoom} enter={enter} />
       </AbsoluteFill>
     );
   }
-  // graphic
-  const g = G.graphic;
+  // graphic: full-stage beat on the background. No face bubble under the captions.
   return (
     <AbsoluteFill>
       <Background style={p.style} />
-      <Pip p={p} cx={g.pip.cx} cy={g.pip.cy} r={g.pip.r} zoom={zoom} enter={enter} />
     </AbsoluteFill>
   );
 };
@@ -132,10 +126,7 @@ export const Reel: React.FC<VideoProps> = (p) => {
       />
       {p.cta && inCta ? (
         <AbsoluteFill>
-          <div style={{position: 'absolute', left: 390, top: 250, width: 300, height: 300, borderRadius: '50%', overflow: 'hidden', border: `8px solid ${p.style.accent}`, transform: `scale(${pop(frame - Math.round(p.cta.start * fps), fps, 0)})`}}>
-            <FaceVideo media={p.media} w={300} h={300} center={p.style.faceCenter} zoom={1.2} still />
-          </div>
-          <CtaCard cta={p.cta} style={p.style} box={{x: 40, y: 560, w: 1000, h: 900}} />
+          <CtaCard cta={p.cta} style={p.style} box={CTA_BOX} />
         </AbsoluteFill>
       ) : null}
       {p.cta && !inCta && p.cta.mode === 'overlay' && t >= p.cta.start ? <CtaCard cta={p.cta} style={p.style} box={{x: 40, y: 300, w: 1000, h: 900}} /> : null}

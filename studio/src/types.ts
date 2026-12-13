@@ -16,7 +16,6 @@ export type LayoutEvent = {
   layout: LayoutName;
   rect?: Rect; // screen focus rect for split/screen
   zoom?: number; // extra face zoom for face layout
-  pip?: 'circle' | 'none'; // face pip in graphic/screen layouts
 };
 
 export type BeatItem = {
