@@ -86,6 +86,42 @@ tools and continue with other steps meanwhile.
 
 ## 1. Fetch the recording (Zoom_for_Claude connector)
 
+The face in Shorts, Reels and long videos must come from Zoom's **active speaker** file, and
+the shared screen from Zoom's **shared screen** file. Do not download only the one combined
+mp4. That combined file (`shared_screen_with_speaker_view`) is a layout: the screen on the
+left and Amit in a 320x180 tile. Cropping that tile and scaling it up is why the face looks
+soft. The separate files are already turned on for this account.
+
+What the connector and the Zoom recording API return (checked on the 4 Dec 2026 and
+11 Dec 2026 Mastermind recordings):
+
+- `recordings_list` returns the meeting with a `recording_files` array (the connector may
+  use camelCase: `recordingFiles`). Each file has `recording_type`, `file_type`, `file_size`,
+  `recording_start`, `recording_end`, `download_url`, and `play_url`.
+- Video `recording_type` values on this account:
+  - `active_speaker`: the face. Native size measured at **640x360** (twice the old tile, not
+    1080p). Use this file as-is. If Zoom later writes a larger speaker file, the engine uses
+    that native size too.
+  - `shared_screen`: the screen only. Measured at **1470x956**, the same pixels as the old
+    screen crop. Screen rects in specs stay in this pixel space.
+  - `shared_screen_with_speaker_view`: the combined layout (1790x956 on 4 Dec). This is the
+    members video and the reference clock for word timings. It is the fallback face source
+    only when the two files above are missing.
+  - `gallery_view` is not the face. Do not use it for Amit's close-up. It was not present on
+    those two Fridays.
+- A meeting can contain a short extra clip plus the real session (11 Dec has a 34 second clip
+  at 14:00 UTC and the session at 14:05). Pick the **longest** file of each type. The short
+  clip does not overlap the session.
+- `download_url` is the file. `curl -L` follows it to `ssrweb.zoom.us` and the body is an mp4.
+  The list `play_url` is an HTML player page, not the video. `get_recording_resource` with
+  `types=playUrl` returns one signed URL for the combined view. Do not use that single URL
+  as the speaker file or the screen file.
+- `recording_start` can differ by a second or two between files. The engine aligns them.
+  The combined file is the reference clock, because the WAV and the word timings come from it.
+  `file_time = reference_time - offset`, and `offset = file recording_start - combined recording_start`.
+
+Steps:
+
 1. `recordings_list` for the last 2 days. Apply hard rule 9 first. Drop every recording whose
    meeting id is `91261012278` or whose topic contains `Automated Webinar System`. Do not pick
    "the longest Friday" until those are gone: during the 4 week challenge the longest Friday
@@ -95,17 +131,45 @@ tools and continue with other steps meanwhile.
    - If the list had an Automated Webinar System recording and nothing remains, stop and report
      exactly `No Mastermind session this week`. Do not continue to FunnelOS or to public posts.
    - If Friday has no recording at all, stop and report "no session this week".
-3. `get_recording_resource` with `types=playUrl,transcript`. The playUrl is a signed URL valid
-   for about 4 hours; if it expires (AccessDenied), call it again.
-4. Download: `curl -L -o /home/user/zoom/raw/<DATE>.mp4 "<playUrl>"`.
-5. Audio: `ffmpeg -i raw/<DATE>.mp4 -ac 1 -ar 16000 raw/<DATE>.wav`.
+3. Save that one meeting object (with `recording_files`) to `/tmp/meeting.json`. It contains
+   download URLs. Do not commit it.
+4. Pick the files and write a manifest with no URLs:
+   ```bash
+   python3 studio/tools/zoom_sources.py /tmp/meeting.json --date <DATE> \
+     --raw-dir /home/user/zoom/raw --plan > /tmp/zoom-plan.json
+   ```
+   The manifest is `/home/user/zoom/raw/<DATE>.sources.json`. `--plan` prints each role's
+   `downloadUrl` (`combined`, `face`, `screen`), path, `recording_type`, and `offsetSec`.
+5. Download each URL in the plan. If curl returns AccessDenied or 401, call `recordings_list`
+   again (the URL expired) and repeat steps 3 to 5. Do not reuse one playUrl for every role.
+   ```bash
+   curl -L --fail -o /home/user/zoom/raw/<DATE>.mp4 "<combined downloadUrl>"
+   curl -L --fail -o /home/user/zoom/raw/<DATE>-speaker.mp4 "<face downloadUrl>"
+   curl -L --fail -o /home/user/zoom/raw/<DATE>-screen.mp4 "<screen downloadUrl>"
+   ```
+6. If the manifest `mode` is `combined-fallback` (no `active_speaker` or no `shared_screen`),
+   download the combined file only. The warning in the manifest must be copied into the job
+   report. `make.py` repeats it. Public videos then use the old tile crop.
+7. Audio from the **combined** file, so captions stay on that clock:
+   `ffmpeg -i raw/<DATE>.mp4 -ac 1 -ar 16000 raw/<DATE>.wav`.
+   `get_recording_resource` with `types=transcript` is still only a topic finder. Word timings
+   come from the local Whisper pass in step 2.
 
 Set for every later command:
 ```bash
 export SESSION_SRC=/home/user/zoom/raw/<DATE>.mp4
+export SESSION_FACE=/home/user/zoom/raw/<DATE>-speaker.mp4
+export SESSION_SCREEN=/home/user/zoom/raw/<DATE>-screen.mp4
+export SESSION_SOURCES=/home/user/zoom/raw/<DATE>.sources.json
 export SESSION_WAV=/home/user/zoom/raw/<DATE>.wav
 export SESSION_OUT=/home/user/zoom/<DATE>/output
 ```
+
+`SESSION_FACE_OFFSET` and `SESSION_SCREEN_OFFSET` override the manifest (seconds;
+`file_time = reference_time - offset`). Leave them unset and let `make.py` read
+`offsetSec`, then refine it with a short audio cross-correlation against `SESSION_WAV`.
+`SESSION_SRC` is still the members video (`members/make_full.py`). Do not point that at the
+speaker file.
 
 ## 2. Transcript
 
@@ -174,8 +238,12 @@ customers. Note every range where the shared screen or a voice belongs to a memb
   end screen; CTA subscribe + "Free webinar ka link description mein".
 - Render one at a time: `flock /tmp/studio-render.lock python3 make.py specs/<id>.json --concurrency 3`.
 - QA: extract frames (`tools/qa_frames.py`) and look at them: captions in sync, nothing cut off,
-  no member on screen, no circular face bubble (hard rule 8: graphic, reel screen, CTA, end screen),
-  cover/thumbnail readable small. Covers and thumbnails must be checked at
+  no member on screen, no circular face bubble (hard rule 8: graphic, reel screen, CTA, end screen).
+  **Face must be sharp, and the full face must be in frame.** On a face layout and on a split
+  layout, you can see forehead, eyes, and chin, not a soft blow-up of the corner tile and not
+  a crop that cuts the head. If `make.py` logged a separate-file fallback, the face will be
+  soft: that warning belongs at the top of the job report, and this QA item fails until a
+  real speaker file is used or you explicitly report the fallback. Covers and thumbnails must be checked at
   small size against rule 7 (face emotion, result visual, short text, safe area). Fix and re-render.
 - Outputs: `$SESSION_OUT/reels/`, `$SESSION_OUT/youtube/`, `$SESSION_OUT/thumbnails/` (a
   designer cover or thumbnail for every item, not a basic text card; long videos also need a
@@ -230,4 +298,7 @@ Accounts: YouTube "Digital Amit" `UCzWIvT8Vzrs0uUVVL5Clbtw`, Instagram digital.a
 - Final report (Roman Hinglish, short): the one members video added (lesson title, length, course link), each
   YouTube/Instagram item with date-time IST, link, and cover or thumbnail status (attached or
   missing), anything blocked and the exact link or step Amit must do. Do not claim anything you
-  did not verify. If any cover is missing, say so first.
+  did not verify. If any cover is missing, say so first. If `SESSION_OUT/job_warnings.txt` or
+  `studio/build/<id>/job_warning.txt` exists, or `make.py` printed a `WARNING:` about separate
+  Zoom files, put that warning first, ahead of the cover line. Say which face source was used
+  (active_speaker native size, or combined-file tile).

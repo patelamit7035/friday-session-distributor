@@ -2,7 +2,7 @@
 // Renders a props.json produced by make.py with Remotion (bundle -> renderMedia -> renderStill).
 // Usage: node render.mjs --props build/<id>/props.json --public build/<id>/public
 //          [--out video.mp4] [--still out.png --still-comp Cover|Thumbnail]
-//          [--frames 0-149] [--concurrency 2] [--crf 18]
+//          [--frames 0-149] [--concurrency 2] [--crf 15] [--jpeg-quality 100] [--audio-bitrate 256k]
 import {bundle} from '@remotion/bundler';
 import {renderMedia, renderStill, selectComposition} from '@remotion/renderer';
 import fs from 'node:fs';
@@ -61,15 +61,15 @@ if (out) {
     ...common,
     composition: comp,
     codec: 'h264',
-    crf: Number(one('crf', '18')),
+    crf: Number(one('crf', inputProps.type === 'reel' ? '15' : '16')),
     pixelFormat: 'yuv420p',
     audioCodec: 'aac',
-    audioBitrate: '192k',
+    audioBitrate: one('audio-bitrate', inputProps.type === 'reel' ? '256k' : '192k'),
     outputLocation: out,
     concurrency,
     frameRange,
     imageFormat: 'jpeg',
-    jpegQuality: 92,
+    jpegQuality: Number(one('jpeg-quality', '100')),
     x264Preset: 'medium',
     onProgress: ({progress}) => {
       const pct = Math.floor(progress * 100);

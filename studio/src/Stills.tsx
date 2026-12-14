@@ -4,6 +4,7 @@ import type {VideoProps} from './types';
 import {Background} from './components/Background';
 import {Icon} from './components/beats/Beats';
 import {FONT, FONT_DISPLAY} from './lib/anim';
+import {placeFace} from './lib/camera';
 import {ensureFonts} from './lib/fonts';
 
 ensureFonts();
@@ -70,17 +71,11 @@ const Title: React.FC<{text: string; highlight?: string[]; size: number; maxChar
 const FaceImg: React.FC<{p: VideoProps; w: number; h: number; zoom?: number; cx?: number; cy?: number}> = ({p, w, h, zoom = 1, cx, cy}) => {
   const src = p.media.thumbFace ?? p.media.faceStill;
   if (!src) return null;
-  const fw = p.media.faceW;
-  const fh = p.media.faceH;
-  const s = Math.max(w / fw, h / fh) * zoom;
-  const center = [cx ?? p.style.faceCenter[0], cy ?? p.style.faceCenter[1]];
-  let left = w / 2 - center[0] * fw * s;
-  let top = h / 2 - center[1] * fh * s;
-  left = Math.min(0, Math.max(w - fw * s, left));
-  top = Math.min(0, Math.max(h - fh * s, top));
+  const center: [number, number] = [cx ?? p.style.faceCenter[0], cy ?? p.style.faceCenter[1]];
+  const placed = placeFace(p.media.faceW, p.media.faceH, w, h, center, zoom, p.media.faceSafe);
   return (
     <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
-      <Img src={staticFile(src)} style={{position: 'absolute', left, top, width: fw * s, height: fh * s, maxWidth: 'none', filter: 'contrast(1.12) saturate(1.15) brightness(1.04)'}} />
+      <Img src={staticFile(src)} style={{position: 'absolute', left: placed.left, top: placed.top, width: placed.width, height: placed.height, maxWidth: 'none', filter: 'contrast(1.12) saturate(1.15) brightness(1.04)'}} />
     </div>
   );
 };
