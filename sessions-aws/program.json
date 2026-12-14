@@ -1,0 +1,95 @@
+{
+  "program": "Automated Webinar System",
+  "course_id": "2db14178-7a3c-4523-81bb-753d004bf216",
+  "course_name": "Automated Webinar System",
+  "webinar_id": "91261012278",
+  "webinar_id_spaced": "912 6101 2278",
+  "topic": "Automated Webinar System - 4 Week Live Challenge",
+  "timezone": "Asia/Kolkata",
+  "meets": "Monday and Friday 7:30 PM IST, about 3 to 3.5 hours",
+  "job_runs": "Tuesday and Saturday about 02:00 IST, for the session that ended the previous evening",
+  "session_numbering": "week is the program week (1, 2, 3, ...). session is 1 on Monday and 2 on Friday of that week. index is the running count across the whole program and is not used in titles or title cards.",
+  "extend": "Append one object per new live date. Copy the shape of the last row. Set week, session (1 or 2), the next index, and the module_id Amit gives you. Do not invent a module_id. If a week 5 or week 6 is added, Monday is session 1 and Friday is session 2 of that new week.",
+  "sessions": [
+    {
+      "date": "2026-12-14",
+      "weekday": "Monday",
+      "week": 1,
+      "session": 1,
+      "index": 1,
+      "module_id": "34857aed-9760-49fd-9060-b7b2eb7af628",
+      "starts": "19:30",
+      "ends_about": "23:00"
+    },
+    {
+      "date": "2026-12-18",
+      "weekday": "Friday",
+      "week": 1,
+      "session": 2,
+      "index": 2,
+      "module_id": "db53f62c-6438-4d36-b2eb-e0b5c2770585",
+      "starts": "19:30",
+      "ends_about": "23:00"
+    },
+    {
+      "date": "2026-12-21",
+      "weekday": "Monday",
+      "week": 2,
+      "session": 1,
+      "index": 3,
+      "module_id": "2528ce91-40ac-4246-b84a-9ef63b0c022a",
+      "starts": "19:30",
+      "ends_about": "23:00"
+    },
+    {
+      "date": "2026-12-25",
+      "weekday": "Friday",
+      "week": 2,
+      "session": 2,
+      "index": 4,
+      "module_id": "2c28874e-4d73-4421-9183-617af970818b",
+      "starts": "19:30",
+      "ends_about": "23:00"
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": "Monday",
+      "week": 3,
+      "session": 1,
+      "index": 5,
+      "module_id": "e634f8a6-a256-452d-a0c3-caad8c207360",
+      "starts": "19:30",
+      "ends_about": "23:00"
+    },
+    {
+      "date": "2027-01-01",
+      "weekday": "Friday",
+      "week": 3,
+      "session": 2,
+      "index": 6,
+      "module_id": "dd66b58f-14f9-4028-b41d-9d0e70db97d3",
+      "starts": "19:30",
+      "ends_about": "23:00"
+    },
+    {
+      "date": "2027-01-04",
+      "weekday": "Monday",
+      "week": 4,
+      "session": 1,
+      "index": 7,
+      "module_id": "98ce69e1-fe60-4b11-b3e3-68d1da1850d5",
+      "starts": "19:30",
+      "ends_about": "23:00"
+    },
+    {
+      "date": "2027-01-08",
+      "weekday": "Friday",
+      "week": 4,
+      "session": 2,
+      "index": 8,
+      "module_id": "98685a7a-683a-423f-8e21-5ce720b929fa",
+      "starts": "19:30",
+      "ends_about": "23:00"
+    }
+  ]
+}

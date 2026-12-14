@@ -5,6 +5,12 @@ Friday Mastermind on Zoom. The session runs alone. Amit does not review drafts, 
 a standing approval to publish and schedule everything this runbook produces, under the rules
 below. Do every step; when a step is blocked, finish the rest and report the blocker at the end.
 
+**Automated Webinar System pause (14 Dec 2026 through 8 Jan 2027).** On those Fridays the Zoom
+at 7:30 PM IST is the Automated Webinar System webinar, not the Mastermind. The Mastermind is
+paused. If the Friday recording is that webinar, stop this job and report
+"No Mastermind session this week". Hard rule 9 below. The other job is
+[RUNBOOK-AWS.md](RUNBOOK-AWS.md).
+
 Work dir: `/home/user/zoom/<DATE>/` where DATE is the Friday's date (YYYY-MM-DD).
 Repo: this checkout (`friday-session-distributor`). Commit and push the ledger and the session
 folder at the end.
@@ -50,9 +56,21 @@ folder at the end.
    Amit's face inside a circle. The webcam tile is small, and a circle crop often showed only his
    teeth or only his eyes. The engine does not draw that bubble: not on the `graphic` layout
    (reels and longs), not on the reel `screen` layout, not on the reel CTA card, and not on the
-   long end screen. Face layout, split layout, and the rounded-square face insets on long `screen`
+   long    end screen. Face layout, split layout, and the rounded-square face insets on long `screen`
    and `split` stay, because those show the full face. QA: look at frames from a graphic part, a
    reel screen part, the CTA card, and the end screen. Any circle with his face means re-render.
+9. **Automated Webinar System guard (Amit, 14 Dec 2026).** Webinar id `91261012278`
+   (written `912 6101 2278`; ignore spaces and hyphens). Topic
+   `Automated Webinar System - 4 Week Live Challenge`. A recording matches when its meeting
+   id normalizes to `91261012278`, or when its Zoom topic contains `Automated Webinar System`.
+   Skip every matching recording completely. Do not download it for this job, do not upload it
+   to the Weekly Mastermind Session course, do not cut Reels or long videos from it, and do not
+   schedule it on YouTube or Instagram. The Tuesday and Saturday job in
+   [RUNBOOK-AWS.md](RUNBOOK-AWS.md) handles that recording.
+   If the only Friday recording is that webinar, stop and report exactly:
+   `No Mastermind session this week`.
+   If a real Friday Mastermind recording is also there (different id and a topic that does not
+   contain Automated Webinar System), run this job on that recording only.
 
 ## 0. Setup
 
@@ -68,13 +86,19 @@ tools and continue with other steps meanwhile.
 
 ## 1. Fetch the recording (Zoom_for_Claude connector)
 
-1. `recordings_list` for the last 2 days. Pick the Friday Mastermind meeting of DATE (longest
-   recording on that Friday, usually about 3 hours).
-2. `get_recording_resource` with `types=playUrl,transcript`. The playUrl is a signed URL valid
+1. `recordings_list` for the last 2 days. Apply hard rule 9 first. Drop every recording whose
+   meeting id is `91261012278` or whose topic contains `Automated Webinar System`. Do not pick
+   "the longest Friday" until those are gone: during the 4 week challenge the longest Friday
+   file is the webinar, and it must not enter this job.
+2. From what remains, pick the Friday Mastermind meeting of DATE (longest recording on that
+   Friday, usually about 3 hours).
+   - If the list had an Automated Webinar System recording and nothing remains, stop and report
+     exactly `No Mastermind session this week`. Do not continue to FunnelOS or to public posts.
+   - If Friday has no recording at all, stop and report "no session this week".
+3. `get_recording_resource` with `types=playUrl,transcript`. The playUrl is a signed URL valid
    for about 4 hours; if it expires (AccessDenied), call it again.
-3. Download: `curl -L -o /home/user/zoom/raw/<DATE>.mp4 "<playUrl>"`.
-4. Audio: `ffmpeg -i raw/<DATE>.mp4 -ac 1 -ar 16000 raw/<DATE>.wav`.
-5. If there is no recording for that Friday, stop and report "no session this week".
+4. Download: `curl -L -o /home/user/zoom/raw/<DATE>.mp4 "<playUrl>"`.
+5. Audio: `ffmpeg -i raw/<DATE>.mp4 -ac 1 -ar 16000 raw/<DATE>.wav`.
 
 Set for every later command:
 ```bash
