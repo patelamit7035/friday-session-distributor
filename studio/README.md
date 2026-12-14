@@ -129,12 +129,20 @@ complete (`pub/schedule.py check`).
 |-----------|-------------------------------------------------------------------|------------------------------------------|
 | `face`    | face panel (top ~1130 px) with auto punch-ins, name tag, captions below, compact beats under captions | full-frame face with punch-ins |
 | `split`   | face top, screen bottom zoomed to `rect`, accent seam, captions on the seam | screen left zoomed to `rect`, face card right |
-| `screen`  | screen band zoomed to `rect` + circular face PiP                  | screen full frame zoomed to `rect` + face PiP |
-| `graphic` | animated background, full-stage beat, circular face PiP           | same, 16:9 stage                         |
+| `screen`  | screen band zoomed to `rect`, no face bubble                      | screen full frame zoomed to `rect` + rounded-square face inset |
+| `graphic` | animated background, full-stage beat, no face bubble              | same, 16:9 stage, no face bubble         |
 
 Face camera: the punch-in level alternates (1.0 / 1.16) on every jump cut and on pauses
 (min 1.6 s apart) with a slow push-in inside each shot, so jump cuts look intentional.
 Every layout change gets a settle zoom, a short white flash and a swoosh.
+
+**No circular face bubble (Amit, 14 Dec 2026).** Do not crop the webcam into a circle anywhere:
+not on `graphic`, not on reel `screen`, not on the reel CTA card, not on the long end screen.
+A circle on the 320x180 tile often framed only the teeth or only the eyes. The reel CTA card
+fills the vertical safe zone (y 220 to 1540) with the keyword card, so removing the bubble does
+not leave an empty band above it. The long end screen is a 16:9 next-video slot beside a
+subscribe panel (brand name + subscribe button), not a face circle. Face, split, and the
+rounded-square insets on long `screen` and `split` still show the full face.
 
 ### Beats
 
@@ -187,7 +195,9 @@ The progress bar sits at the very top.
 python3 tools/qa_frames.py build/<id>/props.json ../output/reels/<id>.mp4 /tmp/qa 1.0 5.9 12.5
 ```
 extracts frames at edited times, writes a contact sheet (`sheet.png`) and prints which caption
-word and beats should be on screen at each time. For a sync check, re-transcribe the render
+word and beats should be on screen at each time. Face-bubble check: graphic, reel screen, the
+CTA card, and the long end screen must not show Amit's face inside a circle. A circle cropped
+to the webcam means re-render. For a sync check, re-transcribe the render
 (`tools/transcribe_range.py 0 <dur> out.json --wav render16k.wav`) and compare word starts;
 the sample reel measured a mean offset of -0.01 s, max 0.10 s.
 

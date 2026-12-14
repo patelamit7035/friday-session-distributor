@@ -18,7 +18,12 @@ const G = {
   face: {captionY: 965, compact: {x: 60, y: 70, w: 820, h: 205}, captionX: 960},
   screen: {pip: {x: 1530, y: 40, w: 350, h: 350}, captionY: 985, compact: {x: 60, y: 60, w: 820, h: 205}, captionX: 960},
   split: {screenW: 1300, face: {x: 1340, y: 80, w: 540, h: 540}, captionY: 985, captionX: 650, compact: {x: 1320, y: 690, w: 580, h: 180}},
-  graphic: {stage: {x: 150, y: 70, w: 1620, h: 800}, captionY: 975, captionX: 960, pip: {cx: 1770, cy: 920, r: 110}},
+  graphic: {stage: {x: 150, y: 70, w: 1620, h: 800}, captionY: 975, captionX: 960},
+};
+// End screen: 16:9 next-video slot beside a subscribe panel. No face circle.
+const END = {
+  video: {x: 80, y: 320, w: 1040, h: 585},
+  subscribe: {x: 1160, y: 320, w: 680, h: 585},
 };
 const FULL_DESIGN: [number, number] = [1500, 760];
 const HOOK_BOX = {
@@ -73,13 +78,9 @@ const LayoutView: React.FC<{p: VideoProps; seg: LayoutSeg; t: number; lf: number
       </AbsoluteFill>
     );
   }
-  const g = G.graphic;
   return (
     <AbsoluteFill>
       <Background style={p.style} />
-      <div style={{position: 'absolute', left: g.pip.cx - g.pip.r, top: g.pip.cy - g.pip.r, width: g.pip.r * 2, height: g.pip.r * 2, borderRadius: '50%', overflow: 'hidden', border: `5px solid ${accent}`, transform: `scale(${enter})`}}>
-        <FaceVideo media={p.media} w={g.pip.r * 2} h={g.pip.r * 2} center={p.style.faceCenter} zoom={1.25 * zoom} />
-      </div>
     </AbsoluteFill>
   );
 };
@@ -173,16 +174,15 @@ const EndScreen: React.FC<{p: VideoProps}> = ({p}) => {
       </div>
       {es.text ? <div style={{position: 'absolute', top: 200, width: 1920, textAlign: 'center', fontFamily: FONT, fontWeight: 700, fontSize: 42, color: accent, opacity: ease(f, 6, 14)}}>{es.text}</div> : null}
       {/* placeholder area for a YouTube end-screen video element */}
-      <div style={{position: 'absolute', left: 170, top: 330, width: 880, height: 495, borderRadius: 28, border: `4px dashed rgba(255,255,255,0.35)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16, opacity: ease(f, 4, 14), transform: `scale(${0.9 + 0.1 * pop(f, fps, 4)})`}}>
-        <Icon name="CirclePlay" size={120} color={accent} />
+      <div style={{position: 'absolute', left: END.video.x, top: END.video.y, width: END.video.w, height: END.video.h, borderRadius: 28, border: `4px dashed rgba(255,255,255,0.35)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16, opacity: ease(f, 4, 14), transform: `scale(${0.94 + 0.06 * pop(f, fps, 4)})`}}>
+        <Icon name="CirclePlay" size={110} color={accent} />
         <div style={{fontFamily: FONT, fontWeight: 800, fontSize: 44, color: '#fff'}}>Agla video dekho</div>
       </div>
-      <div style={{position: 'absolute', left: 1240, top: 330, width: 495, height: 495, borderRadius: '50%', overflow: 'hidden', border: `8px solid ${accent}`, transform: `scale(${pop(f, fps, 8)})`}}>
-        <FaceVideo media={p.media} w={495} h={495} center={p.style.faceCenter} zoom={1.15} still />
-      </div>
-      <div style={{position: 'absolute', left: 1255, top: 870, width: 465, display: 'flex', justifyContent: 'center'}}>
-        <div style={{display: 'flex', alignItems: 'center', gap: 14, background: f > 45 ? '#3a3a3a' : p.style.bad, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 44, padding: '18px 40px', borderRadius: 16, transform: `scale(${(click ? 0.92 : 1) * pop(f, fps, 14)})`}}>
-          <Icon name={f > 45 ? 'BellRing' : 'MonitorPlay'} size={50} color="#fff" />
+      <div style={{position: 'absolute', left: END.subscribe.x, top: END.subscribe.y, width: END.subscribe.w, height: END.subscribe.h, borderRadius: 28, background: 'rgba(13,13,13,0.82)', border: `4px solid ${accent}`, boxShadow: `0 0 48px ${accent}33`, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 28, opacity: ease(f, 6, 16), transform: `scale(${pop(f, fps, 8)})`}}>
+        <Icon name={f > 45 ? 'BellRing' : 'MonitorPlay'} size={96} color={accent} />
+        <div style={{fontFamily: FONT_DISPLAY, fontWeight: 900, fontSize: 48, color: '#fff', letterSpacing: -1, textAlign: 'center'}}>{p.style.brandName}</div>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14, background: f > 45 ? '#3a3a3a' : p.style.bad, color: '#fff', fontFamily: FONT, fontWeight: 900, fontSize: 40, padding: '18px 36px', borderRadius: 16, transform: `scale(${click ? 0.92 : 1})`}}>
+          <Icon name={f > 45 ? 'BellRing' : 'MonitorPlay'} size={46} color="#fff" />
           {f > 45 ? 'SUBSCRIBED' : es.subscribe ?? 'SUBSCRIBE'}
         </div>
       </div>
