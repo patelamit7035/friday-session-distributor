@@ -7,7 +7,7 @@
  "module_id": "34857aed-9760-49fd-9060-b7b2eb7af628",
  "course_id": "2db14178-7a3c-4523-81bb-753d004bf216",
  "webinar_id": "91261012278",
- "status": "blocked",
+ "status": "partial",
  "headline": "How an automated webinar turns a cold lead into a buyer",
  "summary": "Amit showed how an automated webinar turns a cold lead into a buyer, and why show-up rate, conversion and lifetime value decide your profit. Before the next class, finish your FunnelOS onboarding and watch the FunnelOS videos.",
  "bonuses": [],
@@ -15,8 +15,8 @@
   {
    "role": "full",
    "title": "Week 1 Session 1 | Full Session",
-   "vault_file_id": "",
-   "lesson_id": "",
+   "vault_file_id": "0bbf14be-4557-46aa-a9de-a6ec32b1b106",
+   "lesson_id": "29104032-8705-463a-adcc-87e7f0b5bbfe",
    "file": "full.mp4",
    "mb": 92.5,
    "duration_sec": 7187
