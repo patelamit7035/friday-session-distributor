@@ -274,5 +274,8 @@
    "description": "What comes next in the challenge: landing page, ads and automation first, then the webinar, the presentation and the follow up. Part 21 of Week 1, Session 1."
   }
  ],
- "problems": []
+ "problems": [
+  "Whisper word timings ran at about 1x realtime, so only the first 60 minutes finished; cuts and drops were set from the Zoom transcript instead",
+  "Part 7 runs 7:33, a little over 7 minutes; Parts 20 and 21 are about 3.5 minutes each (short Q&A and wrap-up topics)"
+ ]
 }
