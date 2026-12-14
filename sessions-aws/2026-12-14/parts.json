@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "label": "14 DEC 2026",
+  "week": 1,
+  "session": 1,
+  "card": "AUTOMATED WEBINAR SYSTEM | WEEK {week} | SESSION {session}",
+  "parts": [
+    {"id": "01", "title": "What You Will Build in This Challenge", "sub": "A webinar system that sells for you, step by step", "start": "00:06:06", "end": "00:12:34", "drop": [["00:09:48", "00:10:22"]]},
+    {"id": "02", "title": "How a Webinar Turns a Cold Lead Into a Buyer", "sub": "Cold, warm and hot leads, and how the webinar warms them up", "start": "00:12:34", "end": "00:17:44", "drop": []},
+    {"id": "03", "title": "The Webinar Machine That Saves Your Time", "sub": "Lead, follow up, invite, offer, without endless 1-to-1 calls", "start": "00:17:44", "end": "00:23:03", "drop": []},
+    {"id": "04", "title": "Find the 20% of Leads Who Will Buy", "sub": "Lead quality, plus Meta ads, Instagram DMs and scraping", "start": "00:23:03", "end": "00:28:21", "drop": []},
+    {"id": "05", "title": "My First Three Webinars Made Zero Sales", "sub": "What a hard start looks like, and why you keep going", "start": "00:28:21", "end": "00:33:06", "drop": []},
+    {"id": "06", "title": "Why People Watch for Hours and Still Do Not Buy", "sub": "Talk to them, learn what they need, put it in your offer", "start": "00:33:06", "end": "00:38:41", "drop": []},
+    {"id": "07", "title": "Make the Offer First, Then Build It", "sub": "Start offering now, and make your ad promise match it", "start": "00:38:41", "end": "00:46:16", "drop": []},
+    {"id": "08", "title": "The Two Numbers That Make Your Webinar Profitable", "sub": "Show-up rate and conversion rate, with a real rupee example", "start": "00:46:16", "end": "00:52:45", "drop": []},
+    {"id": "09", "title": "Where Your Real Profit Comes From", "sub": "Relationships, bump offers, OTOs and repeat sales", "start": "00:52:45", "end": "00:58:08", "drop": []},
+    {"id": "10", "title": "Why One Low Price Sale Is Not a Business", "sub": "Upsells, the right audience and the break-even funnel", "start": "00:58:08", "end": "01:04:40", "drop": []},
+    {"id": "11", "title": "Get From Zero to One", "sub": "1,000 true fans, and learning tools by using them", "start": "01:04:40", "end": "01:10:20", "drop": []},
+    {"id": "12", "title": "Run 50 Webinars and Learn the Game", "sub": "Find the real problem, own your sales, learn the rules", "start": "01:10:20", "end": "01:16:31", "drop": []},
+    {"id": "13", "title": "Build a Relationship That Keeps Paying You", "sub": "Energy, trust and recurring sales from your best customers", "start": "01:16:31", "end": "01:23:20", "drop": []},
+    {"id": "14", "title": "The Full Automated Webinar System", "sub": "From live webinar to auto webinar, and the tools we will use", "start": "01:23:20", "end": "01:29:54", "drop": [["01:26:11", "01:27:05"]]},
+    {"id": "15", "title": "Lifetime Value: Why Profit Grows Over Time", "sub": "One customer pays you again and again, so own the results", "start": "01:29:54", "end": "01:36:28", "drop": []},
+    {"id": "16", "title": "Confidence Comes From Doing It Again and Again", "sub": "Q&A: how to start your first webinar and get confident", "start": "01:36:28", "end": "01:42:18", "drop": []},
+    {"id": "17", "title": "Start With a Low Price and Test Your System", "sub": "Q&A: small mistakes cost less while your system gets strong", "start": "01:42:18", "end": "01:47:49", "drop": []},
+    {"id": "18", "title": "Reuse Your Live Webinar and Track Who Watched", "sub": "Q&A: your live recording as the auto webinar, watch time data into FunnelOS", "start": "01:47:49", "end": "01:54:55", "drop": []},
+    {"id": "19", "title": "Find Leads for a Niche Business", "sub": "Q&A: when scraping works, behavior-based ads, when to buy tools", "start": "01:55:30", "end": "02:00:22", "drop": []},
+    {"id": "20", "title": "Make Videos Without a Script", "sub": "Q&A: have someone ask you questions and record your answers", "start": "02:00:22", "end": "02:04:01", "drop": []},
+    {"id": "21", "title": "What We Build Next", "sub": "Landing page, ads and automation first, then the webinar itself", "start": "02:04:01", "end": "02:07:30", "drop": []}
+  ]
+}
