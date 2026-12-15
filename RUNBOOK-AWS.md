@@ -26,13 +26,16 @@ Read it at the start. Do not hard-code a date that is not in that file.
    A different meeting that happens to be long is not this class.
 3. **Right course, right module, once.** Course id `2db14178-7a3c-4523-81bb-753d004bf216`.
    The module id for the date comes from `program.json` (`module_id`). FunnelOS calls that
-   module a section: pass it as `section` to `community_add_lesson`. Check the module and the
-   ledger before every upload. Never add a second copy of a lesson.
+   module a section: pass it as `section` to `community_add_lesson`. Each module gets exactly
+   two lessons, in this order: the full edited video, then the notes PDF. No topic part
+   lessons, and no part clips. Check the module and the ledger before every upload. Never add
+   a second copy of a lesson.
 4. **Simple English. Russell Brunson style.** Short sentences. Talk to one person ("you").
    Lead with the result. Specific. One idea per title. Roman script only, no Devanagari.
-   Never the em dash or en dash characters anywhere you write (titles, descriptions, the report,
-   the ledger, parts.json). A normal hyphen inside a word is fine. The pipe `|` is the separator
-   in the title formats below.
+   Never the em dash or en dash characters anywhere you write (titles, descriptions, the notes
+   PDF, the report, the ledger, parts.json). A normal hyphen inside a word is fine. The pipe
+   `|` is the separator in the full-video title below. Never the word Free. Do not claim a
+   result is guaranteed, or that it happens in every case.
 5. **No invented facts.** Do not put a number, promise, or link on the lesson that Amit did not
    say. If he names a bonus and no URL was said, write `link needed`. Do not guess the URL.
 6. **Vault limit.** Every uploaded mp4 is under 95 MB (the vault rejects files over 100 MB).
@@ -132,18 +135,18 @@ Leave the transcript in the work dir. Do not commit it.
 
 Read the transcript. Write `sessions-aws/<DATE>/parts.json`.
 
-One part is one topic, in the order he taught it, from lead generation through the automated
-webinar topics he actually covered. Do not invent a topic he did not teach. Skip the waiting
-room, "can you hear me" loops, and a trailing goodbye that has no teaching. Keep real Q&A that
-teaches.
+One entry in `parts` is one chapter of the full video, in the order he taught it, from lead
+generation through the automated webinar topics he actually covered. Do not invent a topic he
+did not teach. Skip the waiting room, "can you hear me" loops, and a trailing goodbye that has
+no teaching. Keep real Q&A that teaches.
 
-Aim for a finished clip of about 5 to 7 minutes (the 4 second title card is included). Silence
-removal shortens the source a bit, so a talky stretch can start a little longer than 7 minutes.
-If one topic is really two ideas, split it into the next part numbers. If a topic is honestly
-about 4 minutes, ship 4 minutes. Do not pad. Hard cap: each clip under 95 MB, which a 5 to 7
-minute file meets easily.
+Aim for 8 to 15 chapters in that one video. A chapter can hold more than one small idea when
+they are one result. Do not split a topic to make a short clip. These entries are chapters
+inside the full video. They are not separate files to upload. Silence removal and the `drop`
+list stay as they are: long pauses and mistakes come out, stories and real questions stay.
+Hard cap: the joined full video under 95 MB.
 
-Title card top line (every clip and the full video), digits, no leading zero:
+Title card top line (on the full video, at each chapter), digits, no leading zero:
 
 `AUTOMATED WEBINAR SYSTEM | WEEK <week> | SESSION <session>`
 
@@ -181,95 +184,132 @@ Do not hand-list ordinary pauses. Do list:
 
 Leave stories, emphasis pauses, and student questions he answers. Keep each drop tight.
 
+The real `parts` array has 8 to 15 objects. The block above shows the shape of one.
+
 `card` may also be passed as `--card` with the same text. The flag wins if both are set. With
 neither, the script falls back to the Mastermind line, which is wrong for this job. Set `card`.
 
-Optional output names: `"file": "week1-session1-part01.mp4"` on a part, or `--name` with tokens
-`{id}` `{n}` `{slug}` `{week}` `{session}`. Default file names are `part01.mp4`, `part02.mp4`,
-which is fine. Lesson titles carry the human name. File names are for you.
-
 ## 5. Render
 
-Shared scripts: `members/make_parts.py` (one file per topic) and `members/make_full.py` (joins
-them, and with `--clips` also writes each topic under the size cap). Defaults match the
-Mastermind job. This job turns the extras on.
+`members/make_full.py` joins the chapters into one video. It still cuts silences and the
+`drop` ranges, and it still puts the title card on each chapter. Do not pass `--clips`. Do not
+render, keep, or upload a topic part file.
 
 ```bash
 python3 members/make_full.py sessions-aws/<DATE>/parts.json \
   --src "$SESSION_SRC" --wav "$SESSION_WAV" \
   --out "$SESSION_OUT" \
-  --max-mb 95 \
-  --clips
+  --max-mb 95
 ```
 
 That writes:
 
 - `$SESSION_OUT/full.mp4`, the one full edited class, under 95 MB, with a 4 second title card
-  at each topic and `chapters.txt` timestamps.
-- `$SESSION_OUT/clips/partNN.mp4` (or your `--name` stems), one topic each, each under 95 MB.
-- `$SESSION_OUT/full.json` with chapter lines and clip files.
+  at each chapter and `chapters.txt` timestamps.
+- `$SESSION_OUT/full.json` with the chapter lines.
 
-Re-running resumes. Finished files are kept. To recut one topic after you fix a `drop` range,
-delete that chapter file under `$SESSION_OUT/_chapters/` and that clip under `$SESSION_OUT/clips/`,
-then run again. To recut a single topic without joining, use per-clip render:
-
-```bash
-python3 members/make_parts.py sessions-aws/<DATE>/parts.json \
-  --src "$SESSION_SRC" --wav "$SESSION_WAV" \
-  --out "$SESSION_OUT/clips" \
-  --only 03 --max-mb 95
-```
+Re-running resumes. Finished files are kept. To recut one chapter after you fix a `drop` range,
+delete that chapter file under `$SESSION_OUT/_chapters/` and delete `$SESSION_OUT/full.mp4`,
+then run the same command again.
 
 QA, and look at the frames (do not only trust the log):
 
 ```bash
-ffmpeg -y -ss 1.5 -i "$SESSION_OUT/clips/part01.mp4" -frames:v 1 /tmp/aws-card.png
-ffmpeg -y -ss 30 -i "$SESSION_OUT/clips/part01.mp4" -frames:v 1 /tmp/aws-body.png
+ffmpeg -y -ss 1.5 -i "$SESSION_OUT/full.mp4" -frames:v 1 /tmp/aws-card.png
+ffmpeg -y -ss 30 -i "$SESSION_OUT/full.mp4" -frames:v 1 /tmp/aws-body.png
 ffprobe -v error -show_entries format=duration,size -of default=nw=1 "$SESSION_OUT/full.mp4"
 ```
 
 The card frame must read `AUTOMATED WEBINAR SYSTEM | WEEK <week> | SESSION <session>` plus the
-topic. Body text on a shared screen must be readable. `full.mp4` and every clip must be under
-95 MB. A finished clip far outside 5 to 7 minutes means the topic split is wrong: fix
-`parts.json` and recut that part. The script exits if a file is over the vault limit.
+chapter title. Body text on a shared screen must be readable. `full.mp4` must be under 95 MB.
+`chapters.txt` must have 8 to 15 lines. If it does not, fix `parts.json` and recut. The script
+exits if the file is over the vault limit.
+
+### Transcript of the edited video
+
+Section 3 times the raw recording so you can choose the cuts. Chapter times and the notes must
+match the edited video, which is shorter. After `full.mp4` passes QA, transcribe that file
+with local faster-whisper (same tool as section 3). Run the `cd` from the repo root:
+
+```bash
+ffmpeg -y -i "$SESSION_OUT/full.mp4" -ac 1 -ar 16000 "$SESSION_OUT/full.wav"
+cd studio && tools/transcribe_full.sh "$SESSION_OUT/full.wav" "$SESSION_OUT/transcript"
+```
+
+Use this transcript, the title cards, and `chapters.txt` to write the chapter list and the
+notes. Timestamps are the edited clock in `chapters.txt` (`00:00 Title` or `1:10:06 Title`,
+not the raw recording clock). Titles are short simple English, taken from the topic title card
+or from what he says at that moment in this transcript. If a title card and the transcript
+disagree, fix `parts.json` and recut that chapter before you publish. Leave this transcript in
+the work dir. Do not commit it.
 
 ## 6. Words on the lessons
 
 Simple English. Russell Brunson: you, the result, a short sentence, a next step. No em dash,
-no en dash. Scan every title and description before upload:
+no en dash. Never the word Free. If he used it, rephrase the line without it. Do not claim a
+result is guaranteed, or that it happens in every case, and do not write a 100 percent claim.
+The same rules apply to the notes PDF. Put every title, both descriptions, and the
+PDF body into `/tmp/lesson.txt` and scan before upload:
 
 ```bash
-python3 -c "import pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(); assert '\u2014' not in t and '\u2013' not in t" /tmp/lesson.txt
+python3 -c "import pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(); assert '\u2014' not in t and '\u2013' not in t and 'Free' not in t and 'free' not in t" /tmp/lesson.txt
 ```
 
 **Full lesson title** (exact shape): `Week <week> Session <session> | Full Session`
 Example: `Week 1 Session 1 | Full Session`
 
-**Part title** (exact shape): `Week <week> Session <session> | Part <n>: <topic>`
-Example: `Week 1 Session 1 | Part 1: The Lead That Starts Your Webinar`
-`<n>` is 1, 2, 3 with no leading zero. `<topic>` matches the part title.
-
-**Full lesson description:**
+**Full lesson description.** A 1 to 2 line intro, then the chapter list, then "In one minute",
+then any bonus links he named, then one line that points at the notes lesson. 8 to 15 chapter
+lines. Each line is `00:00 Title` or `1:10:06 Title` (hour included only when there is one,
+no leading zero on the hour). Titles are short simple English from the title card or the
+edited transcript. Times come from `chapters.txt`.
 
 ```
-Week <week>, Session <session> of the Automated Webinar System.
+Week <week>, Session <session> of the Automated Webinar System. This is the full class, with the long pauses and the false starts cut out.
 
-This is the full class, with the long pauses and the false starts cut out. Watch it straight through, or jump to a topic below.
+00:00 The Lead That Starts Your Webinar
+12:40 <next short title>
+1:10:06 <later title>
 
-What we covered:
-<contents of chapters.txt, one "MM:SS Title" line per topic>
+In one minute:
+<two or three short sentences: what Amit taught, and the one thing to do before the next class>
 
 Bonuses from this session:
 - <bonus name>: <https url>
 - <bonus name>: link needed
 
-In one minute:
-<two or three short sentences: what Amit taught, and the one thing to do before the next class>
+Your notes and action steps are in the next lesson: Week <week> Session <session>: Notes and Action Steps.
 ```
 
-**Part description:** two to four short sentences. What this clip teaches, why it matters, and
-where it sits (`Part 3 of Week 1, Session 1`). No bonus list on the parts. The full lesson
-carries the bonuses and the session summary.
+If he named no bonus, leave the bonuses block out. Do not invent one.
+
+**Notes lesson title** (exact shape): `Week <week> Session <session>: Notes and Action Steps`
+Example: `Week 1 Session 1: Notes and Action Steps`
+
+This is a PDF lesson. Publish it. It sits immediately after the full video lesson.
+
+**Notes lesson description** (one line): `Key points, homework, and what comes next for Week <week> Session <session>.`
+
+**Notes PDF.** 1 to 2 pages, simple English, for that session only. Build it at
+`$SESSION_OUT/notes.pdf` with local Python (`pip install reportlab` if it is missing). No paid
+API. Navy `#0B1F3A` for the title, the headings, and the rules. Green `#1F7A4D` for the
+checklist marks and the "What comes next" heading. White page. Body text `#1A1A1A`.
+
+Write the body in this order:
+
+1. Title: `Week <week> Session <session>: Notes and Action Steps`, plus the session date.
+2. Key points. One block per chapter. Start each block with that chapter's edited time and
+   title (`00:00 Title`). Under it, one or two short sentences from the edited transcript.
+   Only what he taught.
+3. Homework. A checklist of the actions he told them to do before the next class. If he gave
+   no separate assignment, use the one next step from "In one minute". Do not invent tasks,
+   numbers, or links.
+4. What comes next. The next live class from `program.json` (date, week, session), plus
+   anything he said to watch or do before it. If this date is the last one in the map, say
+   this was the last scheduled class. Do not invent another date.
+
+Open the PDF and read it. It must be 1 or 2 pages. The vault cap for a PDF is 25 MB. If the
+draft is long, cut each chapter to one sentence until it fits. Do not drop a chapter time.
 
 **Bonuses.** Read the whole transcript for anything Amit gives away: a template, swipe, script,
 sheet, drive file, "bonus", "I'll send you", "download this", a URL he reads out. One row per
@@ -288,7 +328,9 @@ Course id: `2db14178-7a3c-4523-81bb-753d004bf216`.
 Section / module id: the `module_id` for DATE.
 
 Order matters. `community_add_lesson` adds at the end of the section. Upload the full video
-first, then Part 1, Part 2, and the rest in order.
+first, then the notes PDF, and stop. Do not upload a topic part. If the section already has a
+lesson whose title contains `| Part `, leave it, do not upload another one, and add a problem
+line: `old part lesson still in module: <title>`.
 
 Before each lesson:
 
@@ -303,15 +345,18 @@ Before each lesson:
 
 Upload flow, same as the Mastermind job. One file at a time:
 
-1. `get_vault_upload_url` with a file name such as `aws-<DATE>-full.mp4` or `aws-<DATE>-part01.mp4`.
-2. `curl -X PUT -H 'Content-Type: video/mp4' --data-binary @<file> "<upload_url>"`.
+1. `get_vault_upload_url` with a file name such as `aws-<DATE>-full.mp4` or `aws-<DATE>-notes.pdf`.
+   The PDF goes to the Vault before its lesson is created.
+2. PUT the file. Video: `curl -X PUT -H 'Content-Type: video/mp4' --data-binary @<file> "<upload_url>"`.
+   PDF: `curl -X PUT -H 'Content-Type: application/pdf' --data-binary @<file> "<upload_url>"`.
    Wait for 200. Run it in the foreground. If the call ends in Bad Gateway, `query_vault_files`
    for that file name before you request another upload URL.
 3. `create_vault_file` (preview, then `confirm: true` with the `preview_token`). Keep the
    `vault_file_id`.
-4. `community_add_lesson`: `course` = the course id, `section` = the module id, `type` =
-   `upload_video`, `vault_file_id` = the id you just stored, `published` = true, `title` and
-   `description` from section 6. Preview, then `confirm: true` with the `preview_token`.
+4. `community_add_lesson`: `course` = the course id, `section` = the module id,
+   `vault_file_id` = the id you just stored, `published` = true, `title` and `description`
+   from section 6. Full video: `type` = `upload_video`. Notes PDF: `type` = `pdf`.
+   Preview, then `confirm: true` with the `preview_token`.
    This publish step is pre-approved for lessons this runbook creates.
 5. Write the vault id and lesson id into the ledger immediately. Commit and push
    `sessions-aws/<DATE>/ledger.json` before you start the next file. A crash then cannot
@@ -352,15 +397,12 @@ Write `sessions-aws/<DATE>/ledger.json` as you go, and push it. Shape:
       "duration_sec": 7000
     },
     {
-      "role": "part",
-      "part": 1,
-      "title": "Week 1 Session 1 | Part 1: The Lead That Starts Your Webinar",
-      "topic": "The Lead That Starts Your Webinar",
+      "role": "notes",
+      "title": "Week 1 Session 1: Notes and Action Steps",
       "vault_file_id": "",
       "lesson_id": "",
-      "file": "clips/part01.mp4",
-      "mb": 40.0,
-      "duration_sec": 360
+      "file": "notes.pdf",
+      "pages": 2
     }
   ],
   "problems": []
@@ -383,11 +425,11 @@ Write `sessions-aws/<DATE>/report.md`:
 
 ## Lessons
 - Week <w> Session <s> | Full Session | lesson <id> | vault <id>
-- Week <w> Session <s> | Part 1: <topic> | lesson <id> | vault <id>
+- Week <w> Session <s>: Notes and Action Steps | lesson <id> | vault <id>
 
 ## Topics
-- Part 1: <one line, the same idea as the 9 AM line when it is the main topic, else the part headline>
-- Part 2: <one line>
+- 00:00 <chapter title>
+- 12:40 <chapter title>
 
 ## Bonuses
 - <name>: <url or link needed>
@@ -396,8 +438,8 @@ Write `sessions-aws/<DATE>/report.md`:
 - None
 ```
 
-The Topics lines are headlines, one per clip, so the 9 AM note can name the session in a single
-line and still list what was inside.
+The Topics lines are the chapter titles with their times on the edited video, so the 9 AM note
+can name the session in a single line and still list what was inside. There are 8 to 15 lines.
 
 Commit and push, same finish as the Mastermind job. Add only:
 
@@ -406,6 +448,6 @@ Commit and push, same finish as the Mastermind job. Add only:
 - `sessions-aws/<DATE>/report.md`
 - `sessions-aws/program.json` if you extended the map
 
-Never add mp4, wav, or the transcript. Do not claim a lesson is published unless you have the
+Never add mp4, wav, pdf, or the transcript. Do not claim a lesson is published unless you have the
 lesson id from `community_add_lesson`. If any cover of a public post comes up, ignore it: this
 job has no public posts.
