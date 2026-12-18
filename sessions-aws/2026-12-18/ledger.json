@@ -1,0 +1,39 @@
+{
+  "program": "Automated Webinar System",
+  "date": "2026-12-18",
+  "week": 1,
+  "session": 2,
+  "index": 2,
+  "module_id": "db53f62c-6438-4d36-b2eb-e0b5c2770585",
+  "course_id": "2db14178-7a3c-4523-81bb-753d004bf216",
+  "webinar_id": "91261012278",
+  "status": "published",
+  "headline": "How to set up the automation that runs before your webinar",
+  "summary": "Amit built the whole before-webinar automation live in FunnelOS with simple prompts: landing page, thank you page, pipeline, tag, group, WhatsApp and email templates, a workflow, and a weekly reminder flow. Before the next class, build the same setup for your own webinar.",
+  "bonuses": [],
+  "lessons": [
+    {
+      "role": "full",
+      "title": "Week 1 Session 2 | Full Session",
+      "vault_file_id": "3519620e-55b3-476a-95d5-b4ba5a1e24f5",
+      "lesson_id": "0bbacb92-3ba5-466b-971b-36f783208040",
+      "file": "full.mp4",
+      "mb": 92.4,
+      "duration_sec": 5245
+    },
+    {
+      "role": "notes",
+      "title": "Week 1 Session 2: Notes and Action Steps",
+      "vault_file_id": "82c63499-dc51-4d21-b920-f9f8cdad2258",
+      "lesson_id": "d34376d8-2878-42a7-8d29-7c5ed7a3cf45",
+      "file": "notes.pdf",
+      "pages": 1
+    }
+  ],
+  "problems": [
+    "Hugging Face rate-limited the Whisper model download, then Whisper ran at about half realtime; chapters and notes were written from the Zoom transcript and the title cards instead of a Whisper transcript of the edited video",
+    "Recording was 1h 40m, shorter than the usual 3 to 3.5 hours; edited video is 1:27:25",
+    "Launch prompt asked for 5 to 7 minute topic clips; RUNBOOK-AWS.md now says one full video and a notes PDF per module, no part clips, so no clips were made",
+    "The course API lists sections but not their lessons; the duplicate check was done by looking up each exact lesson title (control: the Week 1 Session 1 full lesson resolved). The full lesson landed at position 0, so the module was empty"
+  ]
+}
