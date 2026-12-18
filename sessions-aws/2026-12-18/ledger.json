@@ -1,0 +1,34 @@
+{
+  "program": "Automated Webinar System",
+  "date": "2026-12-18",
+  "week": 1,
+  "session": 2,
+  "index": 2,
+  "module_id": "db53f62c-6438-4d36-b2eb-e0b5c2770585",
+  "course_id": "2db14178-7a3c-4523-81bb-753d004bf216",
+  "webinar_id": "91261012278",
+  "status": "blocked",
+  "headline": "",
+  "summary": "",
+  "bonuses": [],
+  "lessons": [
+    {
+      "role": "full",
+      "title": "Week 1 Session 2 | Full Session",
+      "vault_file_id": "3519620e-55b3-476a-95d5-b4ba5a1e24f5",
+      "lesson_id": "",
+      "file": "full.mp4",
+      "mb": 92.4,
+      "duration_sec": 5245
+    },
+    {
+      "role": "notes",
+      "title": "Week 1 Session 2: Notes and Action Steps",
+      "vault_file_id": "",
+      "lesson_id": "",
+      "file": "notes.pdf",
+      "pages": 0
+    }
+  ],
+  "problems": []
+}

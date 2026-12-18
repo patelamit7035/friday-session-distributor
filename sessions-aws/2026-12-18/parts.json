@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-18",
+  "label": "18 DEC 2026",
+  "week": 1,
+  "session": 2,
+  "card": "AUTOMATED WEBINAR SYSTEM | WEEK {week} | SESSION {session}",
+  "parts": [
+    {"id": "01", "title": "What You Build Tonight", "sub": "The automation that runs before your webinar starts", "start": "00:09:40", "end": "00:11:40", "drop": []},
+    {"id": "02", "title": "Landing Page, Thank You Page and Pipeline", "sub": "Where your lead lands and the stages they move through", "start": "00:11:40", "end": "00:15:48", "drop": []},
+    {"id": "03", "title": "Tag Every Lead and Put It in a Group", "sub": "Know who each lead is and where they came from", "start": "00:15:48", "end": "00:18:33", "drop": []},
+    {"id": "04", "title": "The Messages Every New Lead Gets", "sub": "WhatsApp, email, workflow and the reminders before you go live", "start": "00:18:33", "end": "00:21:29", "drop": []},
+    {"id": "05", "title": "Build Your Landing Page With AI", "sub": "Give it a reference and aim for a page that converts", "start": "00:21:29", "end": "00:29:44", "drop": []},
+    {"id": "06", "title": "Set Up Your CRM and Templates in One Prompt", "sub": "Pipeline, stages, tag, group, WhatsApp and email in plain words", "start": "00:29:44", "end": "00:40:30", "drop": []},
+    {"id": "07", "title": "Build the Workflow and Test It Live", "sub": "Fill the form and watch the WhatsApp and email go out", "start": "00:40:30", "end": "00:49:57", "drop": [["00:47:12", "00:48:55"]]},
+    {"id": "08", "title": "Plan Your Weekly Reminder Flow", "sub": "One day, three hours, one hour, and we are live", "start": "00:49:57", "end": "00:55:12", "drop": []},
+    {"id": "09", "title": "Create Your 4 Reminder Templates With AI", "sub": "WhatsApp and email templates built and sent for approval", "start": "00:55:12", "end": "01:04:13", "drop": []},
+    {"id": "10", "title": "Change the Day and Time in One Place", "sub": "Custom values so every reminder updates at once", "start": "01:04:13", "end": "01:07:50", "drop": []},
+    {"id": "11", "title": "Turn On the Reminder Flow", "sub": "Connect templates and the lead group, then audit it", "start": "01:07:50", "end": "01:18:30", "drop": []},
+    {"id": "12", "title": "Stop Messaging Old Leads at the Right Time", "sub": "Move leads after 15 or 30 days and tag buyers", "start": "01:18:30", "end": "01:28:09", "drop": []},
+    {"id": "13", "title": "The Rest of the 4 Week Plan", "sub": "Ads, the webinar PPT, webinar tools and after-webinar follow up", "start": "01:28:09", "end": "01:34:47", "drop": []},
+    {"id": "14", "title": "Questions and a Simple Way to Sell to Old Leads", "sub": "Affiliate model, offline leads and a live class on one problem", "start": "01:34:47", "end": "01:40:20", "drop": []}
+  ]
+}
