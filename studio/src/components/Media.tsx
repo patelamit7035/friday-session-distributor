@@ -1,10 +1,12 @@
 import React from 'react';
 import {Img, OffthreadVideo, staticFile} from 'remotion';
 import type {Media, Rect} from '../types';
+import {placeFace} from '../lib/camera';
 
 /**
- * Face webcam video cropped into a box. The face video is the full (label-free) webcam tile,
- * upscaled. We "cover" the box, centre on faceCenter and apply zoom around the face.
+ * Face video fitted into a box. With a separate speaker file this is a native
+ * crop of that frame (forehead through chin kept). The combined-file fallback
+ * is the old webcam tile. faceSafe, when set, is never pushed out of the box.
  */
 export const FaceVideo: React.FC<{
   media: Media;
@@ -15,21 +17,13 @@ export const FaceVideo: React.FC<{
   still?: boolean;
   filter?: string;
 }> = ({media, w, h, center, zoom = 1, still, filter}) => {
-  const fw = media.faceW;
-  const fh = media.faceH;
-  const s = Math.max(w / fw, h / fh) * zoom;
-  const dw = fw * s;
-  const dh = fh * s;
-  let left = w / 2 - center[0] * dw;
-  let top = h / 2 - center[1] * dh;
-  left = Math.min(0, Math.max(w - dw, left));
-  top = Math.min(0, Math.max(h - dh, top));
+  const placed = placeFace(media.faceW, media.faceH, w, h, center, zoom, media.faceSafe);
   const style: React.CSSProperties = {
     position: 'absolute',
-    left,
-    top,
-    width: dw,
-    height: dh,
+    left: placed.left,
+    top: placed.top,
+    width: placed.width,
+    height: placed.height,
     maxWidth: 'none',
     filter: filter ?? 'contrast(1.06) saturate(1.08) brightness(1.02)',
   };

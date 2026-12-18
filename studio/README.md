@@ -8,6 +8,8 @@ render time (local fonts, lucide icons, SFX synthesised with ffmpeg).
 ```
 studio/
   make.py            spec -> cut media -> props -> render (entry point)
+  face_crop.py       native speaker crop that keeps forehead through chin
+  av_sync.py         recording_start offset, refined with audio cross-correlation
   render.mjs         Remotion bundle + renderMedia + renderStill (called by make.py)
   specs/             one JSON spec per output video (+ specs/work/ whisper dumps)
   src/               compositions: Reel.tsx, Long.tsx, Stills.tsx (Thumbnail, Cover)
@@ -15,7 +17,7 @@ studio/
     lib/             timeline (pages, layouts, SFX), camera (zooms), anim helpers, fonts
   public/fonts       Inter / Inter Display (copied from /usr/share/fonts/opentype/inter)
   public/sfx         pop, tick, click, ding, coin, hit, whoosh, swoosh, riser, buzz, bubble
-  tools/             transcribe_range.py (faster-whisper), gen_sfx.sh (re-synthesise SFX)
+  tools/             zoom_sources.py (pick speaker/screen files), transcribe_range.py, gen_sfx.sh
   build/<id>/        per-video work dir: public/media (cut clips), props.json, bundle
 ```
 
@@ -52,8 +54,14 @@ that sub-range; it happens on long pauses.)
 2. Snaps every `keep` boundary off voiced audio (nearest quiet 10 ms within 120 ms, using the
    WAV) and onto the 30 fps grid, so audio and video segments have identical lengths (no drift).
 3. One ffmpeg pass: accurate re-encoded trims of each range, 8 ms audio fades at each cut (no
-   clicks), concat, then splits into `face.mp4` (webcam tile, name label cropped off, lanczos
-   4.5x upscale + mild unsharp), `screen.mp4` (shared screen area) and audio.
+   clicks), concat, then writes `face.mp4`, `screen.mp4` and audio.
+   When `SESSION_FACE` and `SESSION_SCREEN` exist (see RUNBOOK step 1), the face is a native
+   crop of the active-speaker file and the screen is the shared-screen file. Offsets come from
+   `recording_start` (`SESSION_SOURCES`) and a short audio cross-correlation against the WAV,
+   so cuts and word timings stay on the combined-file clock. There is no tile upscale and no
+   unsharp. If either file is missing, it falls back to the combined-file tile
+   (face `[1470,0,320,180]`, `faceCrop` `[0,0,320,146]`, lanczos upscale to `faceUpscaleWidth`
+   1440) and writes a `WARNING:` line plus `job_warnings.txt` for the job report.
 4. Two-pass `loudnorm` to -14 LUFS (TP -1.5).
 5. Remaps all spec times (words, beats, beat items, layouts, chapters...) from source to edited
    time. A time inside a removed gap snaps to the next kept range (ends snap to the previous).
@@ -71,14 +79,21 @@ Hinglish. Keys not listed are ignored (use `"notes"` freely).
 {
   "id": "reel_free_lead",              // output file name
   "type": "reel",                      // "reel" 1080x1920 | "long" 1920x1080, always 30 fps
-  "source": "/home/user/zoom/raw/dec04.mp4",   // optional (default shown)
-  "wav": "/home/user/zoom/raw/dec04.wav",      // optional, used for cut snapping
+  "source": "/home/user/zoom/raw/dec04.mp4",   // combined file: reference clock + audio (default SESSION_SRC)
+  "sourceFace": "/home/user/zoom/raw/dec04-speaker.mp4",  // active_speaker (default SESSION_FACE)
+  "sourceScreen": "/home/user/zoom/raw/dec04-screen.mp4", // shared_screen (default SESSION_SCREEN)
+  "sources": "/home/user/zoom/raw/dec04.sources.json",    // offsets from zoom_sources.py (SESSION_SOURCES)
+  "faceOffset": 0,                     // optional seconds; file_time = source_time - offset
+  "screenOffset": 0,
+  "wav": "/home/user/zoom/raw/dec04.wav",      // optional, cut snapping + sync, from the combined file
   "snapCuts": true,                    // optional
   "loudness": -14,                     // optional LUFS target
-  "sourceLayout": {                    // optional, Zoom layout in source pixels
-    "screen": [0, 0, 1470, 956],       // shared-screen area (rect coordinates are inside this)
-    "face": [1470, 0, 320, 180],       // webcam tile
-    "faceCrop": [0, 0, 320, 146],      // part of the tile to use (drops the name label)
+  "sourceLayout": {                    // optional
+    "mode": "separate",                // or "combined" to force the old tile even if files exist
+    "screen": [0, 0, 1470, 956],       // shared-screen pixels. The separate screen file is already this.
+    "face": [1470, 0, 320, 180],       // combined-file tile only (ignored when the speaker file is used)
+    "faceCrop": [0, 0, 320, 146],      // drops the name label on that tile
+    "faceUpscaleWidth": 1440,          // tile fallback only. Speaker file is not upscaled.
     "content": [0, 222, 1470, 678]     // useful screen area: zooms never reveal browser tabs
   },
   "keep": [[5599.22, 5603.38], [5603.86, 5606.98]],  // ordered ranges to keep (jump cuts)
@@ -135,6 +150,20 @@ complete (`pub/schedule.py check`).
 Face camera: the punch-in level alternates (1.0 / 1.16) on every jump cut and on pauses
 (min 1.6 s apart) with a slow push-in inside each shot, so jump cuts look intentional.
 Every layout change gets a settle zoom, a short white flash and a swoosh.
+
+**Face source.** Reels and longs use the active-speaker file at its native size. On the 4 Dec
+and 11 Dec recordings that file is 640x360. The 9:16 face crop keeps the full frame height
+(forehead through chin stay in the picture) and slides a horizontal window onto the face.
+A skin-tone sample picks the window; if that sample is weak, the window stays centered.
+Punch-in zoom is capped so the forehead-to-chin box cannot leave the layout. Do not set
+`style.faceCenter` from old tile specs (`[0.5, 0.42]` was for the 320px tile). Leave it unset
+and the engine centers the detected face. `style.faceZoomCap` is set from that safe box.
+
+**Export.** Reels and Shorts render at 1080x1920, H.264, CRF 15, AAC 256 kbps, JPEG frames at
+quality 100 into the encoder. That is above YouTube's 8 Mbps 1080p upload guide and under
+Instagram's 25 Mbps cap, so their re-encode has enough detail to keep the face from going
+softer. Long videos use CRF 16 and AAC 192 kbps, also at JPEG quality 100. The old default
+was CRF 18 and JPEG quality 92.
 
 **No circular face bubble (Amit, 14 Dec 2026).** Do not crop the webcam into a circle anywhere:
 not on `graphic`, not on reel `screen`, not on the reel CTA card, not on the long end screen.
@@ -195,7 +224,9 @@ The progress bar sits at the very top.
 python3 tools/qa_frames.py build/<id>/props.json ../output/reels/<id>.mp4 /tmp/qa 1.0 5.9 12.5
 ```
 extracts frames at edited times, writes a contact sheet (`sheet.png`) and prints which caption
-word and beats should be on screen at each time. Face-bubble check: graphic, reel screen, the
+word and beats should be on screen at each time. Face check: on face and split layouts the
+forehead, eyes, and chin are all in frame, and the face is the native speaker file rather than
+a soft tile. Face-bubble check: graphic, reel screen, the
 CTA card, and the long end screen must not show Amit's face inside a circle. A circle cropped
 to the webcam means re-render. For a sync check, re-transcribe the render
 (`tools/transcribe_range.py 0 <dur> out.json --wav render16k.wav`) and compare word starts;
@@ -203,8 +234,13 @@ the sample reel measured a mean offset of -0.01 s, max 0.10 s.
 
 ## Known limitations
 
-- The webcam tile is 320x180, so the face is soft even after lanczos + unsharp; layouts keep
-  the face at or below ~8x upscale (no full-bleed 9:16 face on purpose).
+- The active-speaker file on this Zoom account is 640x360, not 1080p. The reel face panel
+  scales that frame once (about 3x) to fill 1080x1130. That is much cleaner than the old
+  320x146 tile scaled about 8x, and it still will not look like a 1080p camera until Zoom
+  writes a larger `active_speaker` file. The engine will use that larger file with no
+  spec change.
+- If the speaker or screen file is missing, the combined-file tile path runs and the face
+  is soft. The warning is mandatory in the job report.
 - Whisper may skip stretches after long pauses; re-run `tools/transcribe_range.py` on the gap.
 - Render speed on this 4-core box (shared with a background Whisper job) is roughly 10 s of
   video per minute at concurrency 2.

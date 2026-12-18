@@ -25,6 +25,10 @@ import wave
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+import av_sync
+import face_crop
 OUT_ROOT = os.environ.get("SESSION_OUT", os.path.abspath(os.path.join(HERE, "..", "output")))
 DEFAULT_SOURCE = os.environ.get("SESSION_SRC", "/home/user/zoom/raw/session.mp4")
 DEFAULT_WAV = os.environ.get("SESSION_WAV", "/home/user/zoom/raw/session.wav")
@@ -32,6 +36,12 @@ BEAT_TYPES = {"keyword", "icon", "number", "flow", "list", "compare", "quote", "
               "stat", "warning", "burst", "funnel", "chips"}
 LAYOUTS = {"face", "split", "graphic", "screen"}
 FADE = 0.008  # seconds of audio micro-fade at every cut (prevents clicks)
+FALLBACK_WARNING = (
+    "WARNING: separate Zoom files are missing for this session "
+    "(need an active_speaker video and a shared_screen video). "
+    "Falling back to the combined recording. The face is cropped from the small "
+    "webcam tile and upscaled, so it will look soft. Put this warning in the job report."
+)
 
 
 def log(*a):
@@ -272,6 +282,199 @@ def build_timeline(spec, keep):
     return Timeline(segs)
 
 
+# ----------------------------------------------------------------------------- separate Zoom files
+def job_warn(msg):
+    """Print a warning and remember it for the Saturday job report."""
+    log(msg)
+    out = os.environ.get("SESSION_OUT")
+    if not out:
+        return
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, "job_warnings.txt")
+    prev = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+    if msg not in prev:
+        with open(path, "a", encoding="utf-8") as f:
+            f.write(msg + "\n")
+
+
+def _opt_float(spec, spec_key, env_key, manifest_role, manifest):
+    if spec_key in spec and spec[spec_key] is not None:
+        return float(spec[spec_key])
+    env = os.environ.get(env_key)
+    if env not in (None, ""):
+        return float(env)
+    info = (manifest.get("files") or {}).get(manifest_role) or {}
+    if "offsetSec" in info:
+        return float(info["offsetSec"])
+    return 0.0
+
+
+def resolve_sources(spec, src):
+    """Speaker file for the face, shared-screen file for screen layouts.
+
+    The combined file stays the reference clock (word timings, audio). A missing
+    speaker or screen file falls back to the combined-file tile crop and warns.
+    sourceLayout.mode = "combined" keeps the tile path on purpose.
+    """
+    manifest = {}
+    manifest_path = spec.get("sources") or os.environ.get("SESSION_SOURCES")
+    if manifest_path and os.path.exists(manifest_path):
+        with open(manifest_path, encoding="utf-8") as f:
+            manifest = json.load(f)
+    files = manifest.get("files") or {}
+
+    def pick(spec_key, env_key, role):
+        return spec.get(spec_key) or os.environ.get(env_key) or (files.get(role) or {}).get("path")
+
+    face = pick("sourceFace", "SESSION_FACE", "face")
+    screen = pick("sourceScreen", "SESSION_SCREEN", "screen")
+    face_off = _opt_float(spec, "faceOffset", "SESSION_FACE_OFFSET", "face", manifest)
+    screen_off = _opt_float(spec, "screenOffset", "SESSION_SCREEN_OFFSET", "screen", manifest)
+    forced = (spec.get("sourceLayout") or {}).get("mode")
+    plan = {
+        "mode": "combined", "face": face, "screen": screen,
+        "faceOffset": face_off, "screenOffset": screen_off, "manifest": manifest,
+        "haveTimestamps": bool((files.get("face") or {}).get("recordingStart") or (files.get("screen") or {}).get("recordingStart")),
+        "warning": None,
+    }
+    if forced == "combined":
+        log("sourceLayout.mode is combined; face stays on the combined-file tile")
+        return plan
+    missing = []
+    if not face or not os.path.exists(face):
+        missing.append("active_speaker")
+    if not screen or not os.path.exists(screen):
+        missing.append("shared_screen")
+    if missing:
+        if manifest.get("warning"):
+            msg = manifest["warning"]
+        elif missing == ["active_speaker", "shared_screen"]:
+            msg = FALLBACK_WARNING
+        else:
+            msg = (
+                "WARNING: separate Zoom files are incomplete for this session "
+                f"(missing {', '.join(missing)}). "
+                "Falling back to the combined recording. The face is cropped from the small "
+                "webcam tile and upscaled, so it will look soft. Put this warning in the job report."
+            )
+        plan["warning"] = msg
+        job_warn(msg)
+        return plan
+    plan["mode"] = "separate"
+    plan["face"] = face
+    plan["screen"] = screen
+    log(f"separate Zoom files: speaker {face}, screen {screen}, reference clock {src}")
+    log(f"offsets (file_time = reference_time - offset): face {face_off:+.3f}s, screen {screen_off:+.3f}s")
+    return plan
+
+
+def read_pcm(path, start, dur, sr=16000):
+    if dur < 1:
+        return None
+    if start < 0:
+        dur += start
+        start = 0.0
+    if dur < 1:
+        return None
+    r = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", f"{max(0.0, start):.3f}", "-t", f"{dur:.3f}",
+         "-i", path, "-vn", "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+        capture_output=True)
+    if r.returncode != 0 or len(r.stdout) < sr:
+        return None
+    return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+
+
+def refine_offsets(plan, wav_path, keep):
+    """Nudge recording_start offsets with a short audio cross-correlation."""
+    if plan["mode"] != "separate" or not keep or not os.path.exists(wav_path):
+        if plan["mode"] == "separate" and not os.path.exists(wav_path):
+            log("sync: no reference wav, keeping recording_start offsets")
+        return plan
+    a, b = max(keep, key=lambda r: r[1] - r[0])
+    win = min(8.0, max(3.0, (b - a) * 0.5))
+    t0 = min(b - win, a + min(5.0, (b - a) * 0.25))
+    t0 = max(a, t0)
+    search = 3.0 if plan.get("haveTimestamps") else 8.0
+    for role, key, path in (("face", "faceOffset", plan["face"]), ("screen", "screenOffset", plan["screen"])):
+        coarse = float(plan[key])
+        file_t0 = t0 - coarse
+        search_i = search
+        if file_t0 - search_i < 0:
+            search_i = max(0.4, file_t0)
+        start = file_t0 - search_i
+        ref = read_pcm(wav_path, t0, win)
+        other = read_pcm(path, start, win + 2 * search_i)
+        if ref is None or other is None:
+            log(f"sync {role}: no shared audio, keeping recording_start offset {coarse:.3f}s")
+            continue
+        refined, peak = av_sync.refine_offset(ref, other, 16000, coarse, search_i)
+        chosen, ok = av_sync.accept_offset(coarse, refined, peak, max_shift=search_i + 0.05)
+        how = "audio cross-correlation" if ok else "recording_start (weak correlation, timestamp kept)"
+        log(f"sync {role}: recording_start {coarse:+.3f}s, xcorr {refined:+.3f}s peak {peak:.2f} -> {chosen:+.3f}s via {how}")
+        plan[key] = chosen
+    return plan
+
+
+def sample_face_box(path, times, frame_w, frame_h):
+    sw, sh = 160, 90
+    boxes = []
+    for t in times:
+        if t < 0:
+            continue
+        r = subprocess.run(
+            ["ffmpeg", "-hide_banner", "-loglevel", "error", "-ss", f"{t:.3f}", "-i", path,
+             "-frames:v", "1", "-vf", f"scale={sw}:{sh}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+            capture_output=True)
+        if len(r.stdout) != sw * sh * 3:
+            continue
+        rgb = np.frombuffer(r.stdout, dtype=np.uint8).reshape(sh, sw, 3)
+        boxes.append(face_crop.detect_face_box(rgb))
+    return face_crop.median_face_box(boxes, (sw, sh), (frame_w, frame_h))
+
+
+def screen_geometry(info, spec):
+    """Screen pixels. A separate shared_screen file is already the screen, so the
+    old tile rect [0, 0, 1470, 956] is the whole file and is not cropped again."""
+    w, h = int(info["w"]), int(info["h"])
+    lay = spec.get("sourceLayout") or {}
+    rect = lay.get("screen")
+    if rect and len(rect) == 4:
+        sx, sy, sw, sh = [int(v) for v in rect]
+        if abs(sw - w) <= 4 and abs(sh - h) <= 4 and sx <= 4 and sy <= 4:
+            rect = None
+        elif sx >= 0 and sy >= 0 and sx + sw <= w + 2 and sy + sh <= h + 2 and sw > 64 and sh > 64 and (sw < w - 8 or sh < h - 8):
+            ew, eh = sw - (sw % 2), sh - (sh % 2)
+            return ew, eh, f"crop={ew}:{eh}:{sx}:{sy},setsar=1"
+        else:
+            log("screen file size does not match sourceLayout.screen; using the full shared-screen file")
+            rect = None
+    ew, eh = w - (w % 2), h - (h % 2)
+    if ew != w or eh != h:
+        return ew, eh, f"crop={ew}:{eh}:0:0,setsar=1"
+    return ew, eh, "setsar=1"
+
+
+def clamp_content(content, sw, sh):
+    if not content or len(content) != 4:
+        return None
+    x, y, w, h = content
+    if x >= sw or y >= sh or w <= 1 or h <= 1:
+        log("content rect is outside the screen file; ignoring it")
+        return None
+    return [int(x), int(y), int(min(w, sw - x)), int(min(h, sh - y))]
+
+
+def video_window(a, b, offset):
+    """Map a reference range onto a file. pad is silence/clone at the start when the file begins later."""
+    fa, fb = a - offset, b - offset
+    pad = max(0.0, -fa)
+    fa = max(0.0, fa)
+    if fb < fa + 0.04:
+        fb = fa + 0.04
+    return fa, fb, pad
+
+
 # ----------------------------------------------------------------------------- media prep
 def cut_media_segmented(spec, tl, src, work):
     """Memory-safe variant for edits with many ranges (long videos): one small ffmpeg pass per kept
@@ -410,6 +613,76 @@ def face_still(spec, src, t, out, w_out):
     run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{t:.3f}", "-i", src, "-frames:v", "1", "-vf",
          f"crop={fw}:{fh}:{fx}:{fy},crop={fcw}:{fch}:{fcx}:{fcy},scale={w_out}:{h_out}:flags=lanczos,"
          f"unsharp=7:7:0.9,eq=contrast=1.05:saturation=1.1", out])
+
+
+def face_still_native(src, t, crop, out):
+    """One frame of the speaker file at native crop size. No tile upscale."""
+    x, y, w, h = crop
+    run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{max(0.0, t):.3f}", "-i", src,
+         "-frames:v", "1", "-vf", f"crop={w}:{h}:{x}:{y}", out])
+
+
+def cut_media_separate(spec, tl, ref, plan, work, geom):
+    """Face from the speaker file, screen from the shared-screen file, audio from the reference.
+
+    Ranges are on the reference clock. file_time = reference_time - offset.
+    The face crop is native pixels (no lanczos upscale, no unsharp).
+    """
+    x, y, w, h = geom["crop"]
+    sw, sh = geom["screenSize"]
+    screen_vf = geom["screenVf"]
+    face_off = float(plan["faceOffset"])
+    screen_off = float(plan["screenOffset"])
+    seg_dir = os.path.join(work, "segs")
+    os.makedirs(seg_dir, exist_ok=True)
+    enc = ["-c:v", "libx264", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-g", "15", "-bf", "0"]
+    lists = {"face": [], "screen": [], "audio": []}
+    t0 = time.time()
+    warned_pad = False
+    for k, sg in enumerate(tl.segs):
+        fa, fb, fpad = video_window(sg["a"], sg["b"], face_off)
+        sa, sb, spad = video_window(sg["a"], sg["b"], screen_off)
+        if (fpad > 0.02 or spad > 0.02) and not warned_pad:
+            log(f"sync pad: face {fpad:.3f}s, screen {spad:.3f}s at the start of a range (file begins later)")
+            warned_pad = True
+        f0 = max(0.0, fa - 1.0)
+        fia, fib = fa - f0, fb - f0
+        s0 = max(0.0, sa - 1.0)
+        sia, sib = sa - s0, sb - s0
+        r0 = max(0.0, sg["a"] - 1.0)
+        ria, rib = sg["a"] - r0, sg["b"] - r0
+        L = rib - ria
+        fpad_f = f",tpad=start_duration={fpad:.4f}:start_mode=clone" if fpad > 0.001 else ""
+        spad_f = f",tpad=start_duration={spad:.4f}:start_mode=clone" if spad > 0.001 else ""
+        fc = (
+            f"[0:v]fps=30,trim=start={fia - 0.002:.4f}:end={fib - 0.002:.4f},setpts=PTS-STARTPTS{fpad_f},"
+            f"crop={w}:{h}:{x}:{y},setsar=1[face];"
+            f"[1:v]fps=30,trim=start={sia - 0.002:.4f}:end={sib - 0.002:.4f},setpts=PTS-STARTPTS{spad_f},"
+            f"{screen_vf}[screen];"
+            f"[2:a]atrim=start={ria:.4f}:end={rib:.4f},asetpts=PTS-STARTPTS,aresample=48000,"
+            f"afade=t=in:st=0:d={FADE},afade=t=out:st={max(0, L - FADE):.4f}:d={FADE}[ac]"
+        )
+        names = {n: os.path.join(seg_dir, f"{n}_{k:03d}.{'wav' if n == 'audio' else 'mp4'}") for n in lists}
+        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-threads", "2",
+             "-ss", f"{f0:.4f}", "-t", f"{fib + 0.35:.4f}", "-i", plan["face"],
+             "-ss", f"{s0:.4f}", "-t", f"{sib + 0.35:.4f}", "-i", plan["screen"],
+             "-ss", f"{r0:.4f}", "-t", f"{rib + 0.35:.4f}", "-i", ref,
+             "-filter_complex", fc,
+             "-map", "[face]", *enc, "-crf", "16", "-an", names["face"],
+             "-map", "[screen]", *enc, "-crf", "18", "-an", names["screen"],
+             "-map", "[ac]", "-c:a", "pcm_s16le", "-ar", "48000", "-ac", "1", names["audio"]])
+        for n in lists:
+            lists[n].append(names[n])
+    for n, out in (("face", "face.mp4"), ("screen", "screen.mp4"), ("audio", "audio_raw.wav")):
+        lf = os.path.join(seg_dir, f"{n}.txt")
+        with open(lf, "w") as f:
+            f.writelines(f"file '{p}'\n" for p in lists[n])
+        run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", lf,
+             "-c", "copy", os.path.join(work, out)])
+    shutil.rmtree(seg_dir, ignore_errors=True)
+    log(f"cut {len(tl.segs)} ranges from separate speaker/screen files in {time.time() - t0:.1f}s")
+    loudnorm(spec, work)
+    return w, h, sw, sh
 
 
 # ----------------------------------------------------------------------------- props
@@ -619,6 +892,11 @@ def main():
         for fn in os.listdir(os.path.join(HERE, "public", sub)):
             link_or_copy(os.path.join(HERE, "public", sub, fn), os.path.join(pub, sub, fn))
 
+    plan = resolve_sources(spec, src)
+    if plan.get("warning"):
+        with open(os.path.join(build, "job_warning.txt"), "w", encoding="utf-8") as f:
+            f.write(plan["warning"] + "\n")
+
     meta_path = os.path.join(build, "media.json")
     if a.check:
         media = {"face": "media/face.mp4", "screen": "media/screen.mp4", "audio": "media/audio.wav",
@@ -627,6 +905,44 @@ def main():
         if not os.path.exists(meta_path):
             die("no previous prep found; run without --skip-prep first")
         media = json.load(open(meta_path))
+    elif plan["mode"] == "separate":
+        face_info = probe(plan["face"])
+        screen_info = probe(plan["screen"])
+        for label, inf, off in (("speaker", face_info, plan["faceOffset"]), ("screen", screen_info, plan["screenOffset"])):
+            for a_, b_ in keep:
+                if b_ - off > inf["duration"] + 2:
+                    die(f"{label} file ends before keep range {a_:.1f}-{b_:.1f} "
+                        f"(file {inf['duration']:.1f}s, offset {off:.3f}s)")
+        plan = refine_offsets(plan, wav.path if wav.ok else "", keep)
+        a0, b0 = keep[0]
+        times = [a0 + (b0 - a0) * p - plan["faceOffset"] for p in (0.15, 0.5, 0.85)]
+        box = sample_face_box(plan["face"], times, face_info["w"], face_info["h"])
+        if box is None:
+            log(f"face detect: no stable face in {face_info['w']}x{face_info['h']}; full-height center crop")
+        else:
+            log(f"face detect: {tuple(round(v) for v in box)} inside {face_info['w']}x{face_info['h']}")
+        geom = face_crop.smart_face_crop(face_info["w"], face_info["h"], box, kind=spec["type"])
+        sw, sh, svf = screen_geometry(screen_info, spec)
+        geom["screenSize"] = (sw, sh)
+        geom["screenVf"] = svf
+        cw, ch = geom["crop"][2], geom["crop"][3]
+        panel_w, panel_h = (1080, 1130) if spec["type"] == "reel" else (1920, 1080)
+        shown = max(panel_w / cw, panel_h / ch)
+        log(f"face native {face_info['w']}x{face_info['h']}, crop {cw}x{ch} (native, no tile upscale), "
+            f"about {shown:.2f}x in the main face layout")
+        log(f"screen file {screen_info['w']}x{screen_info['h']} used as {sw}x{sh}")
+        fw, fh, sw, sh = cut_media_separate(spec, tl, src, plan, media_dir, geom)
+        media = {"face": "media/face.mp4", "screen": "media/screen.mp4", "audio": "media/audio.wav",
+                 "faceW": fw, "faceH": fh, "screenW": sw, "screenH": sh, "srcScreenW": sw, "srcScreenH": sh,
+                 "faceSafe": geom["safe"], "faceZoomCap": geom["zoomCap"], "faceCenterAuto": geom["center"]}
+        last_t = keep[-1][1] - 0.3
+        face_still_native(plan["face"], last_t - plan["faceOffset"], geom["crop"], os.path.join(media_dir, "face_still.png"))
+        media["faceStill"] = "media/face_still.png"
+        th = spec.get("thumbnail", {})
+        if "t" in th:
+            face_still_native(plan["face"], ts(th["t"]) - plan["faceOffset"], geom["crop"], os.path.join(media_dir, "thumb_face.png"))
+            media["thumbFace"] = "media/thumb_face.png"
+        json.dump(media, open(meta_path, "w"), indent=1)
     else:
         fw, fh, sw, sh = cut_media(spec, tl, src, media_dir, info)
         media = {"face": "media/face.mp4", "screen": "media/screen.mp4", "audio": "media/audio.wav",
@@ -641,9 +957,18 @@ def main():
             media["thumbFace"] = "media/thumb_face.png"
         json.dump(media, open(meta_path, "w"), indent=1)
     content = spec.get("sourceLayout", {}).get("content")
+    if content and media.get("faceSafe"):
+        content = clamp_content(content, media["screenW"], media["screenH"])
     if content:
         media["contentRect"] = content
     props = build_props(spec, tl, media)
+    if media.get("faceSafe"):
+        cap = media.pop("faceZoomCap", None)
+        center = media.pop("faceCenterAuto", None)
+        if cap:
+            props["style"]["faceZoomCap"] = cap
+        if center and "faceCenter" not in (spec.get("style") or {}):
+            props["style"]["faceCenter"] = center
     props_path = os.path.join(build, "props.json")
     json.dump(props, open(props_path, "w"), indent=1, ensure_ascii=False)
     log(f"props -> {props_path} (total {props['duration']:.2f}s)")
@@ -655,6 +980,13 @@ def main():
     os.makedirs(os.path.join(a.out_root, kind_dir), exist_ok=True)
     os.makedirs(os.path.join(a.out_root, "thumbnails"), exist_ok=True)
     cmd = ["node", os.path.join(HERE, "render.mjs"), "--props", props_path, "--public", pub, "--concurrency", a.concurrency]
+    if spec["type"] == "reel":
+        # 1080x1920, CRF 15, AAC 256k. High enough that YouTube and Instagram
+        # re-encode still have detail (YouTube's 1080p upload guide is 8 Mbps;
+        # Instagram caps uploads at 25 Mbps).
+        cmd += ["--crf", "15", "--jpeg-quality", "100", "--audio-bitrate", "256k"]
+    else:
+        cmd += ["--crf", "16", "--jpeg-quality", "100", "--audio-bitrate", "192k"]
     if not a.stills_only:
         out = os.path.join(a.out_root, kind_dir, f"{sid}{'_partial' if a.frames else ''}.mp4")
         cmd += ["--out", out]

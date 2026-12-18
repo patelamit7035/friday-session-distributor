@@ -114,7 +114,9 @@ export type Media = {
   faceStill?: string; // hi-res face frame used for CTA/end screen/cover/thumbnail
   thumbFace?: string;
   faceW: number;
-  faceH: number; // pixel dims of face.mp4 (full webcam tile upscaled)
+  faceH: number; // pixel dims of face.mp4 (native speaker crop, or the upscaled tile on fallback)
+  /** forehead-to-chin box inside face.mp4, normalized [x, y, w, h] */
+  faceSafe?: Rect;
   screenW: number;
   screenH: number; // pixel dims of screen.mp4
   srcScreenW: number;
@@ -134,10 +136,12 @@ export type Style = {
   captionY?: number; // centre y of caption block (px)
   sfxVolume: number;
   musicVolume?: number;
-  /** face centre in the webcam tile, normalised 0..1 */
+  /** face centre in the face image, normalised 0..1 */
   faceCenter: [number, number];
   /** tile crop scale for the full-frame face layout: 1 = tile height fills frame height */
   faceFrameZoom: number;
+  /** max face punch-in. Set from the forehead-to-chin box when the speaker file is used. */
+  faceZoomCap?: number;
   brandName: string;
   brandHandle?: string;
 };
