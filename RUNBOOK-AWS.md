@@ -1,13 +1,20 @@
-# Automated Webinar System: live class to the members course
+# Automated Webinar System: members course, YouTube, and Instagram
 
 This is the job a scheduled cloud session runs every **Tuesday and Saturday at about 02:00 IST**.
 It publishes the Automated Webinar System class that ended the previous evening (Monday or
 Friday, 7:30 PM IST, about 3 to 3.5 hours). The session runs alone. Amit has given a standing
-approval to upload and publish the lessons this runbook produces, into this one course, under
-the rules below. Do every step. When a step is blocked, finish the rest and report the blocker.
+approval to upload and publish the members lessons, and to schedule the public YouTube long
+videos, YouTube Shorts, and Instagram Reels, that this runbook produces, under the rules below.
+Do every step. When a step is blocked, finish the rest and report the blocker.
 
-This job does not make Reels, Shorts, or YouTube videos, and it does not post to Instagram or
-YouTube. It does not upload anything to the Weekly Mastermind Session course. The Saturday
+**Public videos are required for every AWS session (Amit, 19 Dec 2026).** EVERY Automated
+Webinar System (AWS) session must also produce public YouTube long videos (scheduled 8:00 PM
+IST), YouTube Shorts (scheduled 10:00 AM IST), and Instagram Reels (scheduled 10:00 AM IST).
+That includes W1S1 on 14 Dec 2026, W1S2 on 18 Dec 2026, and all future AWS sessions. Members
+lessons alone are not a finished run. If W1S1 or W1S2 still has no public videos in
+`pub/ledger.json`, produce and schedule those public videos as well.
+
+This job does not upload anything to the Weekly Mastermind Session course. The Saturday
 Mastermind job is [RUNBOOK.md](RUNBOOK.md). That job skips this webinar.
 
 Work dir: `/home/user/zoom/aws/<DATE>/` where DATE is the session date (YYYY-MM-DD).
@@ -18,8 +25,11 @@ Read it at the start. Do not hard-code a date that is not in that file.
 
 ## Hard rules (never break)
 
-1. **Free tools only.** No ElevenLabs or any paid generation API. Local faster-whisper and ffmpeg
-   only. This job does not use the Remotion studio.
+1. **Free tools for edit and transcript.** No ElevenLabs or any paid voice or video API. Local
+   faster-whisper and ffmpeg for members lessons. Public YouTube long videos, YouTube Shorts,
+   and Instagram Reels use Pro Studio zero-blur HQ editing (see the public section below).
+   Custom thumbnails and covers are generated in ChatGPT from Amit's photos. That ChatGPT
+   image step is required. Do not skip it to stay on local tools only.
 2. **Right recording.** Match webinar id `91261012278` (display `912 6101 2278`; ignore spaces
    and hyphens) or Zoom topic `Automated Webinar System - 4 Week Live Challenge` (the topic
    contains `Automated Webinar System`). Do not pick "the longest Friday" or "the longest file".
@@ -41,6 +51,21 @@ Read it at the start. Do not hard-code a date that is not in that file.
 6. **Vault limit.** Every uploaded mp4 is under 95 MB (the vault rejects files over 100 MB).
 7. **Secrets stay out.** Do not commit playUrl values, upload URLs, tokens, or signed links.
    Do not print them in the report.
+8. **Public content for every AWS session (Amit, 19 Dec 2026).** Produce and schedule public
+   YouTube long videos at 8:00 PM IST, YouTube Shorts at 10:00 AM IST, and Instagram Reels at
+   10:00 AM IST. Follow every quality and publishing rule in the public section below.
+   Public videos contain only Amit's own voice and face. Never a participant's face, voice,
+   name, business, numbers, or a chat panel with names.
+9. **Separate Zoom files for public edits.** Use `speaker.mp4` for the face and `screen.mp4`
+   for the screen. Never upscale the combined file. No circular face bubble.
+10. **YouTube goes through YouTube Studio.** Upload and schedule YouTube long videos and
+    YouTube Shorts directly in YouTube Studio in the signed-in box browser. Never publish
+    YouTube through vidIQ. vidIQ publish triggers `youtube_mfa` verification prompts. Use
+    vidIQ for SEO research and channel reads only. Instagram Reels continue to be scheduled
+    via vidIQ or Instagram directly.
+11. **Privacy audit is mandatory.** Zero phone numbers, emails, private keys, or participant
+    PII on any public video, title, description, tag, thumbnail, cover, or caption. Any
+    privacy breach is an automatic fail.
 
 ## 0. Setup
 
@@ -48,7 +73,9 @@ Read it at the start. Do not hard-code a date that is not in that file.
 pip install faster-whisper numpy      # if missing
 ```
 ffmpeg is already required. Network hosts: ssrweb.zoom.us (recording download), huggingface.co
-and its CDN hosts (Whisper model), myappzbackend.com (FunnelOS vault upload). If one is refused,
+and its CDN hosts (Whisper model), myappzbackend.com (FunnelOS vault upload), studio.youtube.com
+and youtube.com (YouTube Studio upload and schedule), mcp.vidiq.com (vidIQ SEO research, channel
+reads, and Instagram Reels), chatgpt.com (custom thumbnails and covers). If one is refused,
 request it through the environment tools and keep going on steps that do not need it.
 
 `git pull` so `sessions-aws/<DATE>/ledger.json` from a previous attempt is on disk before you
@@ -106,15 +133,35 @@ upload a partial or wrong file.
 5. If it is not ready and the clock is before 06:00 IST, sleep 30 minutes (`sleep 1800`) and
    go back to step 1. If it is still not ready at 06:00 IST, write the report with problem
    `recording not ready by 06:00 IST` and stop. Do not upload anything.
-6. Download: `curl -L -o /home/user/zoom/aws/raw/<DATE>.mp4 "<playUrl>"`.
+6. Download the combined file for the members lesson, and the two separate Zoom files for
+   public edits. The face must come from Zoom's **active speaker** file (`speaker.mp4`). The
+   shared screen must come from Zoom's **shared screen** file (`screen.mp4`). Do not download
+   only the one combined mp4 for public videos. Never upscale the combined file for a public
+   face crop.
+   Combined members file: `curl -L -o /home/user/zoom/aws/raw/<DATE>.mp4 "<playUrl>"`.
    Several parts of one meeting:
    ```bash
    ffmpeg -f concat -safe 0 -i list.txt -c copy /home/user/zoom/aws/raw/<DATE>.mp4
    ```
+   Separate files, from `recordings_list` `recording_files` (`download_url`, not `play_url`):
+   ```bash
+   curl -L --fail -o /home/user/zoom/aws/raw/<DATE>-speaker.mp4 "<active_speaker download_url>"
+   curl -L --fail -o /home/user/zoom/aws/raw/<DATE>-screen.mp4 "<shared_screen download_url>"
+   ```
+   Copy those two files to the public edit names as well:
+   ```bash
+   mkdir -p /home/user/zoom/aws/<DATE>
+   cp /home/user/zoom/aws/raw/<DATE>-speaker.mp4 /home/user/zoom/aws/<DATE>/speaker.mp4
+   cp /home/user/zoom/aws/raw/<DATE>-screen.mp4 /home/user/zoom/aws/<DATE>/screen.mp4
+   ```
+   If either separate file is missing, stop public renders and report `speaker or screen file missing`.
+   Do not upscale the combined file as a substitute.
 7. Audio: `ffmpeg -i /home/user/zoom/aws/raw/<DATE>.mp4 -ac 1 -ar 16000 /home/user/zoom/aws/raw/<DATE>.wav`.
 
 ```bash
 export SESSION_SRC=/home/user/zoom/aws/raw/<DATE>.mp4
+export SESSION_FACE=/home/user/zoom/aws/raw/<DATE>-speaker.mp4
+export SESSION_SCREEN=/home/user/zoom/aws/raw/<DATE>-screen.mp4
 export SESSION_WAV=/home/user/zoom/aws/raw/<DATE>.wav
 export SESSION_OUT=/home/user/zoom/aws/<DATE>/edit
 ```
@@ -365,7 +412,87 @@ Upload flow, same as the Mastermind job. One file at a time:
 Do not call `community_add_lesson` for the Weekly Mastermind Session course
 (`91ccf984-1c63-5611-bdbb-f49a2e956143`).
 
-## 8. Ledger
+## 8. Public YouTube long videos, YouTube Shorts, and Instagram Reels
+
+Do this for EVERY AWS session, including W1S1 on 14 Dec 2026, W1S2 on 18 Dec 2026, and all
+future AWS sessions. Members lessons do not replace this section. A run that published the
+course lessons and skipped public videos is not complete.
+
+Accounts: YouTube "Digital Amit" `UCzWIvT8Vzrs0uUVVL5Clbtw`, Instagram digital.amit1
+`28789774603967005`.
+
+Schedule times, Asia/Kolkata:
+- YouTube long videos: 8:00 PM IST
+- YouTube Shorts: 10:00 AM IST
+- Instagram Reels: 10:00 AM IST (same clock as the matching Short)
+
+Check `pub/ledger.json` before you schedule anything. Never schedule the same video twice.
+If W1S1 (2026-12-14) or W1S2 (2026-12-18) has no public items in that ledger, produce and
+schedule those public videos from the saved recording or from a fresh download of that date.
+
+### Quality and publishing rules (Amit, 19 Dec 2026)
+
+1. **Master brief.** Follow `SESSION-EDITING-MASTER-BRIEF.md` v1.0 for every public cut.
+2. **Separate Zoom files.** Use both separate Zoom files: `speaker.mp4` for the face and
+   `screen.mp4` for the screen. Never upscale the combined file. No circular face bubble.
+3. **Pro Studio zero-blur HQ editing.** Level 3 cuts for long videos. Centered zero-blur
+   1080x1920 vertical layout for Shorts and Reels. The face must stay sharp. Do not crop the
+   combined-file tile and scale it up.
+4. **Loudness.** Master every public file to `-14.0 LUFS` (+/- 1 LUFS). True peak at or below
+   `-1.0 dBTP`. Measure with ffmpeg `loudnorm` or `ebur128` and fix any file that misses.
+5. **Mandatory custom art.** Every YouTube long video needs a custom thumbnail (16:9). Every
+   YouTube Short and every Instagram Reel needs a cover (9:16). Generate them in ChatGPT from
+   Amit's photos in `/workspace/shared-assets/amit-photos`. Never use blurry video frames.
+   Never use Claude-made images.
+6. **vidIQ SEO research first.** Before you write titles, descriptions, or tags, run vidIQ
+   SEO research. Write trend-aligned and problem-aligned English titles, descriptions, and
+   tags. Zero em dash or en dash characters in any of that copy.
+7. **Strict privacy audit.** Zero phone numbers, emails, private keys, or participant PII in
+   the video, audio, on-screen text, title, description, tags, caption, thumbnail, or cover.
+   Public videos contain only Amit's own voice and face. Any privacy breach is an automatic
+   fail. Do not upload or schedule a failed item.
+8. **YouTube Studio, not vidIQ publish.** Upload and schedule YouTube long videos and YouTube
+   Shorts directly through YouTube Studio in the signed-in box browser. Never through vidIQ
+   publish, which triggers `youtube_mfa` verification prompts. Use vidIQ for SEO research and
+   channel reads only. Instagram Reels continue to be scheduled via vidIQ or Instagram directly.
+
+### Steps
+
+1. Plan the public cuts from the edited-session transcript. Public videos are for people who
+   are not yet customers. Skip waiting-room talk, member faces, member voices, and members-only
+   references. Each Short or Reel is one idea with a hook in the first 1 to 3 seconds. Each
+   long video is one clear topic.
+2. Render with Pro Studio. Point the face at `speaker.mp4` and the screen at `screen.mp4`.
+   Long videos: Level 3 cuts, 16:9. Shorts and Reels: centered zero-blur 1080x1920. No circular
+   face bubble. QA frames: full face in frame, readable screen text, no participant PII.
+3. Master loudness to `-14.0 LUFS` (+/- 1 LUFS) and true peak at or below `-1.0 dBTP`.
+4. Run vidIQ SEO research. Write the English title, description, and tags. Scan every string
+   and confirm there is no em dash and no en dash.
+5. Generate the 16:9 thumbnail and the 9:16 covers in ChatGPT from
+   `/workspace/shared-assets/amit-photos`. Check each image at small size. A missing or blurry
+   thumbnail or cover means the item is not finished.
+6. Run the privacy audit on the rendered file, the copy, and the art. Any phone number, email,
+   private key, or participant PII is an automatic fail. Recut or rewrite, then audit again.
+7. Pick free slots. Long videos at 8:00 PM IST. Shorts and matching Reels at 10:00 AM IST.
+   Do not use the 18:00 IST Short slot or the 13:00 IST long slot for AWS public videos.
+   You may run `python3 pub/schedule.py --type long --count <longs>` and
+   `python3 pub/schedule.py --type short --count <shorts>` to find free days, then keep only
+   the 8:00 PM IST long slots and the 10:00 AM IST Short slots.
+8. Upload and schedule each YouTube long video and each YouTube Short in YouTube Studio in
+   the signed-in box browser. Attach the custom thumbnail or Short cover. Set the title,
+   description, and tags from step 4. Schedule long videos at 8:00 PM IST and Shorts at
+   10:00 AM IST. Confirm the item shows as scheduled in YouTube Studio. Do not call
+   `vidiq_social_post_draft_create` or `vidiq_social_post_publish` for YouTube.
+9. Schedule the matching Instagram Reel at 10:00 AM IST via vidIQ or Instagram directly. Set
+   the 9:16 cover as the Reel cover. Do not schedule a Reel without that cover.
+10. Record every public item in `pub/ledger.json` with
+    `python3 pub/schedule.py record items.json`, including the cover object. Then run
+    `python3 pub/schedule.py check items.json`. A missing cover means the run is not complete.
+
+If YouTube Studio is not signed in, stop the YouTube uploads, finish Instagram if you can,
+and put `YouTube Studio not signed in` at the top of the report.
+
+## 9. Ledger
 
 Write `sessions-aws/<DATE>/ledger.json` as you go, and push it. Shape:
 
@@ -405,15 +532,34 @@ Write `sessions-aws/<DATE>/ledger.json` as you go, and push it. Shape:
       "pages": 2
     }
   ],
+  "public": [
+    {
+      "id": "aws-2026-12-14/long01",
+      "type": "long",
+      "publishAt": "2026-12-20T20:00:00+05:30",
+      "youtube": {"videoId": "", "studio": "scheduled"},
+      "cover": {"file": "", "youtubeImageId": "", "status": "attached"}
+    },
+    {
+      "id": "aws-2026-12-14/short01",
+      "type": "short",
+      "publishAt": "2026-12-20T10:00:00+05:30",
+      "youtube": {"videoId": "", "studio": "scheduled"},
+      "instagram": {"postId": ""},
+      "cover": {"file": "", "youtubeImageId": "", "instagramCoverId": "", "status": "attached"}
+    }
+  ],
   "problems": []
 }
 ```
 
-`status` is `published` when every lesson has a lesson id, `partial` when some do, `blocked`
-when none could be uploaded. `problems` is a list of short strings. An empty list means a clean
-run. A bonus with `link needed` is also a problem line: `Bonus needs a link: <name>`.
+`status` is `published` when every lesson has a lesson id and every required public YouTube
+long video, YouTube Short, and Instagram Reel is scheduled, `partial` when some of those are
+done, `blocked` when none could be uploaded or scheduled. `problems` is a list of short
+strings. An empty list means a clean run. A bonus with `link needed` is also a problem line:
+`Bonus needs a link: <name>`. A missing public video, thumbnail, or cover is a problem line.
 
-## 9. Report and push
+## 10. Report and push
 
 Write `sessions-aws/<DATE>/report.md`:
 
@@ -426,6 +572,11 @@ Write `sessions-aws/<DATE>/report.md`:
 ## Lessons
 - Week <w> Session <s> | Full Session | lesson <id> | vault <id>
 - Week <w> Session <s>: Notes and Action Steps | lesson <id> | vault <id>
+
+## Public videos
+- YouTube long | <title> | 8:00 PM IST | <date> | <studio link or video id> | thumbnail attached
+- YouTube Short | <title> | 10:00 AM IST | <date> | <studio link or video id> | cover attached
+- Instagram Reel | <title> | 10:00 AM IST | <date> | <link or post id> | cover attached
 
 ## Topics
 - 00:00 <chapter title>
@@ -447,7 +598,9 @@ Commit and push, same finish as the Mastermind job. Add only:
 - `sessions-aws/<DATE>/ledger.json`
 - `sessions-aws/<DATE>/report.md`
 - `sessions-aws/program.json` if you extended the map
+- `pub/ledger.json` after public items are recorded
 
-Never add mp4, wav, pdf, or the transcript. Do not claim a lesson is published unless you have the
-lesson id from `community_add_lesson`. If any cover of a public post comes up, ignore it: this
-job has no public posts.
+Never add mp4, wav, pdf, thumbnails, covers, or the transcript. Do not claim a lesson is
+published unless you have the lesson id from `community_add_lesson`. Do not claim a public
+video is scheduled unless you verified it in YouTube Studio, vidIQ, or Instagram. A missing
+thumbnail or cover means the run is not complete.
