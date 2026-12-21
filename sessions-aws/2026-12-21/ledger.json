@@ -7,21 +7,37 @@
   "module_id": "2528ce91-40ac-4246-b84a-9ef63b0c022a",
   "course_id": "2db14178-7a3c-4523-81bb-753d004bf216",
   "webinar_id": "91261012278",
-  "status": "blocked",
+  "status": "partial",
   "headline": "Which Meta ad to run first to fill your automated webinar",
   "summary": "Amit showed which ad to run for a webinar, what each lead really costs, and why the profit comes from the follow up after the webinar. Before the next class, set up one lead ad that sends people to your landing page and thank you page, and turn on the messages that follow.",
   "bonuses": [
-    {"name": "Claude Ads Dashboard Prompt", "link": "", "status": "link needed"},
-    {"name": "Meta Ads Part 1 Video", "link": "", "status": "link needed"},
-    {"name": "claude-token-efficient GitHub repo", "link": "https://github.com/drona23/claude-token-efficient", "status": "linked"},
-    {"name": "RTK token saver GitHub repo", "link": "https://github.com/rtk-ai/rtk", "status": "linked"}
+    {
+      "name": "Claude Ads Dashboard Prompt",
+      "link": "",
+      "status": "link needed"
+    },
+    {
+      "name": "Meta Ads Part 1 Video",
+      "link": "",
+      "status": "link needed"
+    },
+    {
+      "name": "claude-token-efficient GitHub repo",
+      "link": "https://github.com/drona23/claude-token-efficient",
+      "status": "linked"
+    },
+    {
+      "name": "RTK token saver GitHub repo",
+      "link": "https://github.com/rtk-ai/rtk",
+      "status": "linked"
+    }
   ],
   "lessons": [
     {
       "role": "full",
       "title": "Week 2 Session 1 | Full Session",
       "vault_file_id": "ed46ade8-25fd-4527-8add-9bfc5355108f",
-      "lesson_id": "",
+      "lesson_id": "986d6e98-0d37-47e3-8221-fdf1469e8bf5",
       "file": "full.mp4",
       "mb": 92.4,
       "duration_sec": 4021
