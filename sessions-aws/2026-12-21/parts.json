@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-21",
+  "label": "21 DEC 2026",
+  "week": 2,
+  "session": 1,
+  "card": "AUTOMATED WEBINAR SYSTEM | WEEK {week} | SESSION {session}",
+  "parts": [
+    {"id": "01", "title": "Where Ads Fit in Your Webinar System", "sub": "Before, during and after the webinar, on one page", "start": "00:08:45", "end": "00:15:03", "drop": [["00:09:33", "00:09:42"]]},
+    {"id": "02", "title": "Two Ads You Can Run: Lead or Purchase", "sub": "Know the two campaign types before you spend", "start": "00:15:03", "end": "00:17:01", "drop": []},
+    {"id": "03", "title": "Why Instant Forms Bring Junk Leads", "sub": "No effort from the lead means they forget you", "start": "00:17:01", "end": "00:20:12", "drop": []},
+    {"id": "04", "title": "The Messages That Get Leads to Show Up", "sub": "A simple WhatsApp and email flow for instant form leads", "start": "00:20:12", "end": "00:24:49", "drop": []},
+    {"id": "05", "title": "Get Better Leads With a Landing Page", "sub": "The lead costs more, but more of them show up", "start": "00:24:49", "end": "00:27:12", "drop": []},
+    {"id": "06", "title": "Turn a 9 Rupee Payment Into a Real Buyer", "sub": "Subscriber, qualified buyer, then the main offer", "start": "00:27:12", "end": "00:31:48", "drop": []},
+    {"id": "07", "title": "What a Paid Registration Costs You", "sub": "9, 47 and 99 rupee webinars, side by side", "start": "00:31:48", "end": "00:34:56", "drop": []},
+    {"id": "08", "title": "Start With Lead Ads, Then Move to Purchase", "sub": "Make your early mistakes where the cost is low", "start": "00:34:56", "end": "00:38:51", "drop": []},
+    {"id": "09", "title": "Make Your Profit After the Webinar", "sub": "Follow up with the people who did not buy", "start": "00:39:18", "end": "00:45:00", "drop": []},
+    {"id": "10", "title": "Go Live First, Then Automate", "sub": "Use the time you save to build your back end", "start": "00:45:00", "end": "00:46:31", "drop": []},
+    {"id": "11", "title": "See Your Real Ad Cost in One Dashboard", "sub": "Claude tracks leads, bumps, OTO and failed payments", "start": "00:47:29", "end": "00:53:48", "drop": []},
+    {"id": "12", "title": "Make Your Claude Limit Last Longer", "sub": "Pick the right model and save tokens", "start": "00:54:08", "end": "00:58:31", "drop": []},
+    {"id": "13", "title": "Plan a Webinar for a Loan Business", "sub": "A real student case, from the problem to the funnel", "start": "00:59:12", "end": "01:12:20", "drop": []},
+    {"id": "14", "title": "What Comes Next: Your Webinar PPT", "sub": "The slides, the flow, and the pen tablet Amit uses", "start": "01:13:14", "end": "01:19:48", "drop": []}
+  ]
+}
