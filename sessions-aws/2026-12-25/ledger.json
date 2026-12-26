@@ -1,0 +1,21 @@
+{
+  "program": "Automated Webinar System",
+  "date": "2026-12-25",
+  "week": 2,
+  "session": 2,
+  "index": 4,
+  "module_id": "2c28874e-4d73-4421-9183-617af970818b",
+  "course_id": "2db14178-7a3c-4523-81bb-753d004bf216",
+  "webinar_id": "91261012278",
+  "status": "blocked",
+  "headline": "",
+  "summary": "",
+  "bonuses": [],
+  "lessons": [],
+  "problems": [
+    "recording not ready by 06:00 IST",
+    "Zoom listed no cloud recording of any meeting for 25 Dec, checked about every 30 minutes from 02:05 to 06:00 IST on 26 Dec",
+    "Zoom meeting search also returned no 25 Dec session for this webinar id, so it is not confirmed that the class ran or was recorded to the cloud",
+    "The next scheduled run takes Monday 28 Dec, so this session needs a run with the date 2026-12-25 named if a recording appears"
+  ]
+}
