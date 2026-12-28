@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-28",
+  "label": "28 DEC 2026",
+  "week": 3,
+  "session": 1,
+  "card": "AUTOMATED WEBINAR SYSTEM | WEEK {week} | SESSION {session}",
+  "parts": [
+    {"id": "01", "title": "Break the Belief That Blocks the Sale", "sub": "Why people leave before they ever hear your offer", "start": "00:04:56.10", "end": "00:11:44.90", "drop": []},
+    {"id": "02", "title": "Part 1: Make One Big Promise", "sub": "The first slides every webinar needs", "start": "00:11:44.90", "end": "00:18:19.00", "drop": []},
+    {"id": "03", "title": "Part 2: Teach the Problem With Numbers", "sub": "Show the real cost, so they feel it", "start": "00:18:19.00", "end": "00:23:00.30", "drop": []},
+    {"id": "04", "title": "Keep People Watching to the End", "sub": "Bold statements and tiny questions, every 10 to 15 minutes", "start": "00:23:00.30", "end": "00:28:25.40", "drop": []},
+    {"id": "05", "title": "Show a Solution That Leads to Your Offer", "sub": "Only teach the problem your product solves", "start": "00:28:25.40", "end": "00:32:17.10", "drop": []},
+    {"id": "06", "title": "Part 3: Tell Them What, Not How", "sub": "Persuade first, so the offer feels easy to accept", "start": "00:32:17.10", "end": "00:37:06.30", "drop": []},
+    {"id": "07", "title": "Part 4: Stack Your Offer", "sub": "Break it into pieces and show the value of each one", "start": "00:37:06.30", "end": "00:40:46.90", "drop": []},
+    {"id": "08", "title": "Give a Real Reason to Buy Today", "sub": "Urgency, one honest reason, and a clear price", "start": "00:40:46.90", "end": "00:46:02.70", "drop": []},
+    {"id": "09", "title": "Part 5: Convince Before You Close", "sub": "Most sales come after you show the price", "start": "00:46:02.70", "end": "00:51:39.20", "drop": []},
+    {"id": "10", "title": "Turn the 5 Parts Into Slides", "sub": "What goes on each page of your PPT", "start": "00:51:39.20", "end": "00:57:00.70", "drop": []},
+    {"id": "11", "title": "Bring Energy and Make Your Own Decisions", "sub": "AI can help you build it, but you do the selling", "start": "00:57:00.70", "end": "01:01:24.40", "drop": []},
+    {"id": "12", "title": "Connect Your Story to the Offer", "sub": "Move from the lesson to the price without a jump", "start": "01:01:24.40", "end": "01:07:51.80", "drop": []},
+    {"id": "13", "title": "Answer Doubts, Then Keep Following Up", "sub": "Why some buyers come back months later", "start": "01:07:51.80", "end": "01:15:11.60", "drop": []},
+    {"id": "14", "title": "Q&A: Tokens, WhatsApp API and Razorpay", "sub": "Get set up, and know when a webinar is worth it", "start": "01:18:02.50", "end": "01:27:04.60", "drop": [["01:21:44.60", "01:22:10.80"], ["01:22:37.30", "01:23:18.00"], ["01:23:35.20", "01:24:07.90"]]},
+    {"id": "15", "title": "Q&A: VSL, Conversion Numbers and AI Video", "sub": "What to expect, and what comes next", "start": "01:29:46.50", "end": "01:47:41.50", "drop": [["01:36:38.20", "01:36:42.60"], ["01:37:23.00", "01:39:22.00"], ["01:43:30.00", "01:44:40.40"], ["01:45:38.00", "01:45:50.60"], ["01:46:20.55", "01:46:50.20"]]}
+  ]
+}
