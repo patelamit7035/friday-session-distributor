@@ -1,0 +1,49 @@
+{
+  "program": "Automated Webinar System",
+  "date": "2026-12-28",
+  "week": 3,
+  "session": 1,
+  "index": 5,
+  "module_id": "e634f8a6-a256-452d-a0c3-caad8c207360",
+  "course_id": "2db14178-7a3c-4523-81bb-753d004bf216",
+  "webinar_id": "91261012278",
+  "status": "blocked",
+  "headline": "The 5 parts of a webinar that gets people to buy",
+  "summary": "Amit taught the 5 parts of a webinar that sells: promise, content, persuasion, offer, and convince. Each part has one job, and together they carry people to your offer. Before the next class, write the 5 parts in your diary and fill in each one for your own product.",
+  "bonuses": [
+    {
+      "name": "Webinar PPT Prompt",
+      "link": "",
+      "status": "link needed"
+    }
+  ],
+  "lessons": [
+    {
+      "role": "full",
+      "title": "Week 3 Session 1 | Full Session",
+      "vault_file_id": "",
+      "lesson_id": "",
+      "file": "full.mp4",
+      "mb": 92.2,
+      "duration_sec": 5468
+    },
+    {
+      "role": "notes",
+      "title": "Week 3 Session 1: Notes and Action Steps",
+      "vault_file_id": "",
+      "lesson_id": "",
+      "file": "notes.pdf",
+      "pages": 1
+    }
+  ],
+  "problems": [
+    "FunnelOS sign-in was refused, so no lesson was uploaded. Reconnect FunnelOS in the claude.ai connector settings, then run this date again",
+    "Bonus needs a link: Webinar PPT Prompt",
+    "Module check not done: existing lessons in this module could not be read without FunnelOS",
+    "The edited video and the notes PDF were sent to Amit as files in the run session. They are not in this repo",
+    "On the recording Amit calls this week 2, second session. program.json says Week 3 Session 1 for this date, so the titles and cards use that",
+    "25 Dec (Week 2 Session 2) still has no Zoom cloud recording",
+    "Launch prompt asked for 5 to 7 minute topic clips. RUNBOOK-AWS.md says one full video and a notes PDF per module and no part clips, so no clips were made",
+    "Recording was 1h 48m, shorter than the usual 3 to 3.5 hours. Edited video is 1:31:08"
+  ]
+}
