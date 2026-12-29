@@ -61,15 +61,25 @@ Times are Asia/Kolkata.
 1. DATE is yesterday, the evening the class ended. A Tuesday run takes Monday. A Saturday run
    takes Friday. If the launch prompt names a date, use that date instead.
 2. Open `sessions-aws/program.json` and find that DATE. Copy `week`, `session`, `index`, and
-   `module_id`. Titles and the title card use `week` and `session` (Monday is session 1 of that
-   week, Friday is session 2). `index` is only the running count.
+   `module_id`. Titles and the title card use `week` and `session` exactly as the file says.
+   Week and session follow the lesson sequence, not the weekday: a cancelled or moved class
+   shifts every later date, so a Friday can be session 1 and a Monday can be session 2. Never
+   work out week or session from the weekday. `index` is only the running count.
+   If the row has `"status": "cancelled"`, stop and write the report:
+   `Class on <DATE> was cancelled. Nothing to publish.`
+   Before you upload, check what Amit says on the recording (he usually names the week and
+   session near the start). If his words and `program.json` disagree, do not upload or publish
+   anything. Finish the edit with the file's labels, set the ledger status to `blocked`, and add
+   the problem line `Week or session on the recording does not match program.json: <both>`.
 3. If DATE is not in the map, stop. Write the report: `No Automated Webinar System session for <DATE>`.
    Do not pick a nearby date. Do not invent a module id.
 4. To extend the program (week 5, week 6, or a replacement date), add one object per live date
    to `sessions` in `program.json`, then commit that file with the session. Each object needs
-   `date`, `weekday`, `week`, `session` (1 or 2), the next `index`, `module_id`, `starts`,
-   `ends_about`. The module id comes from Amit. If he has not given it, stop and report
-   `module id needed`.
+   `date`, `weekday`, `week`, `session` (1 or 2, the next module in the lesson sequence), the
+   next `index`, `module_id`, `starts`, `ends_about`. The module id comes from Amit or from
+   the matching module in the course. If it is not known, stop and report `module id needed`.
+   Only add a date Amit has confirmed. `pending` in `program.json` lists dates he has not
+   confirmed; do not use them.
 
 Current map (same rows as `program.json`; if they ever differ, the file wins):
 
@@ -78,11 +88,15 @@ Current map (same rows as `program.json`; if they ever differ, the file wins):
 | 2026-12-14 | Monday | 1 | 1 | `34857aed-9760-49fd-9060-b7b2eb7af628` |
 | 2026-12-18 | Friday | 1 | 2 | `db53f62c-6438-4d36-b2eb-e0b5c2770585` |
 | 2026-12-21 | Monday | 2 | 1 | `2528ce91-40ac-4246-b84a-9ef63b0c022a` |
-| 2026-12-25 | Friday | 2 | 2 | `2c28874e-4d73-4421-9183-617af970818b` |
-| 2026-12-28 | Monday | 3 | 1 | `e634f8a6-a256-452d-a0c3-caad8c207360` |
-| 2027-01-01 | Friday | 3 | 2 | `dd66b58f-14f9-4028-b41d-9d0e70db97d3` |
-| 2027-01-04 | Monday | 4 | 1 | `98ce69e1-fe60-4b11-b3e3-68d1da1850d5` |
-| 2027-01-08 | Friday | 4 | 2 | `98685a7a-683a-423f-8e21-5ce720b929fa` |
+| 2026-12-25 | Friday | cancelled | cancelled | none (moved to 28 Dec) |
+| 2026-12-28 | Monday | 2 | 2 | `2c28874e-4d73-4421-9183-617af970818b` |
+| 2027-01-01 | Friday | 3 | 1 | `e634f8a6-a256-452d-a0c3-caad8c207360` |
+| 2027-01-04 | Monday | 3 | 2 | `dd66b58f-14f9-4028-b41d-9d0e70db97d3` |
+| 2027-01-08 | Friday | 4 | 1 | `98ce69e1-fe60-4b11-b3e3-68d1da1850d5` |
+
+Not confirmed yet: 2027-01-11 (Monday) would be Week 4 Session 2
+(`98685a7a-683a-423f-8e21-5ce720b929fa`) if the same pattern continues. It is not in the map
+until Amit confirms it.
 
 ## 2. Fetch the recording (Zoom_for_Claude connector)
 
@@ -304,7 +318,8 @@ Write the body in this order:
 3. Homework. A checklist of the actions he told them to do before the next class. If he gave
    no separate assignment, use the one next step from "In one minute". Do not invent tasks,
    numbers, or links.
-4. What comes next. The next live class from `program.json` (date, week, session), plus
+4. What comes next. The next live class from `program.json` (date, week, session; skip rows
+   with `"status": "cancelled"`), plus
    anything he said to watch or do before it. If this date is the last one in the map, say
    this was the last scheduled class. Do not invent another date.
 
