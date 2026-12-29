@@ -1,8 +1,8 @@
 {
   "date": "2026-12-28",
   "label": "28 DEC 2026",
-  "week": 3,
-  "session": 1,
+  "week": 2,
+  "session": 2,
   "card": "AUTOMATED WEBINAR SYSTEM | WEEK {week} | SESSION {session}",
   "parts": [
     {"id": "01", "title": "Break the Belief That Blocks the Sale", "sub": "Why people leave before they ever hear your offer", "start": "00:04:56.10", "end": "00:11:44.90", "drop": []},

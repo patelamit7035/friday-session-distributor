@@ -1,13 +1,11 @@
-# Automated Webinar System | 28 Dec 2026 | Week 3 Session 1
+# Automated Webinar System | 28 Dec 2026 | Week 2 Session 2
 
 ## 9 AM announcement
 The 5 parts of a webinar that gets people to buy
 
-The lessons are not in the course yet. Send this only after the upload.
-
 ## Lessons
-- Week 3 Session 1 | Full Session | not uploaded
-- Week 3 Session 1: Notes and Action Steps | not uploaded
+- Week 2 Session 2 | Full Session | lesson e6c76de9-f3ba-4131-9ff8-90bcd3127096 | vault e744063a-5826-4fa3-98e2-4d51b342bb1e
+- Week 2 Session 2: Notes and Action Steps | lesson a00137af-d4be-4b90-9cc9-185809539a37 | vault 64f5e8da-aaee-4522-b472-8bf9aa7fb956
 
 ## Topics
 - 00:00 Break the Belief That Blocks the Sale
@@ -30,19 +28,15 @@ The lessons are not in the course yet. Send this only after the upload.
 - Webinar PPT Prompt: link needed
 
 ## Problems
-- FunnelOS sign-in was refused, so no lesson was uploaded. Reconnect FunnelOS in the claude.ai connector settings, then run this date again
 - Bonus needs a link: Webinar PPT Prompt
-- Module check not done: existing lessons in this module could not be read without FunnelOS
-- The edited video and the notes PDF were sent to Amit as files in the run session. They are not in this repo
-- On the recording Amit calls this week 2, second session. program.json says Week 3 Session 1 for this date, so the titles and cards use that
-- 25 Dec (Week 2 Session 2) still has no Zoom cloud recording
-- Launch prompt asked for 5 to 7 minute topic clips. RUNBOOK-AWS.md says one full video and a notes PDF per module and no part clips, so no clips were made
+- Corrected on 29 Dec 2026: this class is Week 2 Session 2 (25 Dec was cancelled and moved here). The first run labelled it Week 3 Session 1. The video cards and notes PDF were rebuilt with Week 2 Session 2 and published in module 2c28874e-4d73-4421-9183-617af970818b
+- The two wrong lessons in Week 3 | Session 1 (073b70b5-eb37-4f13-a2d1-a661e518e0eb, b453e6ff-f892-4d43-ad83-432b23a87c9e) were set to draft and renamed OLD DRAFT 28 Dec wrong label. Nothing was deleted
 - Recording was 1h 48m, shorter than the usual 3 to 3.5 hours. Edited video is 1:31:08
 
 ## Lesson text, ready to use
 
-### Week 3 Session 1 | Full Session
-Week 3, Session 1 of the Automated Webinar System. This is the full class, with the long pauses and the false starts cut out.
+### Week 2 Session 2 | Full Session
+Week 2, Session 2 of the Automated Webinar System. Class on Monday, 28 December 2026. This is the full class, with the long pauses and the false starts cut out.
 
 00:00 Break the Belief That Blocks the Sale
 06:50 Part 1: Make One Big Promise
@@ -66,7 +60,7 @@ Amit taught the 5 parts of a webinar that sells: promise, content, persuasion, o
 Bonuses from this session:
 - Webinar PPT Prompt (Amit said he will share it in the next class): link needed
 
-Your notes and action steps are in the next lesson: Week 3 Session 1: Notes and Action Steps.
+Your notes and action steps are in the next lesson: Week 2 Session 2: Notes and Action Steps.
 
-### Week 3 Session 1: Notes and Action Steps
-Key points, homework, and what comes next for Week 3 Session 1.
+### Week 2 Session 2: Notes and Action Steps
+Key points, homework, and what comes next for Week 2 Session 2.

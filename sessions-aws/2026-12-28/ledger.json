@@ -1,13 +1,13 @@
 {
   "program": "Automated Webinar System",
   "date": "2026-12-28",
-  "week": 3,
-  "session": 1,
-  "index": 5,
-  "module_id": "e634f8a6-a256-452d-a0c3-caad8c207360",
+  "week": 2,
+  "session": 2,
+  "index": 4,
+  "module_id": "2c28874e-4d73-4421-9183-617af970818b",
   "course_id": "2db14178-7a3c-4523-81bb-753d004bf216",
   "webinar_id": "91261012278",
-  "status": "blocked",
+  "status": "published",
   "headline": "The 5 parts of a webinar that gets people to buy",
   "summary": "Amit taught the 5 parts of a webinar that sells: promise, content, persuasion, offer, and convince. Each part has one job, and together they carry people to your offer. Before the next class, write the 5 parts in your diary and fill in each one for your own product.",
   "bonuses": [
@@ -20,30 +20,26 @@
   "lessons": [
     {
       "role": "full",
-      "title": "Week 3 Session 1 | Full Session",
-      "vault_file_id": "",
-      "lesson_id": "",
+      "title": "Week 2 Session 2 | Full Session",
+      "vault_file_id": "e744063a-5826-4fa3-98e2-4d51b342bb1e",
+      "lesson_id": "e6c76de9-f3ba-4131-9ff8-90bcd3127096",
       "file": "full.mp4",
       "mb": 92.2,
       "duration_sec": 5468
     },
     {
       "role": "notes",
-      "title": "Week 3 Session 1: Notes and Action Steps",
-      "vault_file_id": "",
-      "lesson_id": "",
+      "title": "Week 2 Session 2: Notes and Action Steps",
+      "vault_file_id": "64f5e8da-aaee-4522-b472-8bf9aa7fb956",
+      "lesson_id": "a00137af-d4be-4b90-9cc9-185809539a37",
       "file": "notes.pdf",
       "pages": 1
     }
   ],
   "problems": [
-    "FunnelOS sign-in was refused, so no lesson was uploaded. Reconnect FunnelOS in the claude.ai connector settings, then run this date again",
     "Bonus needs a link: Webinar PPT Prompt",
-    "Module check not done: existing lessons in this module could not be read without FunnelOS",
-    "The edited video and the notes PDF were sent to Amit as files in the run session. They are not in this repo",
-    "On the recording Amit calls this week 2, second session. program.json says Week 3 Session 1 for this date, so the titles and cards use that",
-    "25 Dec (Week 2 Session 2) still has no Zoom cloud recording",
-    "Launch prompt asked for 5 to 7 minute topic clips. RUNBOOK-AWS.md says one full video and a notes PDF per module and no part clips, so no clips were made",
+    "Corrected on 29 Dec 2026: this class is Week 2 Session 2 (25 Dec was cancelled and moved here). The first run labelled it Week 3 Session 1. The video cards and notes PDF were rebuilt with Week 2 Session 2 and published in module 2c28874e-4d73-4421-9183-617af970818b",
+    "The two wrong lessons in Week 3 | Session 1 (073b70b5-eb37-4f13-a2d1-a661e518e0eb, b453e6ff-f892-4d43-ad83-432b23a87c9e) were set to draft and renamed OLD DRAFT 28 Dec wrong label. Nothing was deleted",
     "Recording was 1h 48m, shorter than the usual 3 to 3.5 hours. Edited video is 1:31:08"
   ]
 }
