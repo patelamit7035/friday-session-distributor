@@ -8,8 +8,8 @@
   "timezone": "Asia/Kolkata",
   "meets": "Monday and Friday 7:30 PM IST, about 3 to 3.5 hours",
   "job_runs": "Tuesday and Saturday about 02:00 IST, for the session that ended the previous evening",
-  "session_numbering": "week is the program week (1, 2, 3, ...). session is 1 on Monday and 2 on Friday of that week. index is the running count across the whole program and is not used in titles or title cards.",
-  "extend": "Append one object per new live date. Copy the shape of the last row. Set week, session (1 or 2), the next index, and the module_id Amit gives you. Do not invent a module_id. If a week 5 or week 6 is added, Monday is session 1 and Friday is session 2 of that new week.",
+  "session_numbering": "week and session follow the lesson sequence of the course modules, not the weekday. Each live class fills the next module in order (Week 1 Session 1, Week 1 Session 2, Week 2 Session 1, and so on). When Amit cancels or moves a class, the later dates shift: the moved class keeps its own week and session, and every later date takes the next module. A Friday can be session 1 and a Monday can be session 2. index is the running count of classes actually held and is not used in titles or title cards.",
+  "extend": "Append one object per new live date. Copy the shape of the last row. Set week and session to the next module in the lesson sequence (not by weekday), the next index, and the module_id of that module. Do not invent a module_id or a date. A cancelled date stays in the list with status cancelled and no module_id.",
   "sessions": [
     {
       "date": "2026-12-14",
@@ -44,6 +44,15 @@
     {
       "date": "2026-12-25",
       "weekday": "Friday",
+      "status": "cancelled",
+      "note": "Cancelled by Amit. Week 2 Session 2 moved to 2026-12-28. Nothing to publish for this date.",
+      "module_id": null,
+      "starts": "19:30",
+      "ends_about": "23:00"
+    },
+    {
+      "date": "2026-12-28",
+      "weekday": "Monday",
       "week": 2,
       "session": 2,
       "index": 4,
@@ -52,8 +61,8 @@
       "ends_about": "23:00"
     },
     {
-      "date": "2026-12-28",
-      "weekday": "Monday",
+      "date": "2027-01-01",
+      "weekday": "Friday",
       "week": 3,
       "session": 1,
       "index": 5,
@@ -62,8 +71,8 @@
       "ends_about": "23:00"
     },
     {
-      "date": "2027-01-01",
-      "weekday": "Friday",
+      "date": "2027-01-04",
+      "weekday": "Monday",
       "week": 3,
       "session": 2,
       "index": 6,
@@ -72,24 +81,21 @@
       "ends_about": "23:00"
     },
     {
-      "date": "2027-01-04",
-      "weekday": "Monday",
+      "date": "2027-01-08",
+      "weekday": "Friday",
       "week": 4,
       "session": 1,
       "index": 7,
       "module_id": "98ce69e1-fe60-4b11-b3e3-68d1da1850d5",
       "starts": "19:30",
       "ends_about": "23:00"
-    },
-    {
-      "date": "2027-01-08",
-      "weekday": "Friday",
-      "week": 4,
-      "session": 2,
-      "index": 8,
-      "module_id": "98685a7a-683a-423f-8e21-5ce720b929fa",
-      "starts": "19:30",
-      "ends_about": "23:00"
     }
+  ],
+  "history": [
+    "2026-12-25 (Friday): cancelled by Amit on 25 Dec 2026. Week 2 Session 2 moved to Monday 2026-12-28.",
+    "From 2026-12-28 every later date moved one module back compared with the first plan. Amit confirmed on 28 Dec 2026 that 28 Dec is Week 2 Session 2 and 1 Jan 2027 is Week 3 Session 1."
+  ],
+  "pending": [
+    "2027-01-11 (Monday) would be Week 4 Session 2 (module 98685a7a-683a-423f-8e21-5ce720b929fa) if the same pattern continues. Amit has not confirmed that date, so it is not in sessions yet. Add it only after he confirms."
   ]
 }
