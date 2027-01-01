@@ -80,9 +80,10 @@ pip install faster-whisper numpy      # if missing
 bash studio/tools/gen_sfx.sh          # only if studio/public/sfx is empty
 ```
 Network hosts needed: ssrweb.zoom.us (recording download), huggingface.co and its CDN hosts
-(Whisper model), myappzbackend.com (FunnelOS vault upload), mcp.vidiq.com and
-storage.googleapis.com (vidIQ uploads). If one is refused, request it through the environment
-tools and continue with other steps meanwhile.
+(Whisper model), myappzbackend.com (FunnelOS vault upload), studio.youtube.com and youtube.com
+(YouTube Studio upload and schedule), mcp.vidiq.com and storage.googleapis.com (vidIQ SEO
+research, channel reads, and Instagram Reels). If one is refused, request it through the
+environment tools and continue with other steps meanwhile.
 
 ## 1. Fetch the recording (Zoom_for_Claude connector)
 
@@ -253,42 +254,52 @@ customers. Note every range where the shared screen or a voice belongs to a memb
 - Webinar link everywhere: **https://workshop.onemanbusiness.in/**. In Instagram captions also
   add the line `Ya seedha link: workshop.onemanbusiness.in (bio mein bhi hai)`.
 
-## 6. Schedule (vidIQ connector)
+## 6. Schedule (YouTube Studio for YouTube, vidIQ or Instagram for Reels)
 
 Accounts: YouTube "Digital Amit" `UCzWIvT8Vzrs0uUVVL5Clbtw`, Instagram digital.amit1
-`28789774603967005` (check `vidiq_social_account_list`: both must have `canPublish: true`).
+`28789774603967005`. For Instagram Reels through vidIQ, check `vidiq_social_account_list`:
+Instagram must have `canPublish: true`.
 
-1. Slots: `python3 pub/schedule.py --type short --count <reels>` and
+vidIQ is used only for SEO research, channel reads, and Instagram Reels scheduling.
+Upload and schedule every YouTube long video and every YouTube Short directly through
+YouTube Studio in the signed-in box browser. Never create a YouTube draft and never publish
+YouTube through vidIQ. vidIQ YouTube publish triggers `youtube_mfa` verification prompts.
+
+1. SEO research first with vidIQ. Write trend-aligned and problem-aligned English titles,
+   descriptions, and tags. Zero em dash or en dash characters. Then pick slots:
+   `python3 pub/schedule.py --type short --count <reels>` and
    `python3 pub/schedule.py --type long --count <longs>`. This applies the rule: daily including
    Saturday, continue after the last scheduled day, 1 per day until 30 days ahead are covered,
-   then a 2nd slot per day from the nearest day. Shorts 10:00 / 18:00 IST, long 20:00 / 13:00 IST.
-   Instagram reels go at the same time as their Short.
-2. Video upload: `vidiq_video_upload(localFile)` gives a signed URL; run
-   `bash pub/vidiq_put.sh FILE SIZE URL TYPE ID` (resumable PUT), then call
-   `vidiq_video_upload(uploadId)` until it is ready. Covers and thumbnails for every item:
-   `vidiq_upload_image` (get uploadUrl + transferId, `curl -X PUT` the JPG or PNG, call again
-   with transferId for the imageId). Long videos and Shorts both need this YouTube image id.
-3. Drafts with `vidiq_social_post_draft_create`:
-   - YouTube: title, text = description, tags, categoryId 27, privacyStatus "private",
-     publishAt = slot, thumbnailImageId for every long video and every Short (not only longs).
-   - Instagram reel: separate draft, media = same video uploadId, text = ig_caption,
-     publishAt = slot, and the designed cover set as the Reel cover at draft or upload time
-     (use the cover or image field the vidIQ Instagram draft supports; look the field up if
-     needed). Do not publish or schedule a Reel without that cover.
-   - Changing a destination's text later resets its publishAt: set publishAt again after any edit.
-4. Publish each draft with `vidiq_social_post_publish(postId, revision)`. This is pre-approved
-   by Amit for content made by this runbook.
-   - If YouTube answers `verification_required`, you cannot finish it: keep the drafts, and put the
-     verification link at the top of your final report so Amit can open it.
-   - If Instagram has `canPublish: false`, call `vidiq_social_account_connect` and put that link in
-     the report.
-5. Check `vidiq_social_post_status` until each YouTube destination is completed (it uploads
-   private and goes public at publishAt). Instagram shows "scheduled".
-6. Record every item: write a JSON list and run `python3 pub/schedule.py record items.json`
-   (id `"<DATE>/<video id>"`, type short|long, publishAt, youtube {postId, videoId}, instagram {postId}).
+   then a 2nd slot per day from the nearest day. Primary times: YouTube Shorts at 10:00 AM IST,
+   YouTube long videos at 8:00 PM IST. The second slots stay Shorts 18:00 IST and long
+   13:00 IST. Instagram Reels go at the same time as their Short.
+2. Open YouTube Studio in the signed-in box browser. Upload each YouTube long video and each
+   YouTube Short from the rendered files. Set the title, description, and tags from step 1.
+   Attach the custom thumbnail on every long video and the custom cover on every Short.
+   Schedule long videos at 8:00 PM IST and Shorts at 10:00 AM IST on the slot from step 1
+   (or the second slot when the picker assigned that). Confirm each item shows as scheduled
+   in YouTube Studio and record the YouTube video id. Do not call `vidiq_video_upload`,
+   `vidiq_social_post_draft_create`, or `vidiq_social_post_publish` for YouTube.
+3. Schedule the matching Instagram Reel at the same time as its Short, through vidIQ or
+   Instagram directly. For vidIQ: upload the video with `vidiq_video_upload` and
+   `bash pub/vidiq_put.sh`, upload the cover with `vidiq_upload_image`, then create and
+   publish an Instagram-only draft with `vidiq_social_post_draft_create` and
+   `vidiq_social_post_publish`. Set the designed cover as the Reel cover at draft or upload
+   time. Do not publish or schedule a Reel without that cover. This Instagram publish is
+   pre-approved by Amit for content made by this runbook.
+   If Instagram has `canPublish: false`, call `vidiq_social_account_connect` and put that link
+   in the report, or schedule the Reel in Instagram directly.
+4. Check YouTube Studio until each long video and each Short is scheduled. Check
+   `vidiq_social_post_status` or Instagram until each Reel shows scheduled. Do not claim a
+   post is scheduled unless you verified it.
+5. Record every item: write a JSON list and run `python3 pub/schedule.py record items.json`
+   (id `"<DATE>/<video id>"`, type short|long, publishAt, youtube {videoId}, instagram {postId}).
    Each recorded item must include a `cover` object (`file`, `youtubeImageId`, and for Shorts
-   with Instagram `instagramCoverId`, plus `status` `attached` or `missing`). Then run
-   `python3 pub/schedule.py check items.json`.
+   with Instagram `instagramCoverId`, plus `status` `attached` or `missing`). For a YouTube
+   Studio upload, set `youtubeImageId` to the Studio thumbnail or cover confirmation.
+   Then run `python3 pub/schedule.py check items.json`.
+6. If YouTube Studio is not signed in, stop the YouTube uploads, finish Instagram if you can,
+   and put `YouTube Studio not signed in` at the top of the final report.
 
 ## 7. Finish
 

@@ -420,10 +420,343 @@
     "youtubeImageId": "f13b4961-e7c7-44d4-bbee-ee0dc814b3ea",
     "status": "attached"
    }
+  },
+  {
+   "id": "2026-12-18/YTS-2027-01-01",
+   "type": "short",
+   "publishAt": "2027-01-01T10:00:00+05:30",
+   "youtube": {
+    "videoId": "yivbjyKkC2M",
+    "url": "https://youtube.com/shorts/yivbjyKkC2M"
+   },
+   "status": "published",
+   "title": "CRM Automation Tip: Tag Every Lead Automatically Like This",
+   "tracker_id": "YTS-2027-01-01",
+   "instagram_tracker_record": {
+    "tracker_id": "IGR-2027-01-01",
+    "status": "published",
+    "id": "Dho8wCxlA0U",
+    "url": "https://www.instagram.com/reel/Dho8wCxlA0U/"
+   }
+  },
+  {
+   "id": "2026-12-18/YTL-2026-12-31",
+   "type": "long",
+   "publishAt": "2026-12-31T20:00:00+05:30",
+   "youtube": {
+    "videoId": "WWo1tFz5b58",
+    "url": "https://youtu.be/WWo1tFz5b58"
+   },
+   "status": "published",
+   "title": "WhatsApp Automation for Business: Build a Live Lead Follow-Up Flow",
+   "tracker_id": "YTL-2026-12-31"
+  },
+  {
+   "id": "2026-12-18/YTS-2026-12-31",
+   "type": "short",
+   "publishAt": "2026-12-31T10:00:00+05:30",
+   "youtube": {
+    "videoId": "Z7X-eM-sTMA",
+    "url": "https://youtube.com/shorts/Z7X-eM-sTMA"
+   },
+   "status": "published",
+   "title": "Landing Page Truth: Conversion Beats a Pretty Website Every Time",
+   "tracker_id": "YTS-2026-12-31",
+   "instagram_tracker_record": {
+    "tracker_id": "IGR-2026-12-31",
+    "status": "published",
+    "id": "DhmX5g2sXVy",
+    "url": "https://www.instagram.com/reel/DhmX5g2sXVy/"
+   }
+  },
+  {
+   "id": "2026-12-14/YTL-2026-12-30",
+   "type": "long",
+   "publishAt": "2026-12-30T20:00:00+05:30",
+   "youtube": {
+    "videoId": "bq-j7bkgVO0",
+    "url": "https://youtu.be/bq-j7bkgVO0"
+   },
+   "status": "published",
+   "title": "Customer Lifetime Value Explained: Why Real Profit Grows Over Time",
+   "tracker_id": "YTL-2026-12-30"
+  },
+  {
+   "id": "2026-12-14/YTS-2026-12-30",
+   "type": "short",
+   "publishAt": "2026-12-30T10:00:00+05:30",
+   "youtube": {
+    "videoId": "VWpg6FDODP8",
+    "url": "https://youtube.com/shorts/VWpg6FDODP8"
+   },
+   "status": "published",
+   "title": "Why Selling Only One Low-Ticket Product Is NOT a Business",
+   "tracker_id": "YTS-2026-12-30",
+   "instagram_tracker_record": {
+    "tracker_id": "IGR-2026-12-30",
+    "status": "published",
+    "id": "DhjzE9bhE1f",
+    "url": "https://www.instagram.com/reel/DhjzE9bhE1f/"
+   }
+  },
+  {
+   "id": "2026-12-14/YTL-2026-12-29",
+   "type": "long",
+   "publishAt": "2026-12-29T20:00:00+05:30",
+   "youtube": {
+    "videoId": "_v-ItpynOMs",
+    "url": "https://youtu.be/_v-ItpynOMs"
+   },
+   "status": "published",
+   "title": "Sales Funnel Strategy: Why One Low-Ticket Product Is NOT a Business",
+   "tracker_id": "YTL-2026-12-29"
+  },
+  {
+   "id": "2026-12-14/YTS-2026-12-29",
+   "type": "short",
+   "publishAt": "2026-12-29T10:00:00+05:30",
+   "youtube": {
+    "videoId": "SID-2yo6ZPQ",
+    "url": "https://youtube.com/shorts/SID-2yo6ZPQ"
+   },
+   "status": "published",
+   "title": "The 80/20 Lead Quality Truth About Meta Ads",
+   "tracker_id": "YTS-2026-12-29",
+   "instagram_tracker_record": {
+    "tracker_id": "IGR-2026-12-29",
+    "status": "published",
+    "id": "DhhOSzAhUXy",
+    "url": "https://www.instagram.com/reel/DhhOSzAhUXy/"
+   }
+  },
+  {
+   "id": "2026-12-14/YTL-2026-12-28",
+   "type": "long",
+   "publishAt": "2026-12-28T20:00:00+05:30",
+   "youtube": {
+    "videoId": "CbFcMN-wfTo",
+    "url": "https://youtu.be/CbFcMN-wfTo"
+   },
+   "status": "published",
+   "title": "Lead Quality Meta Ads: The 80/20 Rule to Find Ready Buyers",
+   "tracker_id": "YTL-2026-12-28"
+  },
+  {
+   "id": "2026-12-14/YTS-2026-12-28",
+   "type": "short",
+   "publishAt": "2026-12-28T10:00:00+05:30",
+   "youtube": {
+    "videoId": "D6xdsJpS1rw",
+    "url": "https://youtube.com/shorts/D6xdsJpS1rw"
+   },
+   "status": "published",
+   "title": "My First Webinar Story: Why You Must Finish Even at Zero Sales",
+   "tracker_id": "YTS-2026-12-28",
+   "instagram_tracker_record": {
+    "tracker_id": "IGR-2026-12-28",
+    "status": "published",
+    "id": "Dhepg-RHkDn",
+    "url": "https://www.instagram.com/reel/Dhepg-RHkDn/"
+   }
+  },
+  {
+   "id": "2026-12-14/YTL-2026-12-27",
+   "type": "long",
+   "publishAt": "2026-12-27T20:00:00+05:30",
+   "youtube": {
+    "videoId": "M5yP4VY1O1E",
+    "url": "https://youtu.be/M5yP4VY1O1E"
+   },
+   "status": "published",
+   "title": "How an Automated Webinar Funnel Turns Cold Leads Into Buyers",
+   "tracker_id": "YTL-2026-12-27"
+  },
+  {
+   "id": "2026-12-14/YTS-2026-12-27",
+   "type": "short",
+   "publishAt": "2026-12-27T10:00:00+05:30",
+   "youtube": {
+    "videoId": "R8PqVtwPLec",
+    "url": "https://youtube.com/shorts/R8PqVtwPLec"
+   },
+   "status": "published",
+   "title": "Why Cold Calling New Leads Fails (Cold vs Warm vs Hot Leads)",
+   "tracker_id": "YTS-2026-12-27",
+   "instagram_tracker_record": {
+    "tracker_id": "IGR-2026-12-27",
+    "status": "published",
+    "id": "DhcEuITKcyF",
+    "url": "https://www.instagram.com/reel/DhcEuITKcyF/"
+   }
+  },
+  {
+   "id": "2026-12-18/YTL-2026-12-26",
+   "type": "long",
+   "publishAt": "2026-12-26T20:00:00+05:30",
+   "youtube": {
+    "videoId": "bMwPT59uO7o",
+    "url": "https://youtu.be/bMwPT59uO7o"
+   },
+   "status": "published",
+   "title": "Automated Webinar Funnel Blueprint: Landing Page, CRM Pipeline and Lead Tagging",
+   "tracker_id": "YTL-2026-12-26"
+  },
+  {
+   "id": "2026-12-18/YTL-2026-12-25",
+   "type": "long",
+   "publishAt": "2026-12-25T20:00:00+05:30",
+   "youtube": {
+    "videoId": "Dnu6F2aTZ2U",
+    "url": "https://youtu.be/Dnu6F2aTZ2U"
+   },
+   "status": "published",
+   "title": "AI CRM Automation: Set Up Pipeline, WhatsApp and Email Templates in One Prompt",
+   "tracker_id": "YTL-2026-12-25"
+  },
+  {
+   "id": "2026-12-14/YTL-2026-12-24",
+   "type": "long",
+   "publishAt": "2026-12-24T20:00:00+05:30",
+   "youtube": {
+    "videoId": "dAlNj1-FIZg",
+    "url": "https://youtu.be/dAlNj1-FIZg"
+   },
+   "status": "published",
+   "title": "Sales Funnel Strategy: Where Real Profit Comes From (Bump, OTO and Upsell)",
+   "tracker_id": "YTL-2026-12-24"
+  },
+  {
+   "id": "2026-12-14/YTL-2026-12-23",
+   "type": "long",
+   "publishAt": "2026-12-23T20:00:00+05:30",
+   "youtube": {
+    "videoId": "jo9uzM19wCw",
+    "url": "https://youtu.be/jo9uzM19wCw"
+   },
+   "status": "published",
+   "title": "My First 3 Webinars Made Zero Sales: Why People Watch and Do Not Buy",
+   "tracker_id": "YTL-2026-12-23"
+  },
+  {
+   "id": "2026-12-18/YTL-2026-12-22",
+   "type": "long",
+   "publishAt": "2026-12-22T20:00:00+05:30",
+   "youtube": {
+    "videoId": "CqfXnvak20Y",
+    "url": "https://youtu.be/CqfXnvak20Y"
+   },
+   "status": "published",
+   "title": "WhatsApp Automation for Webinars: Weekly Reminder Flow Setup",
+   "tracker_id": "YTL-2026-12-22"
+  },
+  {
+   "id": "2026-12-14/YTL-2026-12-21",
+   "type": "long",
+   "publishAt": "2026-12-21T20:00:00+05:30",
+   "youtube": {
+    "videoId": "MhWmip9NL9A",
+    "url": "https://youtu.be/MhWmip9NL9A"
+   },
+   "status": "published",
+   "title": "How to Sell on a Webinar: Make the Offer First, Then Build It",
+   "tracker_id": "YTL-2026-12-21"
+  },
+  {
+   "id": "2026-12-18/YTL-2026-12-20",
+   "type": "long",
+   "publishAt": "2026-12-20T20:00:00+05:30",
+   "youtube": {
+    "videoId": "l41H3T1P6hk",
+    "url": "https://youtu.be/l41H3T1P6hk"
+   },
+   "status": "published",
+   "title": "How to Build a High-Converting Landing Page With AI (Live Demo)",
+   "tracker_id": "YTL-2026-12-20"
+  },
+  {
+   "id": "2026-12-14/YTL-2026-12-19",
+   "type": "long",
+   "publishAt": "2026-12-19T20:00:00+05:30",
+   "youtube": {
+    "videoId": "_Y6nBtlllMA",
+    "url": "https://youtu.be/_Y6nBtlllMA"
+   },
+   "status": "published",
+   "title": "Webinar Funnel Math: 2 Numbers That Double Your Webinar Sales",
+   "tracker_id": "YTL-2026-12-19"
+  },
+  {
+   "id": "2026-12-18/YTL-2027-01-01",
+   "type": "long",
+   "publishAt": "2027-01-01T20:00:00+05:30",
+   "youtube": {
+    "videoId": "4pY-ueDoZCk",
+    "url": "https://youtu.be/4pY-ueDoZCk"
+   },
+   "status": "scheduled",
+   "title": "4 Webinar Funnel Reminder Templates Built With AI (WhatsApp + Email)",
+   "tracker_id": "YTL-2027-01-01"
+  },
+  {
+   "id": "2026-12-18/YTS-2027-01-02",
+   "type": "short",
+   "publishAt": "2027-01-02T10:00:00+05:30",
+   "youtube": {
+    "videoId": "c_USq-bWkF0",
+    "url": "https://youtube.com/shorts/c_USq-bWkF0"
+   },
+   "status": "scheduled",
+   "title": "The 4 WhatsApp Reminders That Double Your Webinar Show-Up Rate",
+   "tracker_id": "YTS-2027-01-02",
+   "instagram_tracker_record": {
+    "tracker_id": "IGR-2027-01-02",
+    "status": "scheduled"
+   }
+  },
+  {
+   "id": "2026-12-18/YTL-2027-01-02",
+   "type": "long",
+   "publishAt": "2027-01-02T20:00:00+05:30",
+   "youtube": {
+    "videoId": "8KnZ6vu2l8Q",
+    "url": "https://youtu.be/8KnZ6vu2l8Q"
+   },
+   "status": "scheduled",
+   "title": "Automated Webinar Funnel Setup: Connect and Audit Reminder Flows",
+   "tracker_id": "YTL-2027-01-02"
+  },
+  {
+   "id": "2026-12-18/YTS-2027-01-03",
+   "type": "short",
+   "publishAt": "2027-01-03T10:00:00+05:30",
+   "youtube": {
+    "videoId": "8IMPDAdv9jY",
+    "url": "https://youtube.com/shorts/8IMPDAdv9jY"
+   },
+   "status": "scheduled",
+   "title": "WhatsApp Automation Rule: Stop Spamming Old Webinar Leads",
+   "tracker_id": "YTS-2027-01-03",
+   "instagram_tracker_record": {
+    "tracker_id": "IGR-2027-01-03",
+    "status": "scheduled"
+   }
+  },
+  {
+   "id": "2026-12-18/YTL-2027-01-03",
+   "type": "long",
+   "publishAt": "2027-01-03T20:00:00+05:30",
+   "youtube": {
+    "videoId": "x4ZWESAeHsM",
+    "url": "https://youtu.be/x4ZWESAeHsM"
+   },
+   "status": "scheduled",
+   "title": "WhatsApp Automation Rule: Stop Messaging Old Leads After 15 Days",
+   "tracker_id": "YTL-2027-01-03"
   }
  ],
- "last_short_day": "2026-12-26",
- "last_long_day": "2026-12-14",
- "instagram_last_day": "2026-12-16",
- "instagram_note": "11 Dec batch: Instagram reels NOT scheduled. vidIQ draft has no Reel cover field (an image is treated as carousel) and FunnelOS publish_instagram_post has no cover or schedule; rule 7 forbids reels without the designed cover. Also: vidIQ shows the 4 Dec batch IG reels for 8-16 Dec as cancelled (on 7 Dec)."
+ "last_short_day": "2027-01-03",
+ "last_long_day": "2027-01-03",
+ "instagram_last_day": "2027-01-03",
+ "instagram_note": "11 Dec batch: Instagram reels NOT scheduled. vidIQ draft has no Reel cover field (an image is treated as carousel) and FunnelOS publish_instagram_post has no cover or schedule; rule 7 forbids reels without the designed cover. Also: vidIQ shows the 4 Dec batch IG reels for 8-16 Dec as cancelled (on 7 Dec).",
+ "tracker_sync_note": "Existing published and scheduled videos imported from the Content Tracker on 1 Jan 2027 to prevent duplicate uploads and occupied slots."
 }
