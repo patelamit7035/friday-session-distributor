@@ -25,7 +25,7 @@
       "vault_file_id": "",
       "lesson_id": "",
       "file": "full.mp4",
-      "mb": null,
+      "mb": 91.6,
       "duration_sec": 5684
     },
     {
@@ -49,7 +49,6 @@
     "Earlier AWS sessions (14, 18, 21 and 28 Dec) were not checked for missing public videos",
     "No topic clips made: the routine prompt asks for 5 to 7 minute clips, but RUNBOOK-AWS.md says no part clips. Runbook followed",
     "The full re-transcription of the edited video was not done. Chapter times come from the rendered chapter lengths",
-    "Video and PDF are not in git. They must be rendered again from parts.json if the files sent in the session are not used",
-    "Full video join still running when this was written"
+    "Video and PDF are not in git. They must be rendered again from parts.json if the files sent in the session are not used"
   ]
 }

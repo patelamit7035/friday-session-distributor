@@ -41,4 +41,3 @@ How to build your webinar slides, script and video with Claude
 - No topic clips made: the routine prompt asks for 5 to 7 minute clips, but RUNBOOK-AWS.md says no part clips. Runbook followed
 - The full re-transcription of the edited video was not done. Chapter times come from the rendered chapter lengths
 - Video and PDF are not in git. They must be rendered again from parts.json if the files sent in the session are not used
-- Full video join still running when this was written
