@@ -11,7 +11,7 @@ Do every step. When a step is blocked, finish the rest and report the blocker.
 Webinar System (AWS) session must also produce public YouTube long videos (scheduled 8:00 PM
 IST), YouTube Shorts (scheduled 10:00 AM IST), and Instagram Reels (scheduled 10:00 AM IST).
 That includes W1S1 on 14 Dec 2026, W1S2 on 18 Dec 2026, and all future AWS sessions. Members
-lessons alone are not a finished run. If W1S1 or W1S2 still has no public videos in
+lessons alone are not a finished run. If an earlier AWS session still has no public videos in
 `pub/ledger.json`, produce and schedule those public videos as well.
 
 This job does not upload anything to the Weekly Mastermind Session course. The Saturday
@@ -427,8 +427,15 @@ Schedule times, Asia/Kolkata:
 - Instagram Reels: 10:00 AM IST (same clock as the matching Short)
 
 Check `pub/ledger.json` before you schedule anything. Never schedule the same video twice.
-If W1S1 (2026-12-14) or W1S2 (2026-12-18) has no public items in that ledger, produce and
-schedule those public videos from the saved recording or from a fresh download of that date.
+Also compare against the live Content Tracker Google Sheet
+`1-sjV-41-NXullEQXyqphz9gYwNGDtiaRa9o4Cmize7g` (Queue and Published tabs). If that sheet is
+unavailable, read the YouTube channel and Instagram account directly to identify existing
+videos and occupied slots. Videos may have been uploaded manually and may be missing from this
+ledger. If neither the Content Tracker nor both publishing accounts can be checked, do not
+upload public videos; finish the members lessons and report the blocker.
+Earlier AWS sessions include W1S1 (2026-12-14), W1S2 (2026-12-18), W2S1 (2026-12-21), and
+W2S2 (2026-12-28). For each earlier AWS session, produce and schedule only the public video
+types that are still missing, from the saved recording or from a fresh download of that date.
 
 ### Quality and publishing rules (Amit, 19 Dec 2026)
 
@@ -455,6 +462,19 @@ schedule those public videos from the saved recording or from a fresh download o
    Shorts directly through YouTube Studio in the signed-in box browser. Never through vidIQ
    publish, which triggers `youtube_mfa` verification prompts. Use vidIQ for SEO research and
    channel reads only. Instagram Reels continue to be scheduled via vidIQ or Instagram directly.
+
+9. **Performance first.** Before every new video edit, thumbnail, or SEO batch, analyze the
+   published videos' Views and Likes in the Content Tracker Performance tab and apply winning
+   patterns for topics, thumbnails, titles, headlines, descriptions, and SEO.
+10. **Final publishing check.** Before every video, Short, or Reel is published or scheduled,
+    and again before a scheduled item goes live whenever a check is possible, verify its
+    headline, title, description, thumbnail or cover, tags, video, and privacy. A privacy breach
+    is an automatic fail.
+11. **Content Tracker.** Log every YouTube long video, YouTube Short, and Instagram Reel with
+    the full 20-column SEO and quality checklist in the Content Tracker Google Sheet
+    `1-sjV-41-NXullEQXyqphz9gYwNGDtiaRa9o4Cmize7g` and the Content Dashboard Page
+    `a77e5ff1-94cb-488e-8ca4-7f1bf6699005` (slot `contentTracker`). If either cannot be
+    updated, report the unlogged items so the team can add them.
 
 ### Steps
 
