@@ -1,0 +1,54 @@
+{
+  "program": "Automated Webinar System",
+  "date": "2027-01-01",
+  "week": 3,
+  "session": 1,
+  "index": 5,
+  "module_id": "e634f8a6-a256-452d-a0c3-caad8c207360",
+  "course_id": "2db14178-7a3c-4523-81bb-753d004bf216",
+  "webinar_id": "91261012278",
+  "status": "blocked",
+  "headline": "How to build your webinar slides, script and video with Claude",
+  "summary": "Amit built a webinar deck, a script and a short test video live with Claude. You give clear details about your customer and offer, and Claude does the building. Before the next class, write down your customer's problem, desire and goal, then make your 10 slide sample.",
+  "bonuses": [
+    {
+      "name": "Webinar Prompts Kit",
+      "link": "https://github.com/patelamit7035/webinar-prompts-kit",
+      "status": "linked"
+    }
+  ],
+  "lessons": [
+    {
+      "role": "full",
+      "title": "Week 3 Session 1 | Full Session",
+      "description": "Week 3, Session 1 of the Automated Webinar System. This is the full class, with the long pauses and the false starts cut out.\n\n00:00 You Speak. Claude Builds Your Webinar.\n03:10 The 3 Prompts Behind Your Webinar\n08:32 Set Up Claude With One Paste\n13:37 Answer 7 Questions About Your Offer\n29:21 Plan 90 Slides, Test 10 First\n37:23 Watch Claude Design Your Slides\n44:45 Your Finished Deck and Script\n53:19 Pick the Voice for Your Webinar\n1:00:50 A Voice That Talks to Your Buyer\n1:08:43 The Customer Page AI Cannot Write\n1:11:06 Problem, Agitate, Solution\n1:14:31 Skip the AI Avatar. Fix the Voice.\n1:19:21 Lock the Test Clip Before Prompt 3\n1:24:28 Watch the First Webinar Clip\n1:30:13 Your Next Step Before Monday\n\nIn one minute:\nAmit built a webinar deck, a script and a short test video live with Claude. You give clear details about your customer and offer, and Claude does the building. Before the next class, write down your customer's problem, desire and goal, then make your 10 slide sample.\n\nBonuses from this session:\n- Webinar Prompts Kit: https://github.com/patelamit7035/webinar-prompts-kit\n\nYour notes and action steps are in the next lesson: Week 3 Session 1: Notes and Action Steps.",
+      "vault_file_id": "",
+      "lesson_id": "",
+      "file": "full.mp4",
+      "mb": 91.6,
+      "duration_sec": 5684
+    },
+    {
+      "role": "notes",
+      "title": "Week 3 Session 1: Notes and Action Steps",
+      "description": "Key points, homework, and what comes next for Week 3 Session 1.",
+      "vault_file_id": "",
+      "lesson_id": "",
+      "file": "notes.pdf",
+      "pages": 2
+    }
+  ],
+  "public": [],
+  "problems": [
+    "FunnelOS not signed in: no lesson was uploaded. Reconnect FunnelOS, then run again for 2027-01-01",
+    "Could not confirm existing lessons in the module (FunnelOS not available)",
+    "speaker or screen file missing: zoom.us downloads are blocked by this environment's network settings, so no public renders",
+    "YouTube Studio not reachable: studio.youtube.com is blocked by network settings",
+    "Missing public YouTube long videos, Shorts and Reels for this session, with their thumbnails and covers",
+    "chatgpt.com is blocked and /workspace/shared-assets/amit-photos is not here, so no thumbnails or covers could be made",
+    "Earlier AWS sessions (14, 18, 21 and 28 Dec) were not checked for missing public videos",
+    "No topic clips made: the routine prompt asks for 5 to 7 minute clips, but RUNBOOK-AWS.md says no part clips. Runbook followed",
+    "The full re-transcription of the edited video was not done. Chapter times come from the rendered chapter lengths",
+    "Video and PDF are not in git. They must be rendered again from parts.json if the files sent in the session are not used"
+  ]
+}

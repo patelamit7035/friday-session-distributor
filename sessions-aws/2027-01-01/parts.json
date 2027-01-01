@@ -1,0 +1,150 @@
+{
+  "date": "2027-01-01",
+  "label": "1 JAN 2027",
+  "week": 3,
+  "session": 1,
+  "card": "AUTOMATED WEBINAR SYSTEM | WEEK {week} | SESSION {session}",
+  "parts": [
+    {
+      "id": "01",
+      "title": "You Speak. Claude Builds Your Webinar.",
+      "sub": "What you will have by the end of this class",
+      "start": "00:05:29.5",
+      "end": "00:08:35.0"
+    },
+    {
+      "id": "02",
+      "title": "The 3 Prompts Behind Your Webinar",
+      "sub": "One for the slides, one for the voice, one for the video",
+      "start": "00:08:35.1",
+      "end": "00:13:53.6"
+    },
+    {
+      "id": "03",
+      "title": "Set Up Claude With One Paste",
+      "sub": "An empty folder, one link, and you are ready",
+      "start": "00:13:53.6",
+      "end": "00:19:03.2"
+    },
+    {
+      "id": "04",
+      "title": "Answer 7 Questions About Your Offer",
+      "sub": "Use the short answer, or talk to Claude by voice",
+      "start": "00:19:03.2",
+      "end": "00:35:09.5"
+    },
+    {
+      "id": "05",
+      "title": "Plan 90 Slides, Test 10 First",
+      "sub": "See the style before you build the whole deck",
+      "start": "00:35:09.5",
+      "end": "00:43:10.1"
+    },
+    {
+      "id": "06",
+      "title": "Watch Claude Design Your Slides",
+      "sub": "Offer boxes, mockups, and a check on every slide",
+      "start": "00:43:10.1",
+      "end": "00:52:16.4",
+      "drop": [
+        [
+          "00:50:00.0",
+          "00:50:58.9"
+        ]
+      ]
+    },
+    {
+      "id": "07",
+      "title": "Your Finished Deck and Script",
+      "sub": "What to say on every slide, in Word and PDF",
+      "start": "00:52:16.5",
+      "end": "01:01:38.4",
+      "drop": [
+        [
+          "00:52:24.0",
+          "00:52:59.0"
+        ]
+      ]
+    },
+    {
+      "id": "08",
+      "title": "Pick the Voice for Your Webinar",
+      "sub": "Your own voice, or an AI voice from Google",
+      "start": "01:01:38.5",
+      "end": "01:09:07.9"
+    },
+    {
+      "id": "09",
+      "title": "A Voice That Talks to Your Buyer",
+      "sub": "Questions and pauses keep people watching",
+      "start": "01:09:07.9",
+      "end": "01:18:14.1"
+    },
+    {
+      "id": "10",
+      "title": "The Customer Page AI Cannot Write",
+      "sub": "Problem, desire, goal, and then your offer",
+      "start": "01:18:14.2",
+      "end": "01:20:35.0"
+    },
+    {
+      "id": "11",
+      "title": "Problem, Agitate, Solution",
+      "sub": "One simple order for your webinar, VSL and ads",
+      "start": "01:22:48.0",
+      "end": "01:26:13.0"
+    },
+    {
+      "id": "12",
+      "title": "Skip the AI Avatar. Fix the Voice.",
+      "sub": "Where an avatar helps, and where it wastes money",
+      "start": "01:26:13.1",
+      "end": "01:34:41.5",
+      "drop": [
+        [
+          "01:29:56.0",
+          "01:30:21.2"
+        ],
+        [
+          "01:30:53.0",
+          "01:32:28.0"
+        ],
+        [
+          "01:32:42.3",
+          "01:34:13.5"
+        ]
+      ]
+    },
+    {
+      "id": "13",
+      "title": "Lock the Test Clip Before Prompt 3",
+      "sub": "Stop the extra slides and check what is ready",
+      "start": "01:34:43.0",
+      "end": "01:41:25.3",
+      "drop": [
+        [
+          "01:37:52.0",
+          "01:38:04.0"
+        ],
+        [
+          "01:39:56.0",
+          "01:40:24.0"
+        ]
+      ]
+    },
+    {
+      "id": "14",
+      "title": "Watch the First Webinar Clip",
+      "sub": "Slides, voice, captions and pencil marks together",
+      "start": "01:41:25.4",
+      "end": "01:47:36.9"
+    },
+    {
+      "id": "15",
+      "title": "Your Next Step Before Monday",
+      "sub": "Try it on your own product, then bring your questions",
+      "start": "01:47:37.0",
+      "end": "01:52:37.0"
+    }
+  ]
+}
